@@ -89,6 +89,26 @@ h1,h2,h3{text-wrap:balance}
 .path .row{display:grid;grid-template-columns:40px 1fr 110px;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .path .n{font-family:var(--f-mono);color:var(--accent);font-weight:500}
 .path .w{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:14px 16px;margin:14px 0 4px;cursor:pointer;color:var(--ink);font:inherit}
+.cont:hover{background:var(--accent-soft)}.cont small{display:block;color:var(--muted);font-family:var(--f-ui);font-size:13px}.cont b{font-family:var(--f-display);font-size:18px;font-weight:600}.cont .go{font-family:var(--f-ui);color:var(--accent);white-space:nowrap}
+.stages{border-top:1px solid var(--line)}
+.stage{border-bottom:1px solid var(--line)}
+.stage summary{display:grid;grid-template-columns:40px 1fr auto;gap:4px 12px;padding:12px 0;cursor:pointer;list-style:none;align-items:baseline}
+.stage summary::-webkit-details-marker{display:none}
+.stage summary .n{font-family:var(--f-mono);color:var(--accent);font-weight:500}
+.stage summary .nm{font-weight:600}.stage summary .nm::after{content:" ▸";color:var(--muted);font-weight:400}.stage[open] summary .nm::after{content:" ▾"}
+.stage summary .w{font-family:var(--f-ui);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right}
+.stage summary .sub{grid-column:2/4;font-family:var(--f-ui);font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.stage summary .sbar{flex:0 0 90px;height:5px;background:var(--line);border-radius:3px;overflow:hidden}.stage summary .sbar i{display:block;height:100%;background:var(--accent)}
+.stage.complete summary .n::after{content:" ✓"}
+.stage ol{margin:0 0 14px 52px;padding:0;font-family:var(--f-ui);font-size:14px;columns:2 280px;column-gap:28px}
+.stage li{margin:0 0 5px;break-inside:avoid;color:var(--muted)}
+.stage li a{color:var(--ink);text-decoration:none;cursor:pointer}.stage li a:hover{color:var(--accent);text-decoration:underline}
+.stage li.dn a{color:var(--muted);text-decoration:line-through}.stage li .dc{font-size:11px;color:var(--muted);margin-left:4px}
+.stage li.nw a{color:var(--muted);font-style:italic}
+.pathbar{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.pathbar b{color:var(--accent);font-weight:600}
+.pathbar select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 4px}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
 .levels div{border-top:3px solid var(--accent);background:var(--card);padding:12px 14px;border-radius:0 0 6px 6px}
 .levels b{display:block;font-family:var(--f-display);font-size:18px}
@@ -170,7 +190,7 @@ h1,h2,h3{text-wrap:balance}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="viz.js"></script>
 <script>
-const S={cur:null,flat:[],byId:{},lessons:{},loaded:{},done:new Set()};
+const S={cur:null,flat:[],byId:{},lessons:{},loaded:{},done:new Set(),path:[],pathSeq:[],stageOf:{}};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 S.done=new Set(store.get('sec-done',[]));
 const $=s=>document.querySelector(s);
@@ -205,6 +225,9 @@ function renderNav(){
   const n=[...S.done].filter(i=>!i.startsWith('d0-')).length;
   $('#ovNum').textContent=n+' / '+S.nTopics;$('#ovBar').style.width=(100*n/S.nTopics)+'%';$('#ovWritten').textContent=S.written.size;
 }
+function navMode(){return store.get('sec-order','path')}
+function seq(){return navMode()==='path'&&S.pathSeq.length?S.pathSeq:S.flat}
+function nextInPath(){return S.pathSeq.find(i=>!S.done.has(i)&&S.written.has(i))||S.pathSeq.find(i=>!S.done.has(i))}
 function toggleDone(id,v){v?S.done.add(id):S.done.delete(id);store.set('sec-done',[...S.done]);renderNav();const m=$('#masterBox');if(m&&S.cur===id)m.checked=v;}
 
 $('#nav').addEventListener('click',e=>{
@@ -220,14 +243,17 @@ $('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
 
 function homeView(){
   S.cur=null;$('#crumb').textContent='Study path';
-  const path=[['Algebra, functions, trigonometry','First'],['Python and programming fundamentals','First'],['Classical physics and general chemistry','Early'],['Calculus and linear algebra','Next'],['Cell biology, genetics, molecular biology','Next'],['Probability, statistics and differential equations','Intermediate'],['Machine learning and deep learning','Intermediate'],['Biochemistry and bioinformatics','Intermediate'],['Electronics, mechanics and control theory','Advanced'],['Computational biology, robotics and scientific AI','Advanced'],['Specializations and original research','Long-term']];
   let h=`<div class="home"><h1>The Scientist-Engineer Curriculum</h1><p class="lede">348 topics across 12 disciplines, from fractions to quantum computing. Each lesson builds from what you already know, with worked examples, practice problems and interactive figures. New here? Start with the preface.</p>
   <button class="prefcard" type="button" data-first="d0-1"><b>Start here: Preface</b><span>What this curriculum is, what's in each lesson, and how to study it so the knowledge sticks.</span></button>
-  <h2>The order to follow</h2><div class="path">${path.map((p,i)=>`<div class="row"><span class="n">${String(i+1).padStart(2,'0')}</span><span>${p[0]}</span><span class="w">${p[1]}</span></div>`).join('')}</div>
+  <h2>The study path</h2><p>Work through these 16 stages in order. Each stage only uses ideas from the stages before it, and mixes disciplines the way you'll need them: some maths, then the science that uses it, then the code to compute it. Open a stage to see its lessons; tick "I've mastered this" on a lesson to move on. Study time assumes about 1¾ hours per lesson to read, work the examples and do the practice problems.</p>
+  ${(()=>{const nx=nextInPath();if(!nx)return`<div class="cont"><span><small>Study path</small><b>Every lesson is marked mastered. Time for your own project.</b></span></div>`;const st=S.path[S.stageOf[nx]],started=S.pathSeq.some(i=>S.done.has(i));return`<button class="cont" type="button" data-first="${nx}"><span><small>${started?'Continue the path':'Start the path'} · Stage ${S.stageOf[nx]+1}: ${esc(st.name)}</small><b>${esc(S.byId[nx].t)}</b></span><span class="go">${started?'Continue':'Start'} →</span></button>`})()}
+  <div class="stages">${S.path.map((st,k)=>{const dn=st.ids.filter(i=>S.done.has(i)).length,n=st.ids.length,hrs=Math.round(st.ids.filter(i=>!i.startsWith('d0-')).length*1.75),cur=nextInPath(),op=cur&&S.stageOf[cur]===k;
+    return`<details class="stage${dn===n?' complete':''}"${op?' open':''}><summary><span class="n">${String(k+1).padStart(2,'0')}</span><span class="nm">${esc(st.name)}</span><span class="w">${st.when}</span><span class="sub"><span class="sbar"><i style="width:${100*dn/n}%"></i></span>${dn}/${n} mastered · ${n} lessons · ≈ ${hrs} h study</span></summary><ol>${st.ids.map(i=>{const t=S.byId[i];return`<li class="${S.done.has(i)?'dn':''}${S.written.has(i)?'':' nw'}"><a data-go="${i}">${esc(t.t)}</a><span class="dc">${t.d.num}${S.written.has(i)?'':' · not written yet'}</span></li>`}).join('')}</ol></details>`}).join('')}</div>
   <h2>Four levels for every subject</h2><div class="levels"><div><b>Understand</b><span>Explain it without notes.</span></div><div><b>Calculate</b><span>Solve problems on your own.</span></div><div><b>Implement</b><span>Rebuild it in code or an experiment.</span></div><div><b>Create</b><span>Use it to build something new.</span></div></div>
   <h2>Disciplines</h2><div class="disc-grid">${S.curr.filter(d=>d.id!=='d0').map(d=>{const dn=d.topics.filter(t=>S.done.has(t.id)).length,w=d.topics.filter(t=>S.written.has(t.id)).length;return`<button class="dcard" type="button" data-first="${d.topics[0].id}"><span class="rn">${d.num}</span><b>${esc(d.name)}</b><div class="bar"><i style="width:${100*dn/d.topics.length}%"></i></div><small>${dn}/${d.topics.length} mastered · ${w} written</small></button>`}).join('')}</div></div>`;
   $('#view').innerHTML=h;
-  $('#view').querySelectorAll('.dcard,.prefcard').forEach(b=>b.onclick=()=>location.hash=b.dataset.first);
+  $('#view').querySelectorAll('.dcard,.prefcard,.cont[data-first]').forEach(b=>b.onclick=()=>location.hash=b.dataset.first);
+  $('#view').querySelectorAll('.stage a[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
 }
 
 async function topicView(id){
@@ -235,9 +261,11 @@ async function topicView(id){
   $('#crumb').textContent=t.d.num+'. '+t.d.name+' › '+t.t;
   await loadDisc(t.d.id);
   if(S.cur!==id)return;
-  const L=S.lessons[id];const i=S.flat.indexOf(id);
-  const prev=S.flat[i-1],next=S.flat[i+1];
+  const L=S.lessons[id];const Q=seq(),i=Q.indexOf(id);
+  const prev=Q[i-1],next=Q[i+1];
+  const sk=S.stageOf[id],st=S.path[sk],si=st?st.ids.indexOf(id):-1;
   let h=`<div class="lesson-head"><div class="eyebrow">${t.d.num}.${t.i+1} · ${esc(t.d.name)}</div><h1>${esc(t.t)}</h1><div class="meta">${L?`<span class="pill tier-${L.tier}">${L.tier}</span><span class="pill">≈ ${L.min} min read</span>`:'<span class="pill">Lesson not written yet</span>'}<label class="master" for="masterBox"><input type="checkbox" id="masterBox" ${S.done.has(id)?'checked':''}> I've mastered this</label></div></div>`;
+  if(st)h+=`<div class="pathbar"><span>Study path · <b>Stage ${sk+1} of ${S.path.length}: ${esc(st.name)}</b> · lesson ${si+1} of ${st.ids.length}</span><label>Next/Prev follow <select id="orderSel"><option value="path"${navMode()==='path'?' selected':''}>the study path</option><option value="disc"${navMode()!=='path'?' selected':''}>the discipline</option></select></label></div>`;
   if(L){
     h+=(L.pre&&L.pre.length?`<p class="prereq">Before this: ${L.pre.map(p=>S.byId[p]?`<a data-go="${p}">${esc(S.byId[p].t)}</a>`:'').join(', ')}</p>`:'')+`<article class="lesson">${L.html}</article>`;
   }else{
@@ -247,6 +275,7 @@ async function topicView(id){
   const v=$('#view');v.innerHTML=h;
   v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
   $('#masterBox').onchange=e=>toggleDone(id,e.target.checked);
+  const os=$('#orderSel');if(os)os.onchange=e=>{store.set('sec-order',e.target.value);topicView(id)};
   if(window.renderMathInElement)try{renderMathInElement(v,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}
   if(window.VIZ)v.querySelectorAll('.viz[data-viz]').forEach(el=>{const f=VIZ[el.dataset.viz];if(f)try{f(el)}catch(e){console.error(e)}});
   $('#main').scrollTop=0;
@@ -257,8 +286,8 @@ function route(){
   renderNav();
   const on=$('.tp.on');if(on)on.scrollIntoView({block:'nearest'});
 }
-$('#prevBtn').onclick=()=>{const i=S.cur?S.flat.indexOf(S.cur):S.flat.length;location.hash=S.flat[Math.max(0,i-1)]};
-$('#nextBtn').onclick=()=>{const i=S.cur?S.flat.indexOf(S.cur):-1;location.hash=S.flat[Math.min(S.flat.length-1,i+1)]};
+$('#prevBtn').onclick=()=>{const Q=seq(),i=S.cur?Q.indexOf(S.cur):Q.length;location.hash=Q[Math.max(0,i-1)]};
+$('#nextBtn').onclick=()=>{const Q=seq();if(!S.cur){location.hash=nextInPath()||Q[0];return}const i=Q.indexOf(S.cur);location.hash=Q[Math.min(Q.length-1,i+1)]};
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')$('#nextBtn').click();if(e.key==='ArrowLeft')$('#prevBtn').click();});
 window.addEventListener('hashchange',route);
 
@@ -266,6 +295,7 @@ window.addEventListener('hashchange',route);
   try{S.curr=await (await fetch('curriculum.json')).json();}catch(e){$('#view').innerHTML='<div class="empty">The topic list did not load. Reload the page to try again.</div>';return;}
   S.curr.forEach(d=>d.topics.forEach((t,i)=>{t.d=d;t.i=i;S.byId[t.id]=t;S.flat.push(t.id)}));
   S.nTopics=S.flat.filter(i=>!i.startsWith('d0-')).length;
+  try{S.path=await (await fetch('path.json')).json();S.path.forEach((st,k)=>st.ids.forEach(i=>{if(S.byId[i]){S.stageOf[i]=k;S.pathSeq.push(i)}}));}catch(e){S.path=[];}
   await loadIndex();
   route();
 })();
