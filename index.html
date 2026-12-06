@@ -9,13 +9,11 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script>(function(){let t=null;try{t=JSON.parse(localStorage.getItem("sec-theme")||"null")}catch(e){}if(t!=="paper"&&t!=="night")t="paper";document.documentElement.dataset.theme=t})()</script>
 <style>
-/* Layout: fixed study index on the left, one lesson column on the right. Lab-notebook greens on cool paper. */
-:root{--bg:#f3f5f4;--panel:#e8ecea;--ink:#16211e;--muted:#5b6965;--line:#cfd7d4;--accent:#0d6b58;--accent-soft:#d5ebe4;--warn:#9a5b00;--card:#ffffff;
+/* Layout: fixed study index on the left, one lesson column on the right. Light (black on white) by default; Dark via data-theme="night". */
+:root{--bg:#ffffff;--panel:#f3f3f3;--ink:#000000;--muted:#555555;--line:#d4d4d4;--accent:#000000;--accent-soft:#ebebeb;--warn:#8a4f00;--card:#ffffff;
 --f-display:"Newsreader",Georgia,serif;--f-body:"Newsreader",Georgia,serif;--f-ui:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#121816;--panel:#19211e;--ink:#e3ebe8;--muted:#93a39e;--line:#2b3733;--accent:#4fc2a5;--accent-soft:#1d3a32;--warn:#e0a54a;--card:#18201d;color-scheme:dark}}
 :root[data-theme="paper"]{--bg:#ffffff;--panel:#f3f3f3;--ink:#000000;--muted:#555555;--line:#d4d4d4;--accent:#000000;--accent-soft:#ebebeb;--warn:#8a4f00;--card:#ffffff;color-scheme:light}
 :root[data-theme="night"]{--bg:#000000;--panel:#0c0c0c;--ink:#ffffff;--muted:#a6a6a6;--line:#2c2c2c;--accent:#ffffff;--accent-soft:#1e1e1e;--warn:#f2b55c;--card:#0a0a0a;color-scheme:dark}
-:root[data-theme="dark"]{--bg:#121816;--panel:#19211e;--ink:#e3ebe8;--muted:#93a39e;--line:#2b3733;--accent:#4fc2a5;--accent-soft:#1d3a32;--warn:#e0a54a;--card:#18201d;color-scheme:dark}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.5}
 *{box-sizing:border-box}
