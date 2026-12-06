@@ -248,8 +248,8 @@ function renderNav(){
   const n=[...S.done].filter(i=>!i.startsWith('d0-')).length;
   $('#ovNum').textContent=n+' / '+S.nTopics;$('#ovBar').style.width=(100*n/S.nTopics)+'%';$('#ovWritten').textContent=S.written.size;
 }
-function navMode(){return store.get('sec-order','path')}
-function seq(){return navMode()==='path'&&S.pathSeq.length?S.pathSeq:S.flat}
+function navMode(){return store.get('sec-side','path')==='path'?'path':'disc'}
+function seq(){return navMode()==='path'&&S.pathSeq.length?S.pathSeq:S.flat.filter(i=>!i.startsWith('d0-'))}
 function nextInPath(){return S.pathSeq.find(i=>!S.done.has(i)&&S.written.has(i))||S.pathSeq.find(i=>!S.done.has(i))}
 function toggleDone(id,v){v?S.done.add(id):S.done.delete(id);store.set('sec-done',[...S.done]);renderNav();const m=$('#masterBox');if(m&&S.cur===id)m.checked=v;}
 
@@ -262,7 +262,7 @@ $('#nav').addEventListener('click',e=>{
 });
 ['search','onlyWritten','hideDone'].forEach(id=>$('#'+id).addEventListener('input',renderNav));
 $('#homeBtn').onclick=()=>{location.hash='';route()};
-document.querySelectorAll('.seg button[data-side]').forEach(b=>b.onclick=()=>{store.set('sec-side',b.dataset.side);renderNav();const on=$('.tp.on');if(on)on.scrollIntoView({block:'nearest'})});
+document.querySelectorAll('.seg button[data-side]').forEach(b=>b.onclick=()=>{store.set('sec-side',b.dataset.side);if(S.cur)topicView(S.cur);renderNav();const on=$('.tp.on');if(on)on.scrollIntoView({block:'nearest'})});
 function markTheme(){const t=store.get('sec-theme','green');document.querySelectorAll('[data-theme-pick]').forEach(b=>{b.classList.toggle('on',b.dataset.themePick===t);b.setAttribute('aria-checked',b.dataset.themePick===t)})}
 document.querySelectorAll('[data-theme-pick]').forEach(b=>b.onclick=()=>{const t=b.dataset.themePick;store.set('sec-theme',t);if(t==='green')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;markTheme();route()});
 markTheme();
@@ -291,7 +291,7 @@ async function topicView(id){
   const prev=Q[i-1],next=Q[i+1];
   const sk=S.stageOf[id],st=S.path[sk],si=st?st.ids.indexOf(id):-1;
   let h=`<div class="lesson-head"><div class="eyebrow">${t.d.num}.${t.i+1} · ${esc(t.d.name)}</div><h1>${esc(t.t)}</h1><div class="meta">${L?`<span class="pill tier-${L.tier}">${L.tier}</span><span class="pill">≈ ${L.min} min read</span>`:'<span class="pill">Lesson not written yet</span>'}<label class="master" for="masterBox"><input type="checkbox" id="masterBox" ${S.done.has(id)?'checked':''}> I've mastered this</label></div></div>`;
-  if(st)h+=`<div class="pathbar"><span>Study path · <b>Stage ${sk+1} of ${S.path.length}: ${esc(st.name)}</b> · lesson ${si+1} of ${st.ids.length}</span><label>Next/Prev follow <select id="orderSel"><option value="path"${navMode()==='path'?' selected':''}>the study path</option><option value="disc"${navMode()!=='path'?' selected':''}>the discipline</option></select></label></div>`;
+  if(st)h+=`<div class="pathbar"><span>Study path · <b>Stage ${sk+1} of ${S.path.length}: ${esc(st.name)}</b> · lesson ${si+1} of ${st.ids.length}</span></div>`;
   if(L){
     h+=(L.pre&&L.pre.length?`<p class="prereq">Before this: ${L.pre.map(p=>S.byId[p]?`<a data-go="${p}">${esc(S.byId[p].t)}</a>`:'').join(', ')}</p>`:'')+`<article class="lesson">${L.html}</article>`;
   }else{
@@ -301,7 +301,6 @@ async function topicView(id){
   const v=$('#view');v.innerHTML=h;
   v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
   $('#masterBox').onchange=e=>toggleDone(id,e.target.checked);
-  const os=$('#orderSel');if(os)os.onchange=e=>{store.set('sec-order',e.target.value);topicView(id)};
   if(window.renderMathInElement)try{renderMathInElement(v,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}
   if(window.VIZ)v.querySelectorAll('.viz[data-viz]').forEach(el=>{const f=VIZ[el.dataset.viz];if(f)try{f(el)}catch(e){console.error(e)}});
   $('#main').scrollTop=0;
