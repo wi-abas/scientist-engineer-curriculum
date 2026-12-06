@@ -24,8 +24,14 @@ h1,h2,h3{text-wrap:balance}
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-columns:340px minmax(0,1fr);height:100%}
-.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.app{display:grid;grid-template-columns:var(--sw,340px) minmax(0,1fr);height:100%;transition:grid-template-columns .25s ease}
+.app.dragging{transition:none;user-select:none;cursor:col-resize}
+.app.collapsed{grid-template-columns:0 minmax(0,1fr)}
+.app.collapsed .side{visibility:hidden;border-right:0}
+.resizer{position:absolute;top:0;right:0;width:8px;height:100%;cursor:col-resize;z-index:6;touch-action:none}
+.resizer::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:2px;background:transparent;transition:background .15s}
+.resizer:hover::after,.app.dragging .resizer::after{background:var(--accent)}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;position:relative}
 .side-head{padding:18px 18px 12px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
 .brand{font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.15;cursor:pointer;background:none;border:0;color:var(--ink);text-align:left;padding:0}
 .overall{display:grid;gap:5px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -52,12 +58,12 @@ h1,h2,h3{text-wrap:balance}
 .tp .dn{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);margin-left:2px}
 .tp:has(.dn){grid-template-columns:22px minmax(0,1fr) auto auto}
 .tp .dot.w{background:var(--accent);border-color:var(--accent)}
-.menu-btn{display:none}
 @media (max-width:820px){
 .app{grid-template-columns:1fr}
 .side{position:fixed;inset:0 auto 0 0;width:min(340px,88vw);z-index:20;transform:translateX(-100%);transition:transform .2s}
 .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
-.menu-btn{display:inline-flex}
+.resizer{display:none}
+.app.collapsed .side{visibility:visible}
 }
 </style>
 <div class="app">
@@ -71,6 +77,7 @@ h1,h2,h3{text-wrap:balance}
 <div class="seg themes" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-theme-pick="paper" title="Black on white">Light</button><button type="button" role="radio" data-theme-pick="night" title="White on black">Dark</button></div>
 </div>
 <nav class="nav" id="nav"></nav>
+<div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar (drag; double-click to reset)" title="Drag to resize · double-click to reset"></div>
 </aside>
 
 <style>
@@ -257,7 +264,20 @@ document.querySelectorAll('.seg button[data-side]').forEach(b=>b.onclick=()=>{st
 function markTheme(){const t=document.documentElement.dataset.theme;document.querySelectorAll('[data-theme-pick]').forEach(b=>{b.classList.toggle('on',b.dataset.themePick===t);b.setAttribute('aria-checked',b.dataset.themePick===t)})}
 document.querySelectorAll('[data-theme-pick]').forEach(b=>b.onclick=()=>{const t=b.dataset.themePick;store.set('sec-theme',t);document.documentElement.dataset.theme=t;markTheme();route()});
 markTheme();
-$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+const app=document.querySelector('.app'),mob=()=>matchMedia('(max-width:820px)').matches;
+function setSW(w){w=Math.max(220,Math.min(640,Math.round(w)));app.style.setProperty('--sw',w+'px');return w}
+setSW(store.get('sec-sw',340));
+if(store.get('sec-collapsed',false))app.classList.add('collapsed');
+function syncMenu(){$('#menuBtn').textContent=mob()?'☰ Topics':(app.classList.contains('collapsed')?'☰ Show sidebar':'⟨ Hide sidebar')}
+syncMenu();addEventListener('resize',syncMenu);
+$('#menuBtn').onclick=()=>{if(mob()){$('#side').classList.toggle('open');return}const c=app.classList.toggle('collapsed');store.set('sec-collapsed',c);syncMenu()};
+(()=>{const r=$('#resizer');let on=false;
+  r.addEventListener('pointerdown',e=>{on=true;r.setPointerCapture(e.pointerId);app.classList.add('dragging');e.preventDefault()});
+  r.addEventListener('pointermove',e=>{if(!on)return;const x=e.clientX-app.getBoundingClientRect().left;if(x<150){app.classList.add('collapsed')}else{app.classList.remove('collapsed');setSW(x)}});
+  r.addEventListener('pointerup',e=>{if(!on)return;on=false;app.classList.remove('dragging');const c=app.classList.contains('collapsed');store.set('sec-collapsed',c);if(!c)store.set('sec-sw',parseInt(getComputedStyle(app).getPropertyValue('--sw')));syncMenu()});
+  r.addEventListener('dblclick',()=>{store.set('sec-sw',setSW(340))});
+  r.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();store.set('sec-sw',setSW(parseInt(getComputedStyle(app).getPropertyValue('--sw'))+(e.key==='ArrowLeft'?-20:20)))}});
+  r.tabIndex=0;})();
 
 function homeView(){
   S.cur=null;$('#crumb').textContent='Study path';
