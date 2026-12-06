@@ -37,7 +37,12 @@ h1,h2,h3{text-wrap:balance}
 .search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
 .side-tools{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px}
 .side-tools label{display:flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:13px}.seg button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:6px 4px;cursor:pointer}.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--accent);color:var(--bg);font-weight:600}.themes{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}.themes span{margin-right:2px}.themes button{width:22px;height:22px;padding:0;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center}.themes button i{display:block;width:16px;height:16px;border-radius:50%}.themes button.on{outline:2px solid var(--accent);outline-offset:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:13px}.seg button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:6px 4px;cursor:pointer}.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--accent);color:var(--bg);font-weight:600}.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.themes button{display:grid;justify-items:center;gap:4px;padding:6px 2px 5px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);font:600 11px/1 var(--f-ui);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,transform .15s}
+.themes button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.themes button i{display:grid;place-items:center;width:100%;max-width:44px;height:20px;border-radius:5px}
+.themes button i u{display:block;width:10px;height:10px;border-radius:50%}
+.themes button.on{border-color:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
 .nav{overflow-y:auto;padding:6px 0 24px;flex:1}
 .disc>button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px;align-items:baseline;padding:9px 18px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .disc>button:hover{background:var(--accent-soft)}
@@ -69,9 +74,14 @@ h1,h2,h3{text-wrap:balance}
 <button class="brand" id="homeBtn" type="button">The Scientist-Engineer Curriculum</button>
 <div class="overall"><div><span id="ovNum">0 / 348</span> topics mastered · <span id="ovWritten">0</span> lessons written</div><div class="bar"><i id="ovBar"></i></div></div>
 <input class="search" id="search" type="search" placeholder="Search 348 topics…" aria-label="Search topics">
-<div class="seg" role="tablist" aria-label="Sidebar view"><button type="button" role="tab" data-side="disc">Disciplines</button><button type="button" role="tab" data-side="path">Study path</button></div>
+<div class="seg" role="tablist" aria-label="Sidebar view"><button type="button" role="tab" data-side="path">Study path</button><button type="button" role="tab" data-side="disc">Disciplines</button></div>
 <div class="side-tools"><label for="onlyWritten"><input type="checkbox" id="onlyWritten"> Lessons written only</label><label for="hideDone"><input type="checkbox" id="hideDone"> Hide mastered</label></div>
-<div class="themes"><span>Theme</span><button type="button" data-theme-pick="green" title="Green (follows your system's light or dark mode)" aria-label="Green theme"><i style="background:#0d6b58"></i></button><button type="button" data-theme-pick="blue" title="Blue" aria-label="Blue theme"><i style="background:#1d5bbd"></i></button><button type="button" data-theme-pick="paper" title="Black on white" aria-label="Black on white theme"><i style="background:#fff;box-shadow:inset 0 0 0 4px #000"></i></button><button type="button" data-theme-pick="night" title="White on black" aria-label="White on black theme"><i style="background:#000;box-shadow:inset 0 0 0 4px #fff"></i></button></div>
+<div class="themes" role="radiogroup" aria-label="Theme">
+<button type="button" role="radio" data-theme-pick="green" title="Doom: green, follows your system's light or dark mode"><i style="background:#121816"><u style="background:#4fc2a5"></u></i>Doom</button>
+<button type="button" role="radio" data-theme-pick="blue" title="Stark: blue"><i style="background:#f1f4f9"><u style="background:#1d5bbd"></u></i>Stark</button>
+<button type="button" role="radio" data-theme-pick="night" title="Dark: white on black"><i style="background:#000"><u style="background:#fff"></u></i>Dark</button>
+<button type="button" role="radio" data-theme-pick="paper" title="Light: black on white"><i style="background:#fff;box-shadow:inset 0 0 0 1px #ccc"><u style="background:#000"></u></i>Light</button>
+</div>
 </div>
 <nav class="nav" id="nav"></nav>
 </aside>
@@ -93,7 +103,11 @@ h1,h2,h3{text-wrap:balance}
 
 <style>
 .home h1{font-family:var(--f-display);font-size:38px;line-height:1.1;margin:0 0 10px;font-weight:600}
-.home .lede{font-family:var(--f-body);font-size:19px;color:var(--muted);margin:0 0 28px;max-width:62ch}
+.home .lede{font-family:var(--f-body);font-size:19px;color:var(--muted);margin:0 0 18px;max-width:62ch}
+.pathnote{font-family:var(--f-ui);font-size:14px;color:var(--muted);margin:22px 0 8px}
+.home .stages{border-top:2px solid var(--accent)}
+.home .stage summary .nm{font-size:17px}
+.home .cont{padding:18px 20px;border-width:2px}.home .cont b{font-size:21px}
 .home h2{font-family:var(--f-display);font-size:24px;margin:36px 0 12px;font-weight:600}
 .path{display:grid;gap:0;border-top:1px solid var(--line)}
 .path .row{display:grid;grid-template-columns:40px 1fr 110px;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -220,9 +234,9 @@ function renderNav(){
   const q=$('#search').value.trim().toLowerCase(),ow=$('#onlyWritten').checked,hd=$('#hideDone').checked;
   const open=store.get('sec-open',{});
   let h='';
-  const pathMode=store.get('sec-side','disc')==='path'&&S.path.length;
+  const pathMode=store.get('sec-side','path')==='path'&&S.path.length;
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.side===(pathMode?'path':'disc')));
-  const groups=pathMode?S.path.map((st,k)=>({id:'p'+k,num:String(k+1).padStart(2,'0'),name:st.name,topics:st.ids.map(i=>S.byId[i]).filter(Boolean)})):S.curr;
+  const groups=pathMode?S.path.map((st,k)=>({id:'p'+k,num:String(k+1).padStart(2,'0'),name:st.name,topics:st.ids.map(i=>S.byId[i]).filter(Boolean)})):S.curr.filter(d=>d.id!=='d0');
   for(const d of groups){
     const ts=d.topics.filter(t=>(!q||t.t.toLowerCase().includes(q))&&(!ow||S.written.has(t.id))&&(!hd||!S.done.has(t.id)));
     if((q||ow||hd)&&!ts.length)continue;
@@ -253,21 +267,20 @@ $('#nav').addEventListener('click',e=>{
 ['search','onlyWritten','hideDone'].forEach(id=>$('#'+id).addEventListener('input',renderNav));
 $('#homeBtn').onclick=()=>{location.hash='';route()};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{store.set('sec-side',b.dataset.side);renderNav();const on=$('.tp.on');if(on)on.scrollIntoView({block:'nearest'})});
-function markTheme(){const t=store.get('sec-theme','green');document.querySelectorAll('[data-theme-pick]').forEach(b=>b.classList.toggle('on',b.dataset.themePick===t))}
+function markTheme(){const t=store.get('sec-theme','green');document.querySelectorAll('[data-theme-pick]').forEach(b=>{b.classList.toggle('on',b.dataset.themePick===t);b.setAttribute('aria-checked',b.dataset.themePick===t)})}
 document.querySelectorAll('[data-theme-pick]').forEach(b=>b.onclick=()=>{const t=b.dataset.themePick;store.set('sec-theme',t);if(t==='green')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;markTheme();route()});
 markTheme();
 $('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
 
 function homeView(){
   S.cur=null;$('#crumb').textContent='Study path';
-  let h=`<div class="home"><h1>The Scientist-Engineer Curriculum</h1><p class="lede">348 topics across 12 disciplines, from fractions to quantum computing. Each lesson builds from what you already know, with worked examples, practice problems and interactive figures. New here? Start with the preface.</p>
-  <button class="prefcard" type="button" data-first="d0-1"><b>Start here: Preface</b><span>What this curriculum is, what's in each lesson, and how to study it so the knowledge sticks.</span></button>
-  <h2>The study path</h2><p>Work through these 16 stages in order. Each stage only uses ideas from the stages before it, and mixes disciplines the way you'll need them: some maths, then the science that uses it, then the code to compute it. Open a stage to see its lessons; tick "I've mastered this" on a lesson to move on. Study time assumes about 1¾ hours per lesson to read, work the examples and do the practice problems.</p>
-  ${(()=>{const nx=nextInPath();if(!nx)return`<div class="cont"><span><small>Study path</small><b>Every lesson is marked mastered. Time for your own project.</b></span></div>`;const st=S.path[S.stageOf[nx]],started=S.pathSeq.some(i=>S.done.has(i));return`<button class="cont" type="button" data-first="${nx}"><span><small>${started?'Continue the path':'Start the path'} · Stage ${S.stageOf[nx]+1}: ${esc(st.name)}</small><b>${esc(S.byId[nx].t)}</b></span><span class="go">${started?'Continue':'Start'} →</span></button>`})()}
+  let h=`<div class="home"><h1>The Scientist-Engineer Curriculum</h1><p class="lede">348 topics, 12 disciplines, one path. Follow the 16 stages below in order: each lesson builds only on what came before, with worked examples, practice problems and interactive figures.</p>
+  ${(()=>{const nx=nextInPath();if(!nx)return`<div class="cont"><span><small>Study path</small><b>Every lesson is marked mastered. Time for your own project.</b></span></div>`;const st=S.path[S.stageOf[nx]],started=S.pathSeq.some(i=>S.done.has(i));return`<button class="cont" type="button" data-first="${nx}"><span><small>${started?'Continue the path':'Start the path with the preface'} · Stage ${S.stageOf[nx]+1}: ${esc(st.name)}</small><b>${esc(S.byId[nx].t)}</b></span><span class="go">${started?'Continue':'Start'} →</span></button>`})()}
+  <p class="pathnote">Open a stage to see its lessons. Tick "I've mastered this" at the top of a lesson to move on; the button above always takes you to your next one. Study time assumes about 1¾ hours per lesson.</p>
   <div class="stages">${S.path.map((st,k)=>{const dn=st.ids.filter(i=>S.done.has(i)).length,n=st.ids.length,hrs=Math.round(st.ids.filter(i=>!i.startsWith('d0-')).length*1.75),cur=nextInPath(),op=cur&&S.stageOf[cur]===k;
     return`<details class="stage${dn===n?' complete':''}"${op?' open':''}><summary><span class="n">${String(k+1).padStart(2,'0')}</span><span class="nm">${esc(st.name)}</span><span class="w">${st.when}</span><span class="sub"><span class="sbar"><i style="width:${100*dn/n}%"></i></span>${dn}/${n} mastered · ${n} lessons · ≈ ${hrs} h study</span></summary><ol>${st.ids.map(i=>{const t=S.byId[i];return`<li class="${S.done.has(i)?'dn':''}${S.written.has(i)?'':' nw'}"><a data-go="${i}">${esc(t.t)}</a><span class="dc">${t.d.num}${S.written.has(i)?'':' · not written yet'}</span></li>`}).join('')}</ol></details>`}).join('')}</div>
   <h2>Four levels for every subject</h2><div class="levels"><div><b>Understand</b><span>Explain it without notes.</span></div><div><b>Calculate</b><span>Solve problems on your own.</span></div><div><b>Implement</b><span>Rebuild it in code or an experiment.</span></div><div><b>Create</b><span>Use it to build something new.</span></div></div>
-  <h2>Disciplines</h2><div class="disc-grid">${S.curr.filter(d=>d.id!=='d0').map(d=>{const dn=d.topics.filter(t=>S.done.has(t.id)).length,w=d.topics.filter(t=>S.written.has(t.id)).length;return`<button class="dcard" type="button" data-first="${d.topics[0].id}"><span class="rn">${d.num}</span><b>${esc(d.name)}</b><div class="bar"><i style="width:${100*dn/d.topics.length}%"></i></div><small>${dn}/${d.topics.length} mastered · ${w} written</small></button>`}).join('')}</div></div>`;
+  <h2>Or browse by discipline</h2><div class="disc-grid">${S.curr.filter(d=>d.id!=='d0').map(d=>{const dn=d.topics.filter(t=>S.done.has(t.id)).length,w=d.topics.filter(t=>S.written.has(t.id)).length;return`<button class="dcard" type="button" data-first="${d.topics[0].id}"><span class="rn">${d.num}</span><b>${esc(d.name)}</b><div class="bar"><i style="width:${100*dn/d.topics.length}%"></i></div><small>${dn}/${d.topics.length} mastered · ${w} written</small></button>`}).join('')}</div></div>`;
   $('#view').innerHTML=h;
   $('#view').querySelectorAll('.dcard,.prefcard,.cont[data-first]').forEach(b=>b.onclick=()=>location.hash=b.dataset.first);
   $('#view').querySelectorAll('.stage a[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
