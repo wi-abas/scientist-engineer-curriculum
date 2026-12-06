@@ -37,12 +37,7 @@ h1,h2,h3{text-wrap:balance}
 .search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
 .side-tools{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px}
 .side-tools label{display:flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:13px}.seg button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:6px 4px;cursor:pointer}.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--accent);color:var(--bg);font-weight:600}.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.themes button{display:grid;justify-items:center;gap:4px;padding:6px 2px 5px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);font:600 11px/1 var(--f-ui);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,transform .15s}
-.themes button:hover{border-color:var(--accent);transform:translateY(-1px)}
-.themes button i{display:grid;place-items:center;width:100%;max-width:44px;height:20px;border-radius:5px}
-.themes button i u{display:block;width:10px;height:10px;border-radius:50%}
-.themes button.on{border-color:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:13px}.seg button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:6px 4px;cursor:pointer}.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--accent);color:var(--bg);font-weight:600}.seg.themes{grid-template-columns:repeat(4,1fr)}
 .nav{overflow-y:auto;padding:6px 0 24px;flex:1}
 .disc>button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px;align-items:baseline;padding:9px 18px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .disc>button:hover{background:var(--accent-soft)}
@@ -76,12 +71,7 @@ h1,h2,h3{text-wrap:balance}
 <input class="search" id="search" type="search" placeholder="Search 348 topics…" aria-label="Search topics">
 <div class="seg" role="tablist" aria-label="Sidebar view"><button type="button" role="tab" data-side="path">Study path</button><button type="button" role="tab" data-side="disc">Disciplines</button></div>
 <div class="side-tools"><label for="onlyWritten"><input type="checkbox" id="onlyWritten"> Lessons written only</label><label for="hideDone"><input type="checkbox" id="hideDone"> Hide mastered</label></div>
-<div class="themes" role="radiogroup" aria-label="Theme">
-<button type="button" role="radio" data-theme-pick="green" title="Doom: green, follows your system's light or dark mode"><i style="background:#121816"><u style="background:#4fc2a5"></u></i>Doom</button>
-<button type="button" role="radio" data-theme-pick="blue" title="Stark: blue"><i style="background:#f1f4f9"><u style="background:#1d5bbd"></u></i>Stark</button>
-<button type="button" role="radio" data-theme-pick="night" title="Dark: white on black"><i style="background:#000"><u style="background:#fff"></u></i>Dark</button>
-<button type="button" role="radio" data-theme-pick="paper" title="Light: black on white"><i style="background:#fff;box-shadow:inset 0 0 0 1px #ccc"><u style="background:#000"></u></i>Light</button>
-</div>
+<div class="seg themes" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-theme-pick="green" title="Green; follows your system's light or dark mode">Doom</button><button type="button" role="radio" data-theme-pick="blue" title="Blue">Stark</button><button type="button" role="radio" data-theme-pick="night" title="White on black">Dark</button><button type="button" role="radio" data-theme-pick="paper" title="Black on white">Light</button></div>
 </div>
 <nav class="nav" id="nav"></nav>
 </aside>
@@ -235,7 +225,7 @@ function renderNav(){
   const open=store.get('sec-open',{});
   let h='';
   const pathMode=store.get('sec-side','path')==='path'&&S.path.length;
-  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.side===(pathMode?'path':'disc')));
+  document.querySelectorAll('.seg button[data-side]').forEach(b=>b.classList.toggle('on',b.dataset.side===(pathMode?'path':'disc')));
   const groups=pathMode?S.path.map((st,k)=>({id:'p'+k,num:String(k+1).padStart(2,'0'),name:st.name,topics:st.ids.map(i=>S.byId[i]).filter(Boolean)})):S.curr.filter(d=>d.id!=='d0');
   for(const d of groups){
     const ts=d.topics.filter(t=>(!q||t.t.toLowerCase().includes(q))&&(!ow||S.written.has(t.id))&&(!hd||!S.done.has(t.id)));
@@ -266,7 +256,7 @@ $('#nav').addEventListener('click',e=>{
 });
 ['search','onlyWritten','hideDone'].forEach(id=>$('#'+id).addEventListener('input',renderNav));
 $('#homeBtn').onclick=()=>{location.hash='';route()};
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{store.set('sec-side',b.dataset.side);renderNav();const on=$('.tp.on');if(on)on.scrollIntoView({block:'nearest'})});
+document.querySelectorAll('.seg button[data-side]').forEach(b=>b.onclick=()=>{store.set('sec-side',b.dataset.side);renderNav();const on=$('.tp.on');if(on)on.scrollIntoView({block:'nearest'})});
 function markTheme(){const t=store.get('sec-theme','green');document.querySelectorAll('[data-theme-pick]').forEach(b=>{b.classList.toggle('on',b.dataset.themePick===t);b.setAttribute('aria-checked',b.dataset.themePick===t)})}
 document.querySelectorAll('[data-theme-pick]').forEach(b=>b.onclick=()=>{const t=b.dataset.themePick;store.set('sec-theme',t);if(t==='green')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;markTheme();route()});
 markTheme();
