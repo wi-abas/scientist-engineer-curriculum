@@ -1,52 +1,6 @@
 L = []
 def add(id, tier, html, pre=None): L.append(dict(id=id, tier=tier, html=html, pre=pre or []))
 
-add('d1-9', 'Core', r'''
-<p>A sequence is an ordered list of numbers; a series is what you get when you add them up. Series let you build complicated functions out of simple pieces, and they're how calculators actually compute $\sin$, $e^x$ and $\ln$.</p>
-
-<h2>Core ideas</h2>
-<h3>Sequences</h3>
-<p>A sequence $a_1,a_2,a_3,\dots$ can be given by a formula ($a_n=\frac{1}{n^2}$) or recursively ($a_{n+1}=2a_n+1$). Two families matter most:</p>
-<ul><li><b>Arithmetic:</b> add a constant $d$ each step. $a_n=a_1+(n-1)d$. Sum of the first $n$ terms: $S_n=\frac{n}{2}(a_1+a_n)$. (Pair the first with the last, the second with the second-last, and so on.)</li>
-<li><b>Geometric:</b> multiply by a constant $r$ each step. $a_n=a_1r^{n-1}$. Sum: $S_n=a_1\frac{1-r^n}{1-r}$.</li></ul>
-<p>A sequence <b>converges</b> to $L$ if its terms get and stay arbitrarily close to $L$. $\frac1n\to0$; $(-1)^n$ doesn't converge; $\left(1+\frac1n\right)^n\to e$.</p>
-
-<h3>Infinite series</h3>
-<p>$\sum_{n=1}^\infty a_n$ means the limit of the partial sums $S_N=a_1+\dots+a_N$. If that limit exists, the series converges. The geometric series is the model case:</p>
-$$\sum_{n=0}^{\infty}r^n=\frac{1}{1-r}\quad\text{if }|r|&lt;1.$$
-<div class="viz" data-viz="series"></div>
-<p>Terms going to zero is <b>necessary but not sufficient</b>. The harmonic series $1+\frac12+\frac13+\dots$ has terms going to zero but diverges: group the terms as $1+\frac12+(\frac13+\frac14)+(\frac15+\dots+\frac18)+\dots$ and each group is at least $\frac12$. Meanwhile $\sum\frac{1}{n^2}=\frac{\pi^2}{6}$ converges.</p>
-
-<h3>Convergence tests (the toolkit)</h3>
-<ul><li><b>Divergence test:</b> if $a_n\not\to0$, the series diverges.</li>
-<li><b>$p$-series:</b> $\sum\frac{1}{n^p}$ converges iff $p&gt;1$.</li>
-<li><b>Comparison:</b> if $0\le a_n\le b_n$ and $\sum b_n$ converges, so does $\sum a_n$.</li>
-<li><b>Ratio test:</b> if $\left|\frac{a_{n+1}}{a_n}\right|\to L$: converges if $L&lt;1$, diverges if $L&gt;1$. Best for factorials and exponentials.</li>
-<li><b>Alternating series:</b> $\sum(-1)^nb_n$ with $b_n$ decreasing to 0 converges.</li></ul>
-
-<h3>Power series and Taylor series</h3>
-<p>A power series is an "infinite polynomial" $\sum c_n(x-a)^n$. The Taylor series of a smooth function matches all its derivatives at a point $a$:</p>
-$$f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$$
-<p>The ones to know (around $a=0$):</p>
-$$e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\qquad\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\qquad\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots$$
-$$\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\qquad\frac{1}{1-x}=1+x+x^2+\cdots\;(|x|&lt;1)$$
-<p>Plug $ix$ into the series for $e^x$, separate real and imaginary terms, and you get exactly $\cos x+i\sin x$: that's the proof of Euler's formula.</p>
-<p>In physics, the first one or two terms are used constantly as approximations: $\sin\theta\approx\theta$ for small angles (pendulums), $(1+x)^n\approx1+nx$ for small $x$, $e^x\approx1+x$. Taylor expansion is also the basis of Newton's method and most numerical algorithms.</p>
-
-<h2>Worked example</h2>
-<div class="ex"><b>Example</b><p>A ball dropped from 10 m bounces back to 60% of its height each time. Total distance travelled?</p>
-<p>Down 10, then up and down $2\times(6+3.6+2.16+\cdots)$. That's $10+2\cdot\frac{6}{1-0.6}=10+30=40$ m.</p></div>
-
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>Sum of $3+7+11+\dots+99$.</p><details><summary>Show solution</summary><p>$a_n=3+4(n-1)=99\Rightarrow n=25$. $S=\frac{25}{2}(3+99)=1275$.</p></details></div>
-<div class="prob"><p>Write $0.\overline{27}$ as a fraction using a geometric series.</p><details><summary>Show solution</summary><p>$0.27+0.0027+\dots=\frac{0.27}{1-0.01}=\frac{27}{99}=\frac{3}{11}$.</p></details></div>
-<div class="prob"><p>Does $\sum\frac{n!}{10^n}$ converge?</p><details><summary>Show solution</summary><p>Ratio $=\frac{n+1}{10}\to\infty$. Diverges.</p></details></div>
-<div class="prob"><p>Use the first two nonzero terms of the series for $\cos x$ to estimate $\cos(0.2)$.</p><details><summary>Show solution</summary><p>$1-0.02=0.98$. True value $0.980067$.</p></details></div>
-<div class="prob"><p>Find the Taylor series of $e^{-x^2}$ around 0.</p><details><summary>Show solution</summary><p>Substitute $-x^2$ into $e^u$: $1-x^2+\frac{x^4}{2}-\frac{x^6}{6}+\cdots$. (This is how the normal distribution's integral is computed.)</p></details></div>
-</div>
-''', ['d1-7'])
-
 add('d1-10', 'Core', r'''
 <p>Calculus rests on one idea: what happens to a quantity as something gets <em>arbitrarily close</em> to a value, without having to get there. That's a limit. Derivatives and integrals are both defined as limits.</p>
 

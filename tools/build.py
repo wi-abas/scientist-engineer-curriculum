@@ -1,7 +1,8 @@
 import json, glob, importlib.util, os, re, sys
-os.makedirs('/home/claude/site/lessons', exist_ok=True)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
+os.makedirs(ROOT + '/lessons', exist_ok=True)
 allL = {}
-for f in sorted(glob.glob('/home/claude/src/*.py')):
+for f in sorted(glob.glob(ROOT + '/tools/src/*.py')):
     spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     for e in m.L:
@@ -11,9 +12,9 @@ for f in sorted(glob.glob('/home/claude/src/*.py')):
         allL[e['id']] = {'tier': e['tier'], 'min': max(3, round(words / 130)), 'pre': e.get('pre', []), 'html': html}
 
 # ---- inject static diagrams from /home/claude/figs/f_*.py (dict F: id -> [figure html])
-sys.path.insert(0, '/home/claude/figs')
+sys.path.insert(0, ROOT + '/tools/figs')
 FIG = {}
-for f in sorted(glob.glob('/home/claude/figs/f_*.py')):
+for f in sorted(glob.glob(ROOT + '/tools/figs/f_*.py')):
     spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     for k, v in m.F.items():
@@ -31,7 +32,7 @@ for k, figs in FIG.items():
         h = h[:nxt] + ''.join(figs[1:]) + h[nxt:]
     allL[k]['html'] = h
 print('figures injected into', len(FIG), 'lessons,', sum(len(v) for v in FIG.values()), 'figures')
-curr = json.load(open('/home/claude/site/curriculum.json'))
+curr = json.load(open(ROOT + '/curriculum.json'))
 ids = {t['id'] for d in curr for t in d['topics']}
 bad = [k for k in allL if k not in ids]
 assert not bad, bad
@@ -39,16 +40,16 @@ by = {}
 for k, v in allL.items():
     by.setdefault(k.split('-')[0], {})[k] = v
 for d, v in by.items():
-    json.dump(v, open(f'/home/claude/site/lessons/{d}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(v, open(f'{ROOT}/lessons/{d}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 order = [t['id'] for d in curr for t in d['topics']]
-json.dump([i for i in order if i in allL], open('/home/claude/site/lessons/index.json', 'w'))
+json.dump([i for i in order if i in allL], open(ROOT + '/lessons/index.json', 'w'))
 print('lessons:', len(allL), {d: len(v) for d, v in sorted(by.items(), key=lambda x: int(x[0][1:]))})
 # sanity: no raw '<' that isn't a tag
 for k, v in allL.items():
     for m in re.finditer(r'<(?![/a-zA-Z!])', v['html']):
         raise SystemExit(f'raw < in {k}: {v["html"][m.start()-30:m.start()+30]}')
 import subprocess
-r = subprocess.run(['node', '/tmp/chk.js'], capture_output=True, text=True)
+r = subprocess.run(['node', ROOT + '/tools/chk.js', ROOT + '/lessons'], capture_output=True, text=True)
 print(r.stdout.strip().splitlines()[-1] if r.stdout else r.stderr[-300:])
 for k, v in allL.items():
     t = re.sub(r'<pre>.*?</pre>|<code>.*?</code>', ' ', v['html'], flags=re.S).replace('$$', '')

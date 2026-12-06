@@ -1,7 +1,7 @@
 const katex=require('katex');const fs=require('fs');
 let bad=0;
-for(const f of fs.readdirSync('/home/claude/site/lessons')){if(f==='index.json')continue;
- const j=JSON.parse(fs.readFileSync('/home/claude/site/lessons/'+f));
+for(const f of fs.readdirSync(process.argv[2])){if(f==='index.json')continue;
+ const j=JSON.parse(fs.readFileSync(process.argv[2]+'/'+f));
  for(const [id,l] of Object.entries(j)){
   let h=l.html.replace(/<pre>[\s\S]*?<\/pre>/g,' ').replace(/<code>[\s\S]*?<\/code>/g,' ').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
   const re=/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g;let m;
