@@ -28,8 +28,10 @@ h1,h2,h3{text-wrap:balance}
 .app.dragging{transition:none;user-select:none;cursor:col-resize}
 .app.collapsed{grid-template-columns:0 minmax(0,1fr)}
 .app.collapsed .side{visibility:hidden;border-right:0}
-.resizer{position:absolute;top:0;right:0;width:8px;height:100%;cursor:col-resize;z-index:6;touch-action:none}
-.resizer::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:2px;background:transparent;transition:background .15s}
+.app{position:relative}
+.resizer{position:absolute;top:0;left:calc(var(--sw,340px) - 6px);width:12px;height:100%;cursor:col-resize;z-index:30;touch-action:none}
+.app.collapsed .resizer{display:none}
+.resizer::after{content:"";position:absolute;top:0;bottom:0;left:4.5px;width:3px;background:transparent;transition:background .15s}
 .resizer:hover::after,.app.dragging .resizer::after{background:var(--accent)}
 .side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;position:relative}
 .side-head{padding:18px 18px 12px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
@@ -67,6 +69,7 @@ h1,h2,h3{text-wrap:balance}
 }
 </style>
 <div class="app">
+<div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar (drag; double-click to reset)" title="Drag to resize · double-click to reset"></div>
 <aside class="side" id="side" aria-label="Curriculum index">
 <div class="side-head">
 <button class="brand" id="homeBtn" type="button">The Scientist-Engineer Curriculum</button>
@@ -77,7 +80,6 @@ h1,h2,h3{text-wrap:balance}
 <div class="seg themes" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-theme-pick="paper" title="Black on white">Light</button><button type="button" role="radio" data-theme-pick="night" title="White on black">Dark</button></div>
 </div>
 <nav class="nav" id="nav"></nav>
-<div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar (drag; double-click to reset)" title="Drag to resize · double-click to reset"></div>
 </aside>
 
 <style>
