@@ -1,0 +1,78 @@
+L = []
+def add(id, tier, html, pre=None): L.append(dict(id=id, tier=tier, html=html, pre=pre or []))
+
+add('d4-33', 'Advanced', r'''
+<p>Over a lifetime your body carries out something like $10^{16}$ cell divisions, and each one copies about six billion bases of DNA with a few errors. Simple arithmetic says that nearly every possible single mutation, including ones in genes that control growth, happens somewhere in your body many times over. So why doesn't everyone get cancer as a child? And why does cancer risk climb so steeply with age, so that a typical 80-year-old is many times more likely to be diagnosed with a common cancer such as colon cancer than a 40-year-old, not merely twice as likely? The answer is that one mutation is not enough. A cell must collect several specific changes, one after another, in the same lineage, and each change makes the cell a little more able to escape the body's controls. <b>Cancer</b> is a disease of cells that escape the controls on growth, evolve inside the body and invade other tissues. Cancer biology brings together genetics, cell signalling, immunology and evolution, and many of the most advanced medicines, from targeted drugs to engineered immune cells, came from it.</p>
+
+<h2>Core ideas</h2>
+
+<h3>1. Cancer is evolution inside the body</h3>
+<p>A tumour begins with one cell that acquires a change, a <b>somatic mutation</b> (one arising in a body cell, not inherited) or an <b>epigenetic</b> change (a change in which genes are switched on, without altering the DNA sequence), that lets it divide a little more or die a little less than its neighbours. Its descendants slowly outnumber normal cells. Among those many descendants, one acquires a second helpful change, and its descendants take over in turn. This is natural selection acting on cells, called <b>clonal evolution</b>: variation (random mutations), heredity (daughter cells inherit them) and differential survival (cells that grow faster leave more descendants). The result is not a single uniform population but a family tree of related <b>subclones</b>, which matters later for treatment.</p>
+<p>Where do the changes come from? Some are simply copying errors during normal division, and these account for a large share of cancers in tissues with many divisions. Others are caused by <b>carcinogens</b>, agents that damage DNA, such as chemicals in tobacco smoke and ultraviolet light; by some viruses (human papillomavirus, hepatitis B and C, Epstein–Barr virus) that carry growth-promoting genes or cause chronic inflammation; and by inherited mutations that give every cell a head start, as with BRCA1 and BRCA2, Lynch syndrome and Li–Fraumeni syndrome.</p>
+
+<h3>2. Why risk rises so steeply with age</h3>
+<p>Suppose a cell lineage must acquire $k$ independent rare changes, each happening at a small rate $u$ per year. The chance that one particular change has happened by age $t$ is about $ut$. The chance that all $k$ have happened is about $(ut)^k$ (divided by $k!$ if they must happen in a particular order, which does not affect the shape). The yearly incidence, the rate of new cases at age $t$, is the slope of that cumulative chance, so it grows like $t^{k-1}$.</p>
+<p>In the 1950s Peter Armitage and Richard Doll noticed that death rates for many common cancers rise roughly as the 5th or 6th power of age, which suggested about six or seven steps. With $k=6$, going from 40 to 80 multiplies incidence by $2^{5}=32$. One-hit diseases would show a flat incidence with age; multi-hit diseases show this steep curve. The model is simplified (some steps speed up the next ones, by causing faster division or faulty DNA repair), but the core idea, that cancer needs several hits, has been confirmed by sequencing tumours, which typically carry a handful of "driver" mutations among many harmless "passengers".</p>
+
+<h3>3. Accelerators and brakes</h3>
+<p>Cancer-causing changes fall into two groups with opposite logic.</p>
+<ul>
+<li><b>Oncogenes</b> are mutated or overactive versions of normal genes (<b>proto-oncogenes</b>) that promote growth, such as RAS, MYC, EGFR, HER2, BRAF and PIK3CA. A gain of function in <i>one</i> copy is enough, like an accelerator stuck down: the other, normal copy cannot cancel it. Oncogenes are activated by point mutations that lock a protein "on" (RAS stuck in its active state), by amplification (many extra copies of HER2), or by chromosome rearrangements that fuse two genes (BCR-ABL).</li>
+<li><b>Tumour suppressors</b> are genes that restrain growth or repair DNA, such as TP53, RB1, PTEN, APC and BRCA1/2. Losing <i>one</i> copy usually does little, because the other copy still makes enough working protein, like having one brake fail of two. Both copies must be lost.</li>
+</ul>
+<p>Alfred Knudson inferred the "two-hit" rule in 1971 from <b>retinoblastoma</b>, an eye cancer of young children. Some children got tumours in both eyes, early; others got a single tumour, later. He reasoned that children with the inherited form are born with one bad copy of the gene (later named RB1) in every cell, so a single further hit in any of the millions of retinal cells is enough, and that is likely to happen several times. Children with the sporadic form need two hits in the same cell, which is rare, so they get at most one tumour, later. The same logic explains inherited BRCA1 or BRCA2 mutations: every cell already has one hit.</p>
+<p>The most commonly mutated gene in cancer is TP53, altered in about half of all tumours. Its protein, p53, senses DNA damage and either pauses the cell cycle for repair or triggers <b>apoptosis</b> (programmed cell suicide). Losing it removes the check that would kill a damaged cell, and lets further mutations accumulate.</p>
+
+<h3>4. The hallmarks of cancer</h3>
+<p>Douglas Hanahan and Robert Weinberg summarised what a cell must achieve to become a dangerous tumour as a set of capabilities, the <b>hallmarks of cancer</b>: sustaining growth signals; evading growth suppressors; resisting cell death; replicative immortality (normal cells stop dividing after a limited number of divisions as the protective ends of chromosomes, telomeres, wear down; cancer cells usually switch on the enzyme telomerase to rebuild them); inducing <b>angiogenesis</b>, the growth of new blood vessels (a clump of cells cannot grow much beyond 1 to 2 mm without them, because oxygen diffuses only about 0.1 to 0.2 mm into tissue); invasion and metastasis; reprogramming metabolism (many tumours burn glucose to lactate even when oxygen is present, the <b>Warburg effect</b>, which supplies building blocks for growth); and evading immune destruction. Two enabling features drive the acquisition of these: genome instability and tumour-promoting inflammation. Later updates added further features, but the list is a useful checklist: each hallmark is a potential drug target.</p>
+
+<h3>5. The tumour as an ecosystem, and metastasis</h3>
+<p>A tumour is not just cancer cells. It contains fibroblasts, immune cells, blood vessels and the protein scaffold between cells, together called the <b>tumour microenvironment</b>, and these can feed the tumour or fight it. Most cancer deaths are caused not by the original (primary) tumour but by <b>metastasis</b>: spread to distant organs. To metastasise, a cell must break away and invade nearby tissue (often by switching to a mobile state called the epithelial–mesenchymal transition), enter a blood or lymph vessel, survive the journey, leave the vessel and grow in a foreign organ. Each step is inefficient, and most cells that enter the blood die, but tumours shed many cells, so a few succeed.</p>
+<p>Growth arithmetic shows why early detection is hard. A tumour 1 cm across holds about $10^9$ cells, which is about 30 doublings from a single cell ($2^{30}\approx10^9$). A tumour of about 1 kg, around $10^{12}$ cells, is often lethal, and that is only about 10 doublings further. By the time a tumour is big enough to feel or see on most scans, it has already completed about three-quarters of its doublings, and it may already have shed cells.</p>
+
+<h3>6. Treatment, and why tumours become resistant</h3>
+<p>The traditional treatments are surgery, radiotherapy and chemotherapy. Classical chemotherapy drugs damage DNA or block cell division. They preferentially hurt rapidly dividing cells, which is why side effects appear in tissues that divide fast: hair follicles, gut lining and bone marrow. Each cycle kills a fixed <i>fraction</i> of tumour cells rather than a fixed number (the "log-kill" idea), so repeated cycles are needed.</p>
+<p><b>Targeted therapies</b> attack the specific change a tumour depends on. Imatinib blocks the BCR-ABL fusion enzyme that drives chronic myeloid leukaemia, and it turned a disease with poor long-term survival into one where most patients now live a near-normal lifespan. Trastuzumab is an antibody against HER2 for HER2-amplified breast cancers. EGFR and ALK inhibitors treat lung cancers with those changes, and inhibitors of KRAS G12C, long thought impossible, now exist. <b>PARP inhibitors</b> use <b>synthetic lethality</b>: two repair pathways back each other up, and losing either alone is survivable but losing both is fatal. BRCA-deficient tumour cells have already lost one pathway (homologous recombination); blocking the PARP enzyme removes the backup, killing tumour cells while normal cells, which still have working BRCA, survive.</p>
+<p><b>Immunotherapy</b> recruits the immune system: checkpoint inhibitors release brakes on T cells and give lasting responses in some melanomas and lung cancers; CAR-T cells are a patient's T cells engineered to recognise a tumour protein, effective in some leukaemias and lymphomas. <b>Precision oncology</b> sequences each tumour to match drugs to its mutations, and "liquid biopsies" detect tumour DNA in blood to monitor treatment.</p>
+<p>Because a tumour is a diverse, evolving population of perhaps billions of cells, any single treatment selects for whatever subclones happen to resist it, just as antibiotics select resistant bacteria. A drug that kills 99.9% of $10^{10}$ cells leaves $10^7$, and if some of those were resistant they regrow. Strategies against this include combinations of drugs with different targets, switching drugs, and "adaptive therapy", which tries to keep drug-sensitive cells around to compete with resistant ones.</p>
+
+<h2>Worked examples</h2>
+<div class="ex"><b>Example 1: hits from the age curve</b>
+<p>The incidence of a cancer is 20 per 100,000 per year at age 50 and 160 at age 70. If incidence grows like $t^{k-1}$, estimate $k$.</p>
+<p>$(70/50)^{k-1}=160/20=8$. Taking logs: $(k-1)\ln1.4=\ln8$, so $k-1=2.079/0.336\approx6.2$, $k\approx7$. The data are consistent with about seven rate-limiting steps.</p></div>
+<div class="ex"><b>Example 2: retinoblastoma by numbers</b>
+<p>Suppose a retina has $10^6$ cells at risk and the chance that a given cell loses a given good copy of RB1 during development is $2\times10^{-6}$. How many tumours are expected in an eye with the inherited form versus the sporadic form?</p>
+<p>Inherited form (one hit already): $10^6\times2\times10^{-6}=2$ tumours per eye, so most such children get tumours, often in both eyes. Sporadic form (needs two hits in one cell): about $10^6\times(2\times10^{-6})^2=4\times10^{-6}$ per eye, so the disease is rare and almost always in one eye. (Real rates differ, but the contrast is the point.)</p></div>
+<div class="ex"><b>Example 3: log-kill</b>
+<p>A tumour of $10^{10}$ cells is treated with cycles that each kill 99% of the cells present. If no regrowth happened between cycles, how many cycles until fewer than one cell remains?</p>
+<p>Each cycle divides the number by 100, removing 2 orders of magnitude. From $10^{10}$ to below $10^0$ takes more than 5 cycles, so 6. In practice cells regrow between cycles and some are resistant, which is why cure is harder than this suggests. Note also that a tumour too small to detect (below about $10^9$ cells) is not the same as no tumour.</p></div>
+
+<h2>Common mistakes</h2>
+<div class="callout warn"><ul>
+<li><b>Thinking one mutation causes cancer.</b> Usually several driver changes in the same lineage are needed, which is why incidence rises steeply with age.</li>
+<li><b>Mixing up the genetics of oncogenes and suppressors.</b> Oncogenes: one activated copy is enough. Tumour suppressors: usually both copies must be lost.</li>
+<li><b>Treating a tumour as uniform.</b> It is a diverse population; resistance emerges by selection of pre-existing variants.</li>
+<li><b>Equating "undetectable" with "cured".</b> A billion cells can hide below the limit of imaging.</li>
+</ul></div>
+
+<h2>Check your understanding</h2>
+<ul>
+<li>Why does a multi-hit process make incidence rise as a high power of age?</li>
+<li>Why does an inherited mutation in a tumour suppressor raise risk so much if the other copy still works?</li>
+<li>Why can a tumour not grow beyond a few millimetres without angiogenesis?</li>
+<li>Explain synthetic lethality with PARP inhibitors.</li>
+<li>Why does targeted therapy often work dramatically at first and then fail?</li>
+</ul>
+
+<h2>Practice</h2>
+<div class="probs">
+<div class="prob"><p>Why do inherited BRCA1 mutations raise cancer risk dramatically even though cells still have one good copy?</p><details><summary>Show solution</summary><p>Every cell already carries one hit, so only one more somatic loss is needed to remove homologous-recombination repair, and there are billions of cells in which this can happen.</p></details></div>
+<div class="prob"><p>Explain why PARP inhibitors kill BRCA-deficient tumour cells but spare normal cells.</p><details><summary>Show solution</summary><p>Synthetic lethality: blocking PARP leads to DNA breaks that normal cells fix by homologous recombination using BRCA proteins. BRCA-deficient tumour cells cannot, accumulate damage and die.</p></details></div>
+<div class="prob"><p>Is a gene amplified 20-fold in a tumour more likely an oncogene or a tumour suppressor?</p><details><summary>Show solution</summary><p>An oncogene: more copies give more growth-promoting activity. Tumour suppressors are typically deleted or inactivated.</p></details></div>
+<div class="prob"><p>If incidence grows as $t^5$, by what factor does it rise from age 30 to age 60?</p><details><summary>Show solution</summary><p>$2^5=32$.</p></details></div>
+<div class="prob"><p>A tumour doubles every 100 days. How long does it take to grow from $10^9$ cells (about 1 cm) to $10^{12}$ cells?</p><details><summary>Show solution</summary><p>$10^3\approx2^{10}$, so about 10 doublings, or about 1,000 days (under 3 years), in practice slower as growth often decelerates.</p></details></div>
+<div class="prob"><p>Why does chemotherapy often cause hair loss and low blood counts?</p><details><summary>Show solution</summary><p>Classical chemotherapy targets rapidly dividing cells, and hair follicles and bone marrow contain many fast-dividing normal cells.</p></details></div>
+<div class="prob"><p>A tumour of $10^{10}$ cells contains resistant cells at a frequency of $10^{-7}$. A drug kills all sensitive cells. What is left?</p><details><summary>Show solution</summary><p>About $10^{10}\times10^{-7}=1{,}000$ resistant cells, which can regrow into a fully resistant tumour.</p></details></div>
+<div class="prob"><p>A tumour mutation disables p53. Give two consequences for the cell.</p><details><summary>Show solution</summary><p>Damaged cells no longer pause to repair or undergo apoptosis, so cells with DNA damage survive and keep dividing, and further mutations accumulate faster (genome instability).</p></details></div>
+</div>
+''', ['d4-20', 'd4-14', 'd4-27'])

@@ -12,12 +12,13 @@ Done:
 - Stage 8: d6-5, d6-14, d6-15, d6-17, d6-22, d6-25, d6-26, d6-8, d6-12, d6-13, d6-9, d6-16, d6-19, d6-20, d6-21, d6-24
 - Stage 9: d1-22, d1-36, d7-1, d7-2, d7-3, d7-4, d7-5, d7-6, d7-7, d7-8, d7-9, d7-10, d7-11, d7-12, d7-13, d7-14, d7-15, d7-16, d7-17, d7-18, d12-6, d7-19, d7-25
 - Stage 10: d1-39, d1-33, d1-38, d1-41, d1-40, d1-43, d2-12, d2-19, d2-20, d2-21, d2-22, d2-23, d2-24, d2-25, d2-26, d2-28, d2-30, d3-17, d3-19, d3-20, d3-21, d3-25, d3-26, d2-27, d3-18, d3-22, d3-27, d3-28
+- Stage 11: d4-25, d4-26, d4-27, d4-29, d4-30, d4-31, d4-33, d4-39, d4-40, d3-24, d5-2, d5-3, d5-4, d5-5, d5-6, d5-7, d5-8, d5-9, d5-10, d5-11, d5-12, d5-13, d5-14, d5-15, d5-16, d5-17, d5-18, d5-19, d5-21, d5-22, d5-23, d5-25
 - Stage 12: d4-35, d4-36, d4-37, d8-3, d8-4, d8-5, d8-6, d8-7, d8-8, d8-9, d8-10, d8-11, d8-12, d8-13, d8-15, d8-16, d8-17, d8-18, d8-19, d8-20, d8-21, d8-22, d8-23, d8-27, d8-28, d4-32, d4-34, d12-10, d12-9, d8-14, d8-26
 
 ## Resume here
 
-Next: Stage 11 (the human body and medicine; lesson list in REWRITE_BRIEF.md), then Stages 12–16 in order.
-Remaining: 80 deep + 40 medium = 120 lessons.
+Next: Stage 13 (engineering: mechanics, electronics and control; lesson list in REWRITE_BRIEF.md), then Stages 14–16 in order.
+Remaining: 34 deep + 23 medium = 57 lessons.
 Stages can run in parallel: a subagent in a git worktree (isolation: worktree) works on another stage's d*.json, then merge its branch.
 Note: tools/stat.py and tools/show.py read the main checkout's path, not a worktree's.
 Python raw strings: never write ''' inside lesson html (e.g. f''' ); use f^{(3)}.
