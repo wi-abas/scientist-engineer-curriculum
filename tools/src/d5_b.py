@@ -1,31 +1,6 @@
 L = []
 def add(id, tier, h, pre=None): L.append(dict(id=id, tier=tier, html=h, pre=pre or []))
 
-add('d5-15', 'Core', r'''
-<p>Neurology deals with disorders of the brain, spinal cord, nerves and muscles: stroke, epilepsy, dementia, Parkinson's disease, multiple sclerosis, migraine, neuropathies and more. Its central skill is localisation: working out where in the nervous system a problem lies from symptoms and examination.</p>
-<h2>Core ideas</h2>
-<h3>Localisation</h3>
-<p>Upper motor neuron lesions (brain, spinal cord) give weakness with spasticity, brisk reflexes and an upgoing plantar response; lower motor neuron lesions (anterior horn, nerve) give weakness with wasting, low tone, reduced reflexes, fasciculations. Sensory patterns (a "glove and stocking" neuropathy vs a level on the trunk from a cord lesion), cranial nerve findings, and laterality pin down the site. Time course suggests the cause: sudden (vascular), over days (inflammatory, infection), over months to years (degenerative, tumour).</p>
-<h3>Stroke</h3>
-<p>~85% ischaemic (blocked artery), ~15% haemorrhagic. Sudden focal deficit (face droop, arm weakness, speech problems: "FAST"). CT excludes bleeding; then thrombolysis (alteplase/tenecteplase within ~4.5 hours) and mechanical thrombectomy for large-vessel occlusions (up to 24 hours in selected patients). About 1.9 million neurons die per minute untreated. Secondary prevention: antiplatelets, statins, blood pressure control, anticoagulation for AF.</p>
-<h3>Epilepsy</h3>
-<p>Recurrent unprovoked seizures from abnormal synchronous neuronal firing. Focal or generalised. Diagnosis by history, EEG and MRI. About two-thirds become seizure-free on antiseizure medication; surgery or neuromodulation for drug-resistant cases.</p>
-<h3>Neurodegeneration</h3>
-<ul><li><b>Alzheimer's disease:</b> most common dementia; amyloid plaques and tau tangles; memory loss first. Anti-amyloid antibodies (lecanemab, donanemab) modestly slow early disease; blood biomarkers (p-tau217) are transforming diagnosis.</li>
-<li><b>Parkinson's disease:</b> loss of dopamine neurons; tremor, rigidity, slowness; α-synuclein aggregates. Levodopa, dopamine agonists, deep brain stimulation.</li>
-<li><b>ALS:</b> upper and lower motor neuron degeneration.</li></ul>
-<h3>Inflammatory and other</h3>
-<p>Multiple sclerosis (autoimmune demyelination; lesions separated in time and space; many disease-modifying therapies), migraine (CGRP-targeting drugs), peripheral neuropathy (diabetes is the leading cause), Guillain–Barré, myasthenia gravis, CNS infections.</p>
-<h3>Investigations</h3>
-<p>MRI, CT, EEG, nerve conduction studies and EMG, lumbar puncture (CSF analysis), genetic testing.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>Left arm and leg weakness with brisk reflexes and slurred speech, sudden onset. Where and what?</p><details><summary>Show solution</summary><p>Right hemisphere (contralateral), upper motor neuron pattern, sudden onset: likely stroke.</p></details></div>
-<div class="prob"><p>Wasting and fasciculations in the hand with absent reflexes in that arm. UMN or LMN?</p><details><summary>Show solution</summary><p>Lower motor neuron.</p></details></div>
-<div class="prob"><p>Why must haemorrhage be excluded before thrombolysis?</p><details><summary>Show solution</summary><p>Clot-dissolving drugs would worsen bleeding into the brain.</p></details></div>
-</div>
-''', ['d4-31', 'd5-4'])
-
 add('d5-16', 'Core', r'''
 <p>Endocrinology and metabolism in the clinic covers diabetes, obesity, thyroid, adrenal, pituitary, bone and lipid disorders. Diabetes and obesity alone affect hundreds of millions of people and drive cardiovascular, kidney and eye disease.</p>
 <h2>Core ideas</h2>

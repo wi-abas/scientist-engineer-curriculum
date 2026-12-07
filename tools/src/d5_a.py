@@ -33,28 +33,3 @@ add('d5-1', 'Foundation', r'''
 </div>
 ''')
 
-add('d5-13', 'Advanced', r'''
-<p>Oncology is the clinical discipline of cancer: diagnosis, staging, treatment and survivorship. It builds on cancer biology but adds the practical questions of how a specific patient's cancer is classified, what treatment offers the best balance of benefit and harm, and how outcomes are measured.</p>
-<h2>Core ideas</h2>
-<h3>Diagnosis</h3>
-<p>Symptoms, screening, or incidental imaging findings lead to a <b>biopsy</b>: histology gives the cancer type and grade (how abnormal cells look); immunohistochemistry and molecular tests give subtype and targetable alterations (HER2, EGFR, ALK, BRAF, MSI, PD-L1). Imaging (CT, MRI, PET) and sometimes blood markers complete the picture.</p>
-<h3>Staging</h3>
-<p>The <b>TNM</b> system: Tumour size/extent, Nodes involved, Metastasis. Combined into stages I–IV, which strongly predict prognosis and guide treatment. Haematological cancers use other systems.</p>
-<h3>Treatment modalities</h3>
-<ul><li><b>Surgery:</b> cures many localised solid tumours.</li>
-<li><b>Radiotherapy:</b> external beam (IMRT, stereotactic, proton) or brachytherapy; delivered in fractions to let normal tissue recover.</li>
-<li><b>Systemic therapy:</b> chemotherapy, hormone therapy (tamoxifen, aromatase inhibitors, androgen deprivation), targeted therapy, immunotherapy, antibody–drug conjugates, cell therapy.</li></ul>
-<p>Intent: <b>curative</b> (often combined: neoadjuvant before surgery to shrink, adjuvant after to kill micrometastases) or <b>palliative</b> (prolong life, control symptoms). Decisions are made by multidisciplinary tumour boards.</p>
-<h3>Measuring benefit</h3>
-<p>Overall survival (gold standard), progression-free survival, response rate (RECIST criteria for tumour shrinkage), quality of life. Five-year survival varies hugely: &gt;90% for early breast and prostate, &lt;15% for pancreatic cancer. Hazard ratios from randomised trials quantify relative benefit; absolute benefit matters more to patients.</p>
-<h3>Screening and prevention</h3>
-<p>Proven screening: cervical (HPV testing), colorectal (FIT, colonoscopy), breast (mammography), lung (low-dose CT in heavy smokers). Screening has harms: overdiagnosis of indolent cancers, false positives. Prevention: tobacco control (largest single cause), HPV and hepatitis B vaccination, alcohol reduction, sun protection, weight and activity.</p>
-<h3>Toxicity and supportive care</h3>
-<p>Chemotherapy: nausea, hair loss, low blood counts (febrile neutropenia is an emergency), neuropathy. Immunotherapy: immune-related inflammation of any organ. Palliative care alongside treatment improves quality of life and sometimes survival.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>A trial reports a hazard ratio of 0.75 for death. What does that mean?</p><details><summary>Show solution</summary><p>At any time, patients on the new treatment had a 25% lower instantaneous risk of dying than controls (assuming proportional hazards). Absolute benefit depends on baseline risk.</p></details></div>
-<div class="prob"><p>Why does a chemotherapy patient with fever need urgent assessment?</p><details><summary>Show solution</summary><p>Possible febrile neutropenia: infections can progress to sepsis rapidly without neutrophils; immediate antibiotics are needed.</p></details></div>
-<div class="prob"><p>What is overdiagnosis in screening?</p><details><summary>Show solution</summary><p>Detecting cancers that would never have caused symptoms or death, leading to unnecessary treatment.</p></details></div>
-</div>
-''', ['d4-33', 'd5-4'])
