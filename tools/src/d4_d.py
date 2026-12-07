@@ -109,31 +109,6 @@ add('d4-34', 'Advanced', r'''
 </div>
 ''', ['d4-22', 'd4-23'])
 
-add('d4-35', 'Advanced', r'''
-<p>Systems biology studies how components (genes, proteins, metabolites) interact to produce the behaviour of cells and organisms. It combines large-scale measurements with mathematical models, asking questions reductionism alone can't answer: why oscillations, switches or robustness emerge.</p>
-<h2>Core ideas</h2>
-<h3>Networks</h3>
-<p>Biology as graphs: protein–protein interaction networks, gene regulatory networks, metabolic networks, signalling networks. Typical properties: a few highly connected hubs, modularity, recurring motifs (feed-forward loops, negative and positive feedback). Network analysis predicts gene function ("guilt by association") and disease modules.</p>
-<h3>Dynamic models</h3>
-<p>Write ODEs for concentrations: production minus degradation, with regulation terms. Gene regulation is often modelled with Hill functions $\frac{x^n}{K^n+x^n}$, where $n$ (cooperativity) sharpens responses. Design principles discovered this way:</p>
-<ul><li><b>Negative feedback:</b> speeds response, reduces noise; with delay, produces <b>oscillations</b> (circadian clocks, p53 pulses, the "repressilator" synthetic circuit).</li>
-<li><b>Positive feedback:</b> bistability and memory (cell fate decisions, the lac operon, cell-cycle commitment).</li>
-<li><b>Incoherent feed-forward loops:</b> pulse generation, adaptation, fold-change detection.</li>
-<li><b>Robustness:</b> bacterial chemotaxis adapts perfectly to any background level through integral feedback.</li></ul>
-<h3>Stochasticity</h3>
-<p>Small numbers of molecules (a few copies of a transcription factor, one or two gene copies) make expression noisy. Identical cells in identical environments differ. Modelled with the chemical master equation and simulated with the Gillespie algorithm. Noise can be harmful or useful (bet-hedging in bacterial persistence).</p>
-<h3>Constraint-based metabolic models</h3>
-<p><b>Flux balance analysis:</b> genome-scale stoichiometric matrix $S$, steady state $S\mathbf v=0$, bounds on fluxes, and linear programming to maximise an objective (growth). Predicts gene knockout effects and guides metabolic engineering without knowing kinetic parameters.</p>
-<h3>Omics and data-driven systems biology</h3>
-<p>Transcriptomics, proteomics, metabolomics, single-cell and spatial data, perturbation screens; inferring networks from data; multi-omics integration; whole-cell models; and increasingly ML foundation models trained on cell data (see bioinformatics).</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>A protein is made at rate 10 nM/min and degraded with half-life 20 min. Steady-state level?</p><details><summary>Show solution</summary><p>$k=\ln2/20=0.0347$/min; steady state $=10/0.0347\approx288$ nM. Time to reach it is set by the degradation rate (~4–5 half-lives).</p></details></div>
-<div class="prob"><p>What does increasing the Hill coefficient do to a dose–response curve?</p><details><summary>Show solution</summary><p>Makes it steeper (more switch-like) around $K$.</p></details></div>
-<div class="prob"><p>FBA predicts a knockout is lethal but the strain grows. Two possible reasons?</p><details><summary>Show solution</summary><p>Missing alternative pathway or isozyme in the model; wrong medium or objective assumptions; gene annotation errors.</p></details></div>
-</div>
-''', ['d4-11', 'd1-32', 'd1-35'])
-
 add('d4-36', 'Advanced', r'''
 <p>Structural biology determines the 3D shapes of biological molecules and complexes, revealing how they work at atomic detail. It's the foundation of rational drug design, protein engineering, and understanding mechanisms from ion channels to the ribosome.</p>
 <h2>Core ideas</h2>

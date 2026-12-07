@@ -7,7 +7,7 @@ add('d8-18', 'Advanced', r'''
 <h2>Core ideas</h2>
 
 <h3>1. One equation: from energy to probability</h3>
-<p>Consider a protein that can be either folded (F) or unfolded (U), flipping back and forth. At equilibrium the ratio of the two populations is a constant, $K=[U]/[F]$. Thermodynamics links this ratio to the <b>free energy difference</b> between the states (the energy change adjusted for entropy, the number of ways each state can be arranged):</p>
+<p>Consider a protein that can be either folded (F) or unfolded (U), flipping back and forth. At equilibrium the ratio of the two populations is a constant, $K=[U]/[F]$. Thermodynamics links this ratio to the <b>free energy difference</b> between the states (the energy change adjusted for entropy, the number of ways each state can be arranged) by an exponential law.</p>
 $$\Delta G=-RT\ln K\qquad\Longleftrightarrow\qquad K=e^{-\Delta G/RT}.$$
 <p>Here $R$ is the gas constant and $T$ the absolute temperature; at 25 °C, $RT=0.593$ kcal/mol. The exponential is the crucial feature: free energy is the logarithm of a probability ratio, so adding a fixed amount of energy multiplies the ratio by a fixed factor. Every $RT\ln10=1.36$ kcal/mol changes $K$ tenfold.</p>
 
