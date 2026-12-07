@@ -56,23 +56,6 @@ add('d11-13', 'Foundation', r'''
 ('Why is a biosafety cabinet not interchangeable with a chemical fume hood?', 'A fume hood exhausts chemicals but doesn\'t protect the sample from contamination; a Class II cabinet uses HEPA-filtered laminar flow to protect both user and sample, and many recirculate air, making them unsuitable for volatile chemicals.'),
 ('What should you do after a minor spill that was cleaned up with no injury?', 'Report it as a near-miss and review the procedure: near-misses reveal hazards before someone is hurt.')), [])
 
-add('d11-14', 'Core', r'''
-<p>Scientific visualisation turns data into images that reveal structure and communicate findings honestly. A well-made figure can carry an argument; a misleading one can carry a false argument just as effectively.</p>
-<h2>Core ideas</h2>
-<h3>Match the chart to the question</h3>
-<p>Distribution (histogram, density, box plot with points, violin), comparison (dot plot, grouped bars with data shown), relationship (scatter, with a fitted line and its uncertainty), composition (stacked bar; avoid pie charts beyond a couple of slices), trend over time (line), uncertainty (error bars, bands, ensembles), high dimensions (small multiples, parallel coordinates, dimensionality reduction).</p>
-<h3>Perceptual principles</h3>
-<p>People judge position most accurately, then length, then angle, area and colour. Hence dot plots beat pie charts, and area-encoded bubbles mislead. Small multiples (a grid of the same plot across conditions) exploit this and beat cramming series into one panel. Use direct labelling instead of legends where possible, remove non-data ink, and keep a high data-to-ink ratio.</p>
-<h3>Colour</h3>
-<p>Sequential for ordered magnitudes (viridis: perceptually uniform and colour-blind safe), diverging for signed data centred at a meaningful midpoint, qualitative for categories (limit to ~8). Avoid rainbow/jet: it creates false boundaries and fails in greyscale. About 8% of men have colour-vision deficiency: check with simulators and use redundant encoding (shape, line type).</p>
-<h3>Honesty</h3>
-<p>Show the data, not just summaries (dynamite plots of mean ± SEM hide distributions and n). Don't truncate bar axes; be explicit when truncating line axes. State what error bars mean. Use log scales when spans are multiplicative, and label them clearly. Don't cherry-pick representative images: show quantification and, where possible, all replicates.</p>
-<h3>Tools and craft</h3>
-<p>matplotlib, seaborn and plotnine (Python); ggplot2 (R); Vega-Lite and D3 for interactive web; Inkscape or Illustrator for final touch-ups (export vector PDF/SVG, keep text as text). Scripted figures are reproducible; manual edits should be the last step and documented. Check journal requirements (size, fonts, resolution).</p>
-''' + P(('A bar chart of means shows a clear difference; the underlying data are bimodal in one group. What\'s lost?', 'The distribution: two subpopulations are hidden by the mean. Plot the points or a violin/density.'),
-('Why avoid rainbow colour maps for continuous data?', 'They are not perceptually uniform: equal data steps look unequal, and sharp apparent boundaries appear where none exist.'),
-('When is a log axis appropriate?', 'When values span orders of magnitude or relative (multiplicative) change is the meaningful comparison, e.g. gene expression, concentrations, growth.')), ['d8-29'])
-
 add('d11-15', 'Core', r'''
 <p>Technical writing conveys complex work precisely to a specific audience. In science, the writing <em>is</em> the deliverable: unpublished or unclear work has little effect.</p>
 <h2>Core ideas</h2>

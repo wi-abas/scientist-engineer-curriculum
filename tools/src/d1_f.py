@@ -1,48 +1,6 @@
 L = []
 def add(id, tier, html, pre=None): L.append(dict(id=id, tier=tier, html=html, pre=pre or []))
 
-add('d1-37', 'Advanced', r'''
-<p>Fourier's insight: any reasonable signal is a sum of sine waves of different frequencies. The Fourier transform switches between "what the signal does over time" and "which frequencies it contains". It underlies audio, image compression (JPEG, MP3), MRI, X-ray crystallography, spectroscopy, solving PDEs, and fast multiplication of huge numbers.</p>
-
-<h2>Core ideas</h2>
-<h3>Fourier series (periodic signals)</h3>
-<p>A function with period $2\pi$ can be written</p>
-$$f(x)=\frac{a_0}{2}+\sum_{n=1}^\infty\left(a_n\cos nx+b_n\sin nx\right),\qquad a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx,\;b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx.$$
-<p>The coefficient formulas work because sines and cosines of different frequencies are <b>orthogonal</b>: integrating $f$ against $\sin nx$ picks out only the $\sin nx$ component, exactly like taking a dot product with a basis vector. Watch a square wave being assembled:</p>
-<div class="viz" data-viz="fourier"></div>
-<p>Smooth functions have coefficients that decay fast; jumps make them decay slowly ($\sim1/n$), and the partial sums overshoot by about 9% near each jump (the Gibbs phenomenon).</p>
-
-<h3>Complex form</h3>
-<p>Using $e^{inx}=\cos nx+i\sin nx$: $f(x)=\sum_{n=-\infty}^\infty c_ne^{inx}$ with $c_n=\frac{1}{2\pi}\int f(x)e^{-inx}dx$. Cleaner, and how it's done in practice.</p>
-
-<h3>The Fourier transform (non-periodic signals)</h3>
-<p>Let the period go to infinity and the discrete frequencies merge into a continuum:</p>
-$$\hat f(\omega)=\int_{-\infty}^\infty f(t)e^{-i\omega t}dt,\qquad f(t)=\frac{1}{2\pi}\int_{-\infty}^\infty\hat f(\omega)e^{i\omega t}d\omega.$$
-<p>$|\hat f(\omega)|$ is the amplitude at frequency $\omega$ and its angle is the phase.</p>
-
-<h3>Properties that make it powerful</h3>
-<ul><li><b>Derivatives become multiplication:</b> $\widehat{f'}=i\omega\hat f$. Linear differential equations turn into algebra.</li>
-<li><b>Convolution becomes multiplication:</b> $\widehat{f*g}=\hat f\hat g$. Filtering, blurring and the response of any linear time-invariant system are convolutions.</li>
-<li><b>Uncertainty principle:</b> a signal can't be narrow in both time and frequency. A short pulse has a broad spectrum. The same maths gives Heisenberg's uncertainty principle, since position and momentum wavefunctions are Fourier transforms of each other.</li>
-<li><b>A Gaussian transforms into a Gaussian.</b></li></ul>
-
-<h3>The discrete Fourier transform and the FFT</h3>
-<p>Sampled data $x_0,\dots,x_{N-1}$ has DFT $X_k=\sum_nx_ne^{-2\pi ikn/N}$. Computed directly it costs $O(N^2)$; the <b>Fast Fourier Transform</b> (Cooley–Tukey) does it in $O(N\log N)$ by splitting into even and odd halves recursively. For a million points that's about 50,000 times faster. Use <code>numpy.fft</code>.</p>
-<p><b>Sampling theorem (Nyquist–Shannon):</b> to capture frequencies up to $f_{\max}$, sample faster than $2f_{\max}$. Otherwise high frequencies masquerade as low ones (<b>aliasing</b>: wagon wheels appearing to spin backwards in films). CD audio samples at 44.1 kHz to cover human hearing up to ~20 kHz.</p>
-
-<h2>Worked example</h2>
-<div class="ex"><b>Example</b><p>Find the Fourier series of $f(x)=x$ on $(-\pi,\pi)$.</p>
-<p>$f$ is odd, so $a_n=0$. $b_n=\frac1\pi\int_{-\pi}^\pi x\sin nx\,dx=\frac{2(-1)^{n+1}}{n}$. So $x=2\left(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\right)$. Set $x=\pi/2$: $\frac\pi4=1-\frac13+\frac15-\cdots$, the Leibniz series for $\pi$.</p></div>
-
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>A signal is $3\sin(2\pi\cdot50t)+\sin(2\pi\cdot120t)$. What would its spectrum show?</p><details><summary>Show solution</summary><p>Two peaks: at 50 Hz (amplitude 3) and 120 Hz (amplitude 1), mirrored at negative frequencies.</p></details></div>
-<div class="prob"><p>You sample a 700 Hz tone at 1000 Hz. At what frequency does it appear?</p><details><summary>Show solution</summary><p>Aliased to $|700-1000|=300$ Hz.</p></details></div>
-<div class="prob"><p>Show $\int_{-\pi}^{\pi}\sin mx\sin nx\,dx=0$ for $m\ne n$.</p><details><summary>Show solution</summary><p>$\sin mx\sin nx=\frac12[\cos(m-n)x-\cos(m+n)x]$; each cosine integrates to zero over a full period.</p></details></div>
-<div class="prob"><p>Why does convolution become multiplication useful for blurring a 4000×4000 image with a large kernel?</p><details><summary>Show solution</summary><p>Direct convolution with a $k\times k$ kernel costs $O(N^2k^2)$. FFT both, multiply pointwise, inverse FFT: $O(N^2\log N)$, independent of kernel size.</p></details></div>
-</div>
-''', ['d1-21', 'd1-8', 'd1-12'])
-
 add('d1-38', 'Advanced', r'''
 <p>The Laplace transform turns linear differential equations into algebraic equations, including initial conditions and sudden inputs like switches and impulses. It's the native language of control engineering and circuit analysis, where it's called the "$s$-domain".</p>
 

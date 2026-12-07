@@ -296,34 +296,6 @@ traj, v = verlet(np.array([1.0, 0.0]), np.array([0.0, 1.1]), accel, 0.01, 5000)
 </div>
 ''', ['d1-34', 'd1-32', 'd6-27'])
 
-add('d2-29', 'Core', r'''
-<p>Experimental physics is the craft of getting trustworthy numbers from nature: designing measurements, building and calibrating instruments, recording data and quantifying how wrong it might be. These skills transfer to every lab science and to engineering testing.</p>
-<h2>Core ideas</h2>
-<h3>Designing a measurement</h3>
-<p>Start from the quantity you want and the precision you need. Identify the dominant sources of error before building anything (an error budget). Measure differences or ratios when you can, so common systematic errors cancel. Vary one parameter at a time, or use designed experiments for many factors.</p>
-<h3>The measurement chain</h3>
-<p>Physical quantity → sensor/transducer → signal conditioning (amplification, filtering) → analog-to-digital conversion → storage and analysis. Each stage adds noise, offset, gain error, nonlinearity, limited bandwidth and resolution. ADC resolution: an $n$-bit converter over range $R$ resolves $R/2^n$.</p>
-<h3>Calibration</h3>
-<p>Compare your instrument against known standards across the range you'll use, fit a calibration curve, and check it periodically for drift. Traceability: your standard was calibrated against a better one, back to SI definitions.</p>
-<h3>Noise</h3>
-<ul><li><b>Thermal (Johnson) noise:</b> $V_{rms}=\sqrt{4k_BTR\Delta f}$; reduce with lower bandwidth or temperature.</li>
-<li><b>Shot noise:</b> from discrete charges or photons, $\propto\sqrt{N}$; sets the limit for counting experiments (signal-to-noise $\sqrt N$).</li>
-<li><b>1/f (flicker) noise:</b> dominates at low frequency; avoid by modulating the signal to higher frequency (chopping) and using a <b>lock-in amplifier</b> to detect only at the modulation frequency.</li>
-<li>Interference: 50/60 Hz mains pickup, ground loops; fix with shielding, twisted pairs and proper grounding.</li></ul>
-<p>Averaging $N$ independent measurements improves random noise by $\sqrt N$ but never removes systematic error.</p>
-<h3>Analysing data</h3>
-<p>Plot raw data first. Fit models with appropriate weights ($\chi^2=\sum\frac{(y_i-f(x_i))^2}{\sigma_i^2}$; a good fit has reduced $\chi^2\approx1$). Report parameters with uncertainties (from the fit covariance or bootstrap). Look at residuals. Plan blind analyses for important results to avoid unconsciously steering toward expectations.</p>
-<h3>Lab notebooks and records</h3>
-<p>Record everything as you go, with dates, settings, instrument serial numbers, environmental conditions and what went wrong. Keep raw data untouched. An experiment someone else can't reproduce from your notes is unfinished.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>A 12-bit ADC spans 0–5 V. Smallest voltage step?</p><details><summary>Show solution</summary><p>$5/4096=1.22$ mV.</p></details></div>
-<div class="prob"><p>Thermal noise of a 1 MΩ resistor at 300 K over 10 kHz bandwidth?</p><details><summary>Show solution</summary><p>$\sqrt{4\times1.38\times10^{-23}\times300\times10^6\times10^4}=12.9$ µV rms.</p></details></div>
-<div class="prob"><p>A photon-counting detector records 400 counts. Relative uncertainty? How many counts for 1%?</p><details><summary>Show solution</summary><p>$\sqrt{400}/400=5\%$. Need 10,000 counts.</p></details></div>
-<div class="prob"><p>A fit gives reduced $\chi^2=8$. What could it mean?</p><details><summary>Show solution</summary><p>The model is wrong, or the uncertainties are underestimated (e.g. unaccounted systematic errors or correlated noise).</p></details></div>
-</div>
-''', ['d2-1', 'd1-27'])
-
 add('d2-30', 'Advanced', r'''
 <p>Astrophysics applies all of physics to stars, galaxies and the universe; cosmology studies the universe as a whole: its origin, history, composition and fate. It's where gravity, nuclear physics, thermodynamics and particle physics meet.</p>
 <h2>Core ideas</h2>

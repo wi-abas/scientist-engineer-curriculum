@@ -68,42 +68,6 @@ add('d11-3', 'Foundation', r'''
 ('In a hospital-only sample, two unrelated diseases appear negatively correlated. Likely cause?', 'Collider bias: admission is caused by either disease, so conditioning on being admitted induces a spurious association.'),
 ('Classify: blood type, tumour grade I–IV, temperature in kelvin.', 'Nominal; ordinal; ratio.')), ['d11-2'])
 
-add('d11-4', 'Core', r'''
-<p>Every measurement is an estimate with uncertainty. Measurement theory covers how instruments relate numbers to reality, and how to state honestly how well you know a value.</p>
-<h2>Core ideas</h2>
-<h3>Validity and reliability</h3>
-<p><b>Validity:</b> does the measurement capture the intended quantity? (Construct, content and criterion validity.) <b>Reliability:</b> does it give consistent results? (Test–retest, inter-rater, internal consistency.) A reliable but invalid measure is precisely wrong. Quantify agreement with intraclass correlation and Bland–Altman plots (differences against means, with limits of agreement) rather than correlation, which can be high even when two methods disagree systematically.</p>
-<h3>Calibration and traceability</h3>
-<p>Compare against known standards across the working range; correct offset and gain; repeat regularly to catch drift. Traceability chains your measurement to SI definitions through calibrated references.</p>
-<h3>Types of uncertainty</h3>
-<p>The GUM framework: <b>Type A</b> (evaluated statistically from repeated measurements: standard deviation of the mean) and <b>Type B</b> (from other information: calibration certificates, instrument specifications, judgement, often as a uniform distribution over a tolerance giving $a/\sqrt3$). Combine them in quadrature into a <b>combined standard uncertainty</b>, then multiply by a coverage factor (k = 2 for roughly 95%) to report an expanded uncertainty: $m=12.345\pm0.012$ g (k = 2).</p>
-<h3>Propagation</h3>
-<p>For $f(x_1,\dots,x_n)$ with independent inputs: $u_f^2=\sum\left(\frac{\partial f}{\partial x_i}\right)^2u_i^2$. Correlated inputs add covariance terms. For complex or nonlinear cases, Monte Carlo: sample inputs from their distributions and look at the spread of outputs.</p>
-<h3>Resolution, significant figures and limits</h3>
-<p>Resolution (smallest readable step) isn't accuracy. Report digits consistent with uncertainty (uncertainty to one or two significant figures, value rounded to match). Limit of detection and limit of quantification define the bottom of the usable range; report "&lt; LOD" rather than a meaningless number.</p>
-''' + P(('Ten readings give mean 20.4 with SD 0.6. Type A standard uncertainty of the mean?', '$0.6/\\sqrt{10}=0.19$.'),
-('A balance\'s certificate gives ±0.002 g (rectangular distribution). Standard uncertainty?', '$0.002/\\sqrt3=0.0012$ g.'),
-('Why report Bland–Altman limits of agreement rather than the correlation between two methods?', 'Correlation measures association, not agreement: a method reading twice another correlates perfectly while disagreeing completely.')), ['d2-1', 'd1-27'])
-
-add('d11-5', 'Core', r'''
-<p>Statistical power is the probability of detecting a real effect. Underpowered studies waste resources, miss true effects and, when they do find something, exaggerate it. Planning sample size is an ethical as well as a scientific requirement.</p>
-<h2>Core ideas</h2>
-<h3>The four linked quantities</h3>
-<p>Significance level $\alpha$ (false positive rate), power $1-\beta$ (typically 0.8 or 0.9), effect size, and sample size: fix any three and the fourth follows. For comparing two means with standardised effect size $d=\frac{\mu_1-\mu_2}{\sigma}$:</p>
-$$n\approx\frac{2(z_{1-\alpha/2}+z_{1-\beta})^2}{d^2}\approx\frac{16}{d^2}\ \text{per group at }\alpha=0.05,\ 80\%\ \text{power}$$
-<p>So $d=0.5$ needs ~64 per group; $d=0.2$ needs ~393. Power rises with $\sqrt n$: quadrupling the sample halves the detectable effect.</p>
-<h3>Choosing the effect size</h3>
-<p>Not "the effect we hope for" but the <b>smallest effect of interest</b>: the smallest difference that would change a decision or matter clinically. Pilot-study estimates are noisy and usually inflated; using them inflates optimism. Sensitivity analysis ("what effect could this n detect?") is often more honest than a guessed target.</p>
-<h3>The winner's curse</h3>
-<p>In low-powered studies, only large (often lucky) estimates pass the significance filter, so published effects are systematically exaggerated (Type M error) and can even have the wrong sign (Type S error). This, with publication bias, is a major driver of the replication crisis.</p>
-<h3>Increasing power without more subjects</h3>
-<p>Reduce measurement noise, use within-subject or paired designs, block on known sources of variability, adjust for prognostic covariates (ANCOVA), use continuous rather than dichotomised outcomes (never split a continuous variable at the median: it throws away information), improve the intervention's dose or duration, and use more efficient designs.</p>
-<h3>Post-hoc "observed power"</h3>
-<p>Computing power from your observed effect after a non-significant result is uninformative (it's a transformation of the p-value). Report confidence intervals instead: they show which effect sizes remain compatible with your data.</p>
-''' + P(('How many per group to detect d = 0.4 at 80% power, α = 0.05 (two-sided)?', '$16/0.16=100$ per group.'),
-('A trial is non-significant with a 95% CI for the difference of (−2%, +18%). Conclusion?', 'Inconclusive, not "no effect": a clinically important benefit remains compatible with the data.'),
-('Why does dichotomising a continuous outcome at the median reduce power?', 'It discards information about magnitude, typically costing the equivalent of about a third of the sample.')), ['d1-27', 'd11-2'])
-
 add('d11-6', 'Core', r'''
 <p>A finding that can't be reproduced isn't yet knowledge. Large replication efforts in psychology, cancer biology and economics found that a substantial fraction of published results don't hold up, which changed how careful scientists work.</p>
 <h2>Core ideas</h2>
