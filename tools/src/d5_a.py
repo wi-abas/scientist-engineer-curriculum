@@ -33,29 +33,6 @@ add('d5-1', 'Foundation', r'''
 </div>
 ''')
 
-add('d5-11', 'Core', r'''
-<p>Toxicology studies the harmful effects of chemicals, drugs and physical agents on living things: how they cause damage, at what doses, and how to assess and manage risk. "The dose makes the poison" (Paracelsus) is its founding idea.</p>
-<h2>Core ideas</h2>
-<h3>Dose–response and thresholds</h3>
-<p>Toxicity depends on dose, route, duration and individual susceptibility. Measures: LD₅₀ (historically), NOAEL (no-observed-adverse-effect level) and LOAEL from animal studies, benchmark doses. Regulators derive safe exposure limits (acceptable daily intake) by dividing NOAEL by uncertainty factors (typically 10 for animal-to-human × 10 for human variability). For genotoxic carcinogens, no safe threshold is assumed; risk is estimated per unit exposure.</p>
-<h3>Toxicokinetics</h3>
-<p>The same ADME principles as pharmacology. Some chemicals are made toxic by metabolism (<b>bioactivation</b>): paracetamol in overdose saturates normal pathways and its reactive metabolite NAPQI depletes glutathione, killing liver cells; acetylcysteine replenishes glutathione and is the antidote. Lipophilic persistent pollutants accumulate in fat (bioaccumulation) and biomagnify up food chains.</p>
-<h3>Mechanisms of toxicity</h3>
-<p>Covalent binding to proteins and DNA, oxidative stress, enzyme inhibition (organophosphates inhibit acetylcholinesterase; carbon monoxide and cyanide block oxygen use), receptor effects, disruption of ion channels (cardiac QT prolongation), immune reactions, and endocrine disruption.</p>
-<h3>Target organs</h3>
-<p>Liver (first exposure, metabolic activation), kidneys (concentrate toxins: aminoglycosides, heavy metals), lungs (inhaled agents: asbestos, silica), nervous system (lead in children, solvents), heart, bone marrow (benzene), skin, reproduction and development (teratogens).</p>
-<h3>Clinical toxicology</h3>
-<p>Management principles: resuscitate (airway, breathing, circulation), identify the agent and timing, decontaminate when appropriate, give specific antidotes where they exist (naloxone, acetylcysteine, atropine and oximes, hydroxocobalamin, fomepizole, chelators), enhance elimination in selected cases (haemodialysis), and supportive care. Poison centres advise.</p>
-<h3>Safety assessment in drug development</h3>
-<p>Genotoxicity tests (Ames test), repeated-dose toxicity in two species, safety pharmacology (hERG, cardiovascular, CNS, respiratory), reproductive toxicity, carcinogenicity. New approach methods (organ-on-chip, in silico models) aim to reduce animal testing.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>An animal NOAEL is 50 mg/kg/day. Using standard 100× uncertainty factors, what's the acceptable daily intake for a 70 kg person?</p><details><summary>Show solution</summary><p>0.5 mg/kg/day × 70 = 35 mg/day.</p></details></div>
-<div class="prob"><p>Why does alcohol use or fasting increase the risk of liver injury from paracetamol?</p><details><summary>Show solution</summary><p>Chronic alcohol induces CYP2E1 (more NAPQI) and both reduce glutathione stores that detoxify it.</p></details></div>
-<div class="prob"><p>What does the Ames test detect?</p><details><summary>Show solution</summary><p>Mutagenicity: whether a chemical (with or without liver enzyme activation) causes reversion mutations in bacteria.</p></details></div>
-</div>
-''', ['d5-10'])
-
 add('d5-13', 'Advanced', r'''
 <p>Oncology is the clinical discipline of cancer: diagnosis, staging, treatment and survivorship. It builds on cancer biology but adds the practical questions of how a specific patient's cancer is classified, what treatment offers the best balance of benefit and harm, and how outcomes are measured.</p>
 <h2>Core ideas</h2>
