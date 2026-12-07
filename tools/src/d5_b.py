@@ -1,29 +1,6 @@
 L = []
 def add(id, tier, h, pre=None): L.append(dict(id=id, tier=tier, html=h, pre=pre or []))
 
-add('d5-14', 'Core', r'''
-<p>Cardiovascular disease is the world's leading cause of death. Cardiovascular medicine covers the heart and vessels: atherosclerosis, heart attacks, heart failure, arrhythmias, valve disease and hypertension, and the drugs, devices and procedures that treat them.</p>
-<h2>Core ideas</h2>
-<h3>Atherosclerosis</h3>
-<p>Lipid (LDL cholesterol) accumulates in artery walls, triggering chronic inflammation and plaque formation. Risk factors: high LDL, hypertension, smoking, diabetes, age, male sex, family history, obesity, inactivity, lipoprotein(a). Plaques narrow arteries (stable angina) or rupture and trigger thrombosis (heart attack, stroke). Risk calculators (SCORE2, pooled cohort equations) estimate 10-year risk to guide prevention.</p>
-<h3>Acute coronary syndromes</h3>
-<p>Chest pain plus ECG and troponin. <b>STEMI</b> (ST elevation: complete occlusion) needs immediate reperfusion, preferably primary PCI (balloon and stent) within ~90–120 minutes; "time is muscle". NSTEMI and unstable angina: antiplatelets, anticoagulation, angiography. Afterwards: aspirin plus a P2Y12 inhibitor, high-intensity statin, β-blocker, ACE inhibitor, rehabilitation.</p>
-<h3>Heart failure</h3>
-<p>The heart can't pump enough to meet needs at normal filling pressures. Reduced ejection fraction (HFrEF, EF &lt; 40%) or preserved (HFpEF). Symptoms: breathlessness, fatigue, oedema. Treatment of HFrEF has four pillars that each reduce mortality: ACE inhibitor/ARB/ARNI (sacubitril–valsartan), β-blocker, mineralocorticoid antagonist, SGLT2 inhibitor; plus diuretics for congestion and devices (ICD, cardiac resynchronisation).</p>
-<h3>Arrhythmias</h3>
-<p>The ECG records the heart's electrical activity: P wave (atrial depolarisation), QRS (ventricular), T (repolarisation). <b>Atrial fibrillation</b>, the most common sustained arrhythmia, raises stroke risk ~5-fold; anticoagulate according to risk (CHA₂DS₂-VASc), control rate or rhythm, consider ablation. Ventricular fibrillation causes cardiac arrest: immediate CPR and defibrillation. Bradycardias may need pacemakers.</p>
-<h3>Hypertension</h3>
-<p>Very common, usually silent, damages heart, brain, kidneys and eyes. Lifestyle (salt reduction, weight, exercise, alcohol), then drugs: ACE inhibitors/ARBs, calcium channel blockers, thiazide-like diuretics. Each 10 mmHg reduction in systolic pressure cuts major cardiovascular events by roughly 20%.</p>
-<h3>Valves and investigations</h3>
-<p>Aortic stenosis (now often treated by transcatheter valve replacement, TAVI), mitral regurgitation. Tools: ECG, echocardiography (structure, function, valves), stress testing, CT coronary angiography, invasive angiography, cardiac MRI, wearable rhythm monitors (smartwatch AF detection).</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>Why is primary PCI time-critical in STEMI?</p><details><summary>Show solution</summary><p>Myocardium dies progressively after occlusion; restoring flow earlier saves more muscle and reduces death and heart failure.</p></details></div>
-<div class="prob"><p>Why are patients with atrial fibrillation anticoagulated?</p><details><summary>Show solution</summary><p>Blood stagnates in the fibrillating left atrial appendage and forms clots that can embolise to the brain.</p></details></div>
-<div class="prob"><p>Ejection fraction = stroke volume / end-diastolic volume. EDV 160 mL, ESV 120 mL. EF?</p><details><summary>Show solution</summary><p>SV 40 mL; EF 25%: severely reduced.</p></details></div>
-</div>
-''', ['d5-3', 'd5-4'])
-
 add('d5-15', 'Core', r'''
 <p>Neurology deals with disorders of the brain, spinal cord, nerves and muscles: stroke, epilepsy, dementia, Parkinson's disease, multiple sclerosis, migraine, neuropathies and more. Its central skill is localisation: working out where in the nervous system a problem lies from symptoms and examination.</p>
 <h2>Core ideas</h2>
@@ -72,48 +49,6 @@ add('d5-16', 'Core', r'''
 <div class="prob"><p>A patient weighs 102 kg and is 1.75 m tall. BMI?</p><details><summary>Show solution</summary><p>$102/1.75^2=33.3$ kg/m²: obesity class I.</p></details></div>
 </div>
 ''', ['d4-30', 'd5-5'])
-
-add('d5-17', 'Core', r'''
-<p>The kidneys and lungs are the body's two main regulators of internal chemistry: the lungs control CO₂ and O₂ within seconds, the kidneys control water, salts, acid and wastes over hours. Their physiology explains respiratory failure, acid–base disorders, fluid problems and how many drugs are dosed.</p>
-<h2>Core ideas</h2>
-<h3>Respiratory mechanics</h3>
-<p>Ventilation requires pressure gradients created by the diaphragm. <b>Compliance</b> (how easily lungs stretch) falls in fibrosis; <b>airway resistance</b> rises in asthma and COPD. Spirometry measures FEV₁ and FVC: an obstructive pattern has FEV₁/FVC &lt; 0.7; a restrictive pattern has reduced volumes with a normal or high ratio. Minute ventilation = tidal volume × rate; alveolar ventilation excludes dead space and determines PaCO₂: $P_a\text{CO}_2\propto\frac{\dot V_{CO_2}}{\dot V_A}$.</p>
-<h3>Gas exchange</h3>
-<p>Alveolar gas equation: $P_A\text{O}_2=F_i\text{O}_2(P_{atm}-P_{H_2O})-\frac{P_a\text{CO}_2}{0.8}$, about 100 mmHg breathing room air at sea level. The A–a gradient distinguishes hypoventilation (normal gradient) from lung problems: ventilation–perfusion mismatch (most common: pneumonia, embolism), shunt (blood bypassing ventilated lung; doesn't correct with oxygen), diffusion limitation. Type 1 respiratory failure: low O₂, normal/low CO₂. Type 2: high CO₂ (ventilatory failure, as in severe COPD or neuromuscular disease).</p>
-<h3>Renal function</h3>
-<p>Glomerular filtration rate (~90–125 mL/min/1.73m² normally) is the key measure; chronic kidney disease is staged by eGFR and albuminuria. The <b>clearance</b> concept: $C=\frac{U\times V}{P}$ (urine concentration × urine flow ÷ plasma concentration). Inulin clearance equals GFR; creatinine approximates it.</p>
-<h3>Tubular handling</h3>
-<p>Proximal tubule reabsorbs ~65% of filtered sodium and water, all glucose and amino acids, and bicarbonate. Loop of Henle creates the medullary gradient (loop diuretics like furosemide block NKCC2 here: powerful). Distal tubule (thiazides block NCC). Collecting duct: aldosterone controls Na⁺/K⁺; ADH controls water via aquaporin-2.</p>
-<h3>Integration in disease</h3>
-<p>Acid–base: lungs compensate metabolic disorders in minutes; kidneys compensate respiratory ones over days. Acute kidney injury: pre-renal (low perfusion), intrinsic (tubular necrosis, glomerulonephritis), post-renal (obstruction). Kidney failure causes fluid overload, hyperkalaemia, acidosis, anaemia and bone disease; treated by dialysis or transplant. Drug doses must be reduced for renally cleared drugs.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>FEV₁ 1.5 L, FVC 3.5 L. Pattern?</p><details><summary>Show solution</summary><p>Ratio 0.43: obstructive (COPD or asthma).</p></details></div>
-<div class="prob"><p>Urine creatinine 10 mmol/L, urine flow 1 mL/min, plasma creatinine 0.1 mmol/L. Creatinine clearance?</p><details><summary>Show solution</summary><p>$10\times1/0.1=100$ mL/min.</p></details></div>
-<div class="prob"><p>An opioid overdose causes slow shallow breathing. What happens to PaCO₂ and the A–a gradient?</p><details><summary>Show solution</summary><p>PaCO₂ rises (hypoventilation); the A–a gradient stays normal because the lungs themselves are healthy.</p></details></div>
-</div>
-''', ['d4-29', 'd5-3'])
-
-add('d5-18', 'Core', r'''
-<p>Medical imaging lets clinicians see inside the body without surgery. Each modality exploits different physics and so shows different things. Understanding the physics explains image contrast, artefacts, radiation risk and where AI image analysis fits.</p>
-<h2>Core ideas</h2>
-<h3>X-ray radiography</h3>
-<p>X-rays pass through the body and are attenuated by tissue: $I=I_0e^{-\mu x}$. Attenuation rises steeply with atomic number and density, so bone (calcium) appears white, air black, soft tissue grey. Fast, cheap, low dose (~0.02–0.1 mSv for a chest X-ray). A 2D projection: structures overlap. Fluoroscopy is real-time X-ray; mammography uses low-energy X-rays for soft-tissue contrast.</p>
-<h3>Computed tomography (CT)</h3>
-<p>X-ray projections from many angles reconstructed into cross-sectional slices (filtered back-projection, now iterative and deep-learning reconstruction): the Radon transform inverted. Values in <b>Hounsfield units</b>: water 0, air −1000, fat ~−100, bone +400 to +1000. "Windowing" maps a range of HU to grey levels to show lung, soft tissue or bone. Contrast agents (iodine) highlight vessels and organs. Doses ~2–10 mSv: weigh benefit against small cancer risk, especially in children.</p>
-<h3>Magnetic resonance imaging (MRI)</h3>
-<p>Protons in a strong field (1.5–3 T) precess at the Larmor frequency $f=\frac{\gamma}{2\pi}B$ (42.58 MHz/T for ¹H). A radiofrequency pulse tips them; as they relax, they emit signals. Contrast comes from relaxation times: <b>T1</b> (fat bright; anatomy) and <b>T2</b> (fluid bright; pathology, oedema). Gradients encode position; the raw data (k-space) are Fourier-transformed into images. Excellent soft-tissue contrast, no ionising radiation; slow, expensive, loud; metal implants may be unsafe. Variants: diffusion (early stroke), functional MRI (blood oxygen), MR angiography, gadolinium contrast.</p>
-<h3>Ultrasound</h3>
-<p>High-frequency sound (2–15 MHz) reflects at tissue boundaries with different acoustic impedance; echo timing gives depth ($d=ct/2$ with $c\approx1540$ m/s). Real-time, portable, cheap, no radiation; operator-dependent and blocked by bone and air. Doppler measures blood flow. Higher frequency gives better resolution but less penetration.</p>
-<h3>Nuclear medicine</h3>
-<p>Radioactive tracers show function: PET (positron emitters such as ¹⁸F-FDG show glucose uptake in tumours; two 511 keV photons detected in coincidence), SPECT (single photons: bone scans, myocardial perfusion). Often fused with CT or MRI.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>Larmor frequency of protons at 3 T?</p><details><summary>Show solution</summary><p>$42.58\times3=127.7$ MHz.</p></details></div>
-<div class="prob"><p>An ultrasound echo returns after 65 µs. Depth of the reflector?</p><details><summary>Show solution</summary><p>$1540\times65\times10^{-6}/2=5.0$ cm.</p></details></div>
-<div class="prob"><p>Which modality for suspected bleeding in the brain in an emergency, and why?</p><details><summary>Show solution</summary><p>Non-contrast CT: fast, widely available, sensitive to acute blood (bright).</p></details></div>
-</div>
-''', ['d2-17', 'd2-23', 'd2-9', 'd1-37'])
 
 add('d5-19', 'Core', r'''
 <p>Radiology is the medical specialty that chooses, performs and interprets imaging. This lesson covers the practical fundamentals: choosing the right test, reading images systematically, radiation protection and how radiology workflows (and AI) operate.</p>
