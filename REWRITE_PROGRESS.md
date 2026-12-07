@@ -8,12 +8,15 @@ Done:
 - Stage 4: d2-1, d2-2, d2-3, d2-4, d2-5, d2-6, d2-7, d2-8, d2-9, d2-10, d2-11, d2-13, d2-14, d2-15, d2-16, d2-17, d2-18
 - Stage 5: d3-1, d3-2, d3-3, d3-4, d3-5, d3-6, d3-7, d3-8, d3-9, d3-10, d3-11, d3-12, d3-13, d3-15, d3-16
 - Stage 6: d1-23, d1-24, d1-25, d1-26, d1-27, d1-28, d1-37, d1-34, d1-35, d11-4, d11-5, d11-14, d2-29
-- Stage 7 (in progress): d3-23, d4-4
+- Stage 7: d3-23, d4-4, d4-2, d4-3, d4-5, d4-6, d4-7, d4-8, d4-9, d4-10, d4-11, d4-12, d4-13, d4-14, d4-15, d4-16, d4-17, d4-18, d4-19, d4-20, d4-21, d4-22, d4-23, d4-24
+- Stage 8: d6-5, d6-14, d6-15, d6-17, d6-22, d6-25, d6-26, d6-8, d6-12, d6-13, d6-9, d6-16, d6-19, d6-20, d6-21, d6-24
 
 ## Resume here
 
-Next: rest of Stage 7 from d4-5 (cell and molecular biology; lesson list in REWRITE_BRIEF.md), then Stages 8–16 in order.
-Remaining after d4-4: 145 deep + 64 medium = 209 lessons.
+Next: Stage 9 (machine learning and deep learning; lesson list in REWRITE_BRIEF.md), then Stages 10–16 in order.
+Remaining: 115 deep + 51 medium = 166 lessons.
+Stages can run in parallel: a subagent in a git worktree (isolation: worktree) works on another stage's d*.json, then merge its branch.
+Note: tools/stat.py and tools/show.py read the main checkout's path, not a worktree's.
 Python raw strings: never write ''' inside lesson html (e.g. f''' ); use f^{(3)}.
 Find an old lesson's source file with `grep -l "add('<id>'" tools/src/*.py`.
 In bio/chem lessons keep to concepts and mechanisms, no hazardous protocol detail.
