@@ -1,29 +1,6 @@
 L = []
 def add(id, tier, h, pre=None): L.append(dict(id=id, tier=tier, html=h, pre=pre or []))
 
-add('d4-39', 'Core', r'''
-<p>Plants feed almost every ecosystem, and ecology studies how organisms interact with each other and their environment. Together they underpin agriculture, conservation, climate science and the management of disease and pests.</p>
-<h2>Core ideas</h2>
-<h3>Plant structure and function</h3>
-<p>Roots (anchor, absorb water and minerals, often with fungal partners: mycorrhizae), stems (support, transport), leaves (photosynthesis; stomata regulate gas exchange and water loss). Vascular tissue: <b>xylem</b> carries water upward, pulled by evaporation from leaves (transpiration, cohesion–tension); <b>phloem</b> carries sugars from sources to sinks by pressure flow. Plant cells have walls (cellulose), large vacuoles and chloroplasts, and grow from meristems throughout life.</p>
-<h3>Plant hormones and responses</h3>
-<p>Auxin (growth toward light, apical dominance), gibberellins (stem elongation, germination; the Green Revolution's dwarf wheat), cytokinins (division), abscisic acid (drought stress, stomatal closure), ethylene (fruit ripening). Photoreceptors (phytochromes, cryptochromes) time flowering by day length. Plants defend with chemicals (many drugs come from them: aspirin, morphine, paclitaxel, artemisinin) and an innate immune system.</p>
-<h3>Ecology: levels</h3>
-<p>Individuals → populations → communities → ecosystems.</p>
-<ul><li><b>Population ecology:</b> exponential growth $dN/dt=rN$ until limited; logistic growth $dN/dt=rN(1-N/K)$ toward carrying capacity $K$.</li>
-<li><b>Interactions:</b> competition, predation (Lotka–Volterra oscillations), parasitism, mutualism (pollination, mycorrhizae).</li>
-<li><b>Communities:</b> niches, keystone species (sea otters controlling urchins and kelp forests), succession after disturbance, biodiversity.</li>
-<li><b>Ecosystems:</b> energy flows through food webs (only ~10% passes each trophic level, so food chains are short); nutrients cycle (carbon, nitrogen, phosphorus, water).</li></ul>
-<h3>Global change</h3>
-<p>Climate change, habitat loss, invasive species, pollution and overexploitation drive biodiversity decline. Ecology informs conservation (protected areas, minimum viable populations), fisheries and agriculture, and disease ecology (One Health: most emerging infections come from animals).</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>A population grows logistically with $K=1000$. At what size is growth fastest?</p><details><summary>Show solution</summary><p>At $N=K/2=500$.</p></details></div>
-<div class="prob"><p>Producers fix 10,000 kJ of energy. Roughly how much reaches tertiary consumers?</p><details><summary>Show solution</summary><p>10,000 → 1,000 → 100 → 10 kJ.</p></details></div>
-<div class="prob"><p>Why do plants close stomata in drought, and what's the cost?</p><details><summary>Show solution</summary><p>To save water (signalled by abscisic acid). The cost is less CO₂ uptake, so photosynthesis slows.</p></details></div>
-</div>
-''', ['d4-7', 'd4-24'])
-
 add('d4-40', 'Core', r'''
 <p>Reproductive biology covers how gametes form, how fertilisation and pregnancy happen, and how reproduction is regulated by hormones. It's the basis of fertility medicine, contraception, prenatal care and the study of inherited disease.</p>
 <h2>Core ideas</h2>
