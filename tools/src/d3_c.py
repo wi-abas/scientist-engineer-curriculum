@@ -60,33 +60,6 @@ add('d3-22', 'Core', r'''
 </div>
 ''', ['d3-15', 'd3-4'])
 
-add('d3-23', 'Core', r'''
-<p>Biochemistry is the chemistry of life: the structures of biological molecules and the reactions cells use to make energy, build themselves and pass on information. It's the bridge between chemistry and molecular biology, medicine and drug discovery.</p>
-<h2>Core ideas</h2>
-<h3>The four classes of biomolecules</h3>
-<ul><li><b>Proteins:</b> chains of 20 amino acids linked by peptide bonds; fold into specific 3D shapes that do almost all cellular work (enzymes, structure, transport, signalling, defence).</li>
-<li><b>Nucleic acids:</b> DNA and RNA, chains of nucleotides (sugar + phosphate + base) storing and transmitting genetic information.</li>
-<li><b>Carbohydrates:</b> sugars (glucose) for energy; polymers for storage (glycogen, starch) and structure (cellulose, chitin); glycans on cell surfaces for recognition (blood groups).</li>
-<li><b>Lipids:</b> fatty acids, triglycerides (energy storage), phospholipids (membranes), steroids (cholesterol, hormones). Hydrophobic.</li></ul>
-<h3>Amino acids</h3>
-<p>Each has an amino group, a carboxyl group and a side chain (R) that decides its character: hydrophobic (Leu, Val, Phe), polar (Ser, Asn), acidic (Asp, Glu: negative at pH 7), basic (Lys, Arg: positive), special (Gly is flexible, Pro is rigid, Cys forms disulfide bonds, His has pKa ~6 and is a common catalytic residue). Protein structure levels: primary (sequence), secondary (helices, sheets), tertiary (3D fold), quaternary (multiple chains).</p>
-<h3>Enzymes</h3>
-<p>Protein catalysts with an active site that binds substrate and stabilises the transition state. Michaelis–Menten kinetics: $v=\frac{V_{max}[S]}{K_m+[S]}$. Regulated by inhibitors (competitive, non-competitive), allosteric effectors and covalent modification (phosphorylation). Most drugs are enzyme inhibitors or receptor ligands.</p>
-<h3>Metabolism overview</h3>
-<p>Catabolism breaks molecules down to release energy; anabolism builds. Central pathways: <b>glycolysis</b> (glucose → 2 pyruvate, net 2 ATP, 2 NADH); the <b>citric acid cycle</b> (oxidises acetyl-CoA to CO₂, producing NADH and FADH₂); <b>oxidative phosphorylation</b> (electron transport creates a proton gradient that drives ATP synthase, ~30 ATP per glucose). Fatty acids are oxidised by β-oxidation; amino acids feed in at various points. Energy carriers: ATP (energy currency), NADH/NADPH (electron carriers).</p>
-<h3>Information flow</h3>
-<p>DNA → (transcription) → RNA → (translation) → protein. Covered in depth in biology.</p>
-<h3>Experimental biochemistry</h3>
-<p>Protein expression and purification (chromatography), SDS-PAGE and Western blots, enzyme assays, PCR, spectroscopy, structural methods (X-ray crystallography, cryo-EM, NMR) and mass spectrometry.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>Net charge of the peptide Lys–Asp–Glu–Ala at pH 7 (ignore termini)?</p><details><summary>Show solution</summary><p>Lys +1, Asp −1, Glu −1, Ala 0: net −1.</p></details></div>
-<div class="prob"><p>An enzyme has $K_m=2$ mM. At [S] = 2 mM, what fraction of $V_{max}$? At 18 mM?</p><details><summary>Show solution</summary><p>50%; $18/20=90\%$.</p></details></div>
-<div class="prob"><p>Where does the oxygen we breathe end up during respiration?</p><details><summary>Show solution</summary><p>It accepts electrons at the end of the electron transport chain and becomes water.</p></details></div>
-<div class="prob"><p>Why would a mutation from Glu to Val on a protein's surface matter? (Hint: sickle cell.)</p><details><summary>Show solution</summary><p>A charged hydrophilic residue becomes hydrophobic, creating a sticky patch; in haemoglobin it makes molecules polymerise into fibres when deoxygenated.</p></details></div>
-</div>
-''', ['d3-14', 'd3-9'])
-
 add('d3-24', 'Advanced', r'''
 <p>Medicinal chemistry designs and optimises molecules that become drugs: potent at their target, selective, able to reach it in the body, safe, and manufacturable. It sits where organic chemistry, biology, pharmacology and computation meet.</p>
 <h2>Core ideas</h2>

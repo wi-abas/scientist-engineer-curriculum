@@ -81,32 +81,6 @@ add('d4-3', 'Foundation', r'''
 </div>
 ''', ['d4-2'])
 
-add('d4-4', 'Foundation', r'''
-<p>The membrane decides what enters and leaves every cell and organelle. Transport across membranes underlies nerve impulses, nutrient uptake, kidney function, drug absorption and how antibiotics and toxins get in.</p>
-<h2>Core ideas</h2>
-<h3>Structure: the fluid mosaic</h3>
-<p>A phospholipid bilayer (~5 nm thick) with hydrophilic heads facing water and hydrophobic tails inside, spontaneously formed by the hydrophobic effect. Proteins are embedded (integral) or attached (peripheral); cholesterol tunes fluidity; glycolipids and glycoproteins face outward. Components move laterally: it's a 2D fluid.</p>
-<h3>Permeability</h3>
-<p>Small non-polar molecules (O₂, CO₂, steroid hormones) diffuse straight through. Water crosses slowly (faster through aquaporins). Ions and large polar molecules (glucose) essentially can't without proteins. This selectivity lets cells maintain very different inside and outside compositions.</p>
-<h3>Passive transport (downhill)</h3>
-<ul><li><b>Simple diffusion</b> down a concentration gradient (Fick's law: flux ∝ gradient × permeability).</li>
-<li><b>Facilitated diffusion</b> through channels (ion channels: fast, often gated by voltage or ligands) or carriers (GLUT glucose transporters: saturable, like enzymes).</li>
-<li><b>Osmosis:</b> water moves toward higher solute concentration.</li></ul>
-<h3>Active transport (uphill)</h3>
-<ul><li><b>Primary:</b> uses ATP directly. The <b>Na⁺/K⁺-ATPase</b> pumps 3 Na⁺ out and 2 K⁺ in per ATP, consuming ~20–40% of a resting cell's energy (and more in neurons). ABC transporters pump drugs out of cancer cells (multidrug resistance).</li>
-<li><b>Secondary:</b> uses an existing ion gradient. SGLT1 in the gut co-transports glucose with Na⁺ running down its gradient (the basis of oral rehydration therapy).</li></ul>
-<h3>Bulk transport</h3>
-<p>Endocytosis (including receptor-mediated uptake of LDL cholesterol, and how many viruses and nanoparticle drugs enter) and exocytosis (secretion, neurotransmitter release).</p>
-<h3>Membrane potential</h3>
-<p>Pumps plus selective K⁺ leak channels make the inside negative (~−70 mV). Each ion's equilibrium potential follows the Nernst equation $E=\frac{RT}{zF}\ln\frac{[\text{out}]}{[\text{in}]}$; the resting potential is a weighted mix (Goldman equation). Changing permeability changes voltage: that's how neurons signal.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>K⁺ is 140 mM inside, 5 mM outside. Nernst potential at 37 °C?</p><details><summary>Show solution</summary><p>$61.5\log(5/140)=-89$ mV.</p></details></div>
-<div class="prob"><p>Why do red blood cells burst in pure water?</p><details><summary>Show solution</summary><p>Water enters by osmosis toward the higher internal solute concentration; with no cell wall, they swell and lyse.</p></details></div>
-<div class="prob"><p>Ouabain blocks the Na⁺/K⁺ pump. What happens to secondary active glucose uptake by SGLT?</p><details><summary>Show solution</summary><p>The Na⁺ gradient runs down, so SGLT loses its driving force and glucose uptake falls.</p></details></div>
-</div>
-''', ['d4-3', 'd3-4'])
-
 add('d4-5', 'Core', r'''
 <p>Metabolism is the network of chemical reactions that keeps cells alive: extracting energy from food, building molecules, and disposing of waste. It's central to physiology, nutrition, cancer (which rewires metabolism), and metabolic engineering.</p>
 <h2>Core ideas</h2>
