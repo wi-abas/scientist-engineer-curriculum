@@ -1,36 +1,6 @@
 L = []
 def add(id, tier, h, pre=None): L.append(dict(id=id, tier=tier, html=h, pre=pre or []))
 
-add('d4-25', 'Core', r'''
-<p>Microbes, especially bacteria, are the most abundant and diverse life on Earth. They cause infections, but also make our oxygen and nutrients cycle, digest our food, produce antibiotics and insulin, and are the workhorses of molecular biology and biotechnology.</p>
-<h2>Core ideas</h2>
-<h3>Bacterial structure</h3>
-<p>No nucleus; a circular chromosome; plasmids (extra DNA, often carrying resistance genes); 70S ribosomes; often flagella (motility) and pili (attachment, DNA transfer); sometimes a capsule (immune evasion) and endospores (extremely resistant: <i>Bacillus</i>, <i>Clostridium</i>).</p>
-<p><b>Cell walls:</b> Gram-positive bacteria have a thick peptidoglycan layer (stain purple); Gram-negative have a thin layer plus an outer membrane containing lipopolysaccharide (LPS, endotoxin) and stain pink. The outer membrane blocks many antibiotics. Mycobacteria have waxy mycolic-acid walls (acid-fast stain).</p>
-<h3>Growth</h3>
-<p>Binary fission; <i>E. coli</i> doubles every ~20 minutes in rich media. Batch culture phases: lag, exponential (log), stationary, death. $N=N_02^{t/g}$. Measure by optical density (OD600) or colony-forming units (CFU) on plates. Requirements vary: aerobes, anaerobes, facultative; mesophiles to thermophiles.</p>
-<h3>Genetics and gene transfer</h3>
-<p>Bacteria exchange genes horizontally by <b>transformation</b> (taking up DNA), <b>transduction</b> (via phages) and <b>conjugation</b> (via pili, transferring plasmids). This is how resistance spreads across species. Bacterial immune systems against phages include restriction enzymes and CRISPR–Cas, both repurposed as molecular biology tools.</p>
-<h3>Pathogenesis</h3>
-<p>Adhesion, invasion, immune evasion, and toxins: exotoxins (cholera, diphtheria, botulinum, tetanus) and endotoxin (LPS triggers septic shock). Koch's postulates link a microbe to a disease. Biofilms (communities in a matrix, on catheters and implants) are far more tolerant to antibiotics. <b>Quorum sensing</b>: bacteria coordinate behaviour by sensing population density.</p>
-<h3>Antibiotics and resistance</h3>
-<table><tr><th>Target</th><th>Examples</th></tr>
-<tr><td>Cell wall synthesis</td><td>β-lactams (penicillins, cephalosporins, carbapenems), vancomycin</td></tr>
-<tr><td>Ribosome (protein synthesis)</td><td>aminoglycosides, tetracyclines, macrolides</td></tr>
-<tr><td>DNA gyrase/topoisomerase</td><td>fluoroquinolones</td></tr>
-<tr><td>Folate synthesis</td><td>sulfonamides, trimethoprim</td></tr>
-<tr><td>Membranes</td><td>polymyxins (colistin)</td></tr></table>
-<p>Resistance mechanisms: enzymes destroying the drug (β-lactamases), target modification (MRSA's altered penicillin-binding protein), efflux pumps, reduced permeability. Antimicrobial resistance kills over a million people a year directly; stewardship and new drugs (and phage therapy) are needed.</p>
-<h3>Lab microbiology</h3>
-<p>Sterile technique, streak plates for pure colonies, selective and differential media, Gram staining, MIC (minimum inhibitory concentration) testing, 16S rRNA sequencing and MALDI-TOF for identification.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>One <i>E. coli</i> doubling every 20 minutes: how many cells after 6 hours (unlimited resources)?</p><details><summary>Show solution</summary><p>18 doublings: $2^{18}\approx262{,}000$.</p></details></div>
-<div class="prob"><p>Why is vancomycin ineffective against most Gram-negative bacteria?</p><details><summary>Show solution</summary><p>It's a large molecule that can't cross the outer membrane to reach peptidoglycan.</p></details></div>
-<div class="prob"><p>A culture goes from OD 0.1 to 0.8 in 90 minutes during log phase. Doubling time?</p><details><summary>Show solution</summary><p>Three doublings in 90 min: 30 min.</p></details></div>
-</div>
-''', ['d4-3', 'd4-24'])
-
 add('d4-26', 'Core', r'''
 <p>Viruses are genetic parasites: genomes in protein shells that replicate only inside cells. They cause diseases from colds to COVID-19 and HIV, shape the evolution of every organism, and are used as tools for gene therapy, vaccines and cancer treatment.</p>
 <h2>Core ideas</h2>
