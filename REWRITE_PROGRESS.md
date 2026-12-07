@@ -11,11 +11,12 @@ Done:
 - Stage 7: d3-23, d4-4, d4-2, d4-3, d4-5, d4-6, d4-7, d4-8, d4-9, d4-10, d4-11, d4-12, d4-13, d4-14, d4-15, d4-16, d4-17, d4-18, d4-19, d4-20, d4-21, d4-22, d4-23, d4-24
 - Stage 8: d6-5, d6-14, d6-15, d6-17, d6-22, d6-25, d6-26, d6-8, d6-12, d6-13, d6-9, d6-16, d6-19, d6-20, d6-21, d6-24
 - Stage 9: d1-22, d1-36, d7-1, d7-2, d7-3, d7-4, d7-5, d7-6, d7-7, d7-8, d7-9, d7-10, d7-11, d7-12, d7-13, d7-14, d7-15, d7-16, d7-17, d7-18, d12-6, d7-19, d7-25
+- Stage 10: d1-39, d1-33, d1-38, d1-41, d1-40, d1-43, d2-12, d2-19, d2-20, d2-21, d2-22, d2-23, d2-24, d2-25, d2-26, d2-28, d2-30, d3-17, d3-19, d3-20, d3-21, d3-25, d3-26, d2-27, d3-18, d3-22, d3-27, d3-28
 
 ## Resume here
 
-Next: Stage 10 (advanced physics and chemistry; lesson list in REWRITE_BRIEF.md), then Stages 11–16 in order.
-Remaining: 103 deep + 45 medium = 148 lessons.
+Next: Stage 11 (the human body and medicine; lesson list in REWRITE_BRIEF.md), then Stages 12–16 in order.
+Remaining: 80 deep + 40 medium = 120 lessons.
 Stages can run in parallel: a subagent in a git worktree (isolation: worktree) works on another stage's d*.json, then merge its branch.
 Note: tools/stat.py and tools/show.py read the main checkout's path, not a worktree's.
 Python raw strings: never write ''' inside lesson html (e.g. f''' ); use f^{(3)}.
