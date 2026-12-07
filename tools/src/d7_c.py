@@ -113,35 +113,6 @@ tools = [{
 </div>
 ''', ['d7-16', 'd7-20'])
 
-add('d7-25', 'Core', r'''
-<p>Evaluation tells you whether a model is good enough for its purpose. Benchmarks allow comparisons across models, but they're easily misread or gamed. Designing evaluations that predict real-world performance is one of the most important and underrated skills in AI.</p>
-<h2>Core ideas</h2>
-<h3>Start from the use case</h3>
-<p>Define the task, users, inputs, acceptable failure modes and what "success" means in practice. Build an evaluation set from realistic examples (including hard and edge cases) before building the system. Keep it versioned and separate from anything used for training or prompt tuning.</p>
-<h3>Metric types</h3>
-<ul><li><b>Exact/automatic:</b> accuracy, F1, BLEU/ROUGE (text overlap: weak proxies), pass@k for code (fraction passing unit tests), exact match for maths.</li>
-<li><b>Model-graded:</b> an LLM judges outputs with a rubric. Scalable; validate it against human ratings, watch for position and length bias, and prefer pairwise comparisons.</li>
-<li><b>Human evaluation:</b> expert ratings, side-by-side preferences; costly but often necessary.</li>
-<li><b>Online:</b> A/B tests and user outcomes after deployment.</li></ul>
-<h3>Public benchmarks</h3>
-<p>Language: MMLU-style knowledge, GPQA (hard science), maths competitions, SWE-bench (fixing real GitHub issues), agentic benchmarks for tool use and computer use. Vision: ImageNet, COCO. Biology: CASP (protein structure), various property-prediction suites. Arena-style leaderboards rank models by crowdsourced pairwise preferences.</p>
-<h3>Pitfalls</h3>
-<ul><li><b>Contamination:</b> test items appear in training data, inflating scores.</li>
-<li><b>Saturation:</b> top models cluster near the ceiling; differences stop meaning anything.</li>
-<li><b>Overfitting to the benchmark</b> (Goodhart's law: a measure that becomes a target ceases to be a good measure).</li>
-<li><b>Prompt sensitivity:</b> scores change with formatting; report settings.</li>
-<li><b>Statistical noise:</b> small test sets give wide confidence intervals; report them and run multiple seeds.</li>
-<li><b>Mismatch:</b> benchmark tasks rarely match your use case.</li></ul>
-<h3>Beyond accuracy</h3>
-<p>Calibration, robustness to perturbations and distribution shift, fairness across subgroups, latency and cost, safety (refusing harmful requests without refusing benign ones), and consistency across runs.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>A model scores 82% on a 200-question test. Approximate 95% CI?</p><details><summary>Show solution</summary><p>SE $=\sqrt{0.82\times0.18/200}=0.027$: about 77–87%.</p></details></div>
-<div class="prob"><p>An LLM judge prefers longer answers regardless of quality. How might you detect and reduce this?</p><details><summary>Show solution</summary><p>Compare judge scores with human labels across lengths; add rubric guidance, length-controlled comparisons, or penalise verbosity.</p></details></div>
-<div class="prob"><p>How can you test for benchmark contamination?</p><details><summary>Show solution</summary><p>Search training data for test items, compare performance on original vs freshly written or perturbed equivalents, check if the model completes test questions verbatim.</p></details></div>
-</div>
-''', ['d7-7'])
-
 add('d7-26', 'Advanced', r'''
 <p>Interpretability asks why a model produced an output and what it has learned internally. It matters for trust, debugging, scientific discovery, fairness and safety, especially as models make consequential decisions.</p>
 <h2>Core ideas</h2>

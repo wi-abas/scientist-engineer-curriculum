@@ -9,53 +9,6 @@ def P(*items):
         out += f'<div class="prob"><p>{q}</p><details><summary>Show solution</summary><p>{a}</p></details></div>'
     return out + '</div>'
 
-add('d12-6', 'Core', r'''
-<p>PyTorch is the dominant framework for deep learning research: NumPy-like tensors with automatic differentiation and GPU acceleration, plus everything needed to define, train and deploy neural networks.</p>
-<h2>Core ideas</h2>
-<h3>Tensors and autograd</h3>
-<p>Tensors behave like NumPy arrays but live on CPU or GPU and track gradients. Setting <code>requires_grad=True</code> makes PyTorch build a graph of operations; calling <code>.backward()</code> computes gradients of a scalar with respect to every leaf tensor.</p>
-''' + C('''
-import torch
-x = torch.tensor([2.0], requires_grad=True)
-y = (x ** 3 + 2 * x).sum()
-y.backward()
-print(x.grad)        # 3x^2 + 2 = 14
-''') + r'''
-<h3>The training loop</h3>
-''' + C('''
-import torch.nn as nn
-from torch.utils.data import DataLoader, TensorDataset
-
-model = nn.Sequential(nn.Linear(20, 128), nn.ReLU(), nn.Dropout(0.2), nn.Linear(128, 2))
-device = "cuda" if torch.cuda.is_available() else "cpu"
-model.to(device)
-opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-2)
-loss_fn = nn.CrossEntropyLoss()
-loader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True, num_workers=4)
-
-for epoch in range(20):
-    model.train()
-    for xb, yb in loader:
-        xb, yb = xb.to(device), yb.to(device)
-        opt.zero_grad()                 # clear old gradients
-        loss = loss_fn(model(xb), yb)
-        loss.backward()                 # backpropagation
-        opt.step()                      # update weights
-    model.eval()
-    with torch.no_grad():               # no graph needed for evaluation
-        val_loss = loss_fn(model(Xval.to(device)), yval.to(device)).item()
-''') + r'''
-<h3>Custom models and data</h3>
-<p>Subclass <code>nn.Module</code> with an <code>__init__</code> defining layers and a <code>forward</code> defining computation; subclass <code>Dataset</code> with <code>__len__</code> and <code>__getitem__</code> for your own data. Save and load with <code>state_dict</code>.</p>
-<h3>Practical notes</h3>
-<ul><li>Classic bugs: forgetting <code>zero_grad()</code>, forgetting <code>model.eval()</code> (dropout and batch norm stay in training mode), computing loss on logits with the wrong loss function, and leaving tensors on the wrong device.</li>
-<li>Debug by overfitting a single batch to near-zero loss; if that fails, the model or loss is wrong.</li>
-<li>Speed: mixed precision (<code>torch.autocast</code>), <code>torch.compile</code>, larger batches, pinned memory, more dataloader workers.</li>
-<li>Ecosystem: torchvision, Hugging Face Transformers, PyTorch Lightning (removes boilerplate), Weights &amp; Biases or TensorBoard for tracking, PyTorch Geometric for graphs. JAX is the main alternative, functional and strong for scientific computing.</li></ul>
-''' + P(('Your training loss stays flat at the start. What quick test isolates the problem?', 'Try to overfit one small batch; if loss doesn\'t fall, there is a bug in the model, loss or optimiser setup (e.g. missing <code>zero_grad</code> or a detached graph).'),
-('Why wrap evaluation in <code>torch.no_grad()</code>?', 'It skips building the autograd graph, saving memory and time.'),
-('What does <code>model.eval()</code> change?', 'Dropout is disabled and batch norm uses running statistics instead of batch statistics.')), ['d7-10', 'd12-2'])
-
 add('d12-7', 'Foundation', r'''
 <p>scikit-learn is the standard Python library for classical machine learning: a consistent API for dozens of algorithms, plus the pipelines, preprocessing and model-selection tools that make analyses correct rather than merely runnable.</p>
 <h2>Core ideas</h2>
