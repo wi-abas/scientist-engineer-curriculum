@@ -1,50 +1,6 @@
 L = []
 def add(id, tier, html, pre=None): L.append(dict(id=id, tier=tier, html=html, pre=pre or []))
 
-add('d1-32', 'Core', r'''
-<p>An ordinary differential equation (ODE) relates a function to its own rates of change. Physics laws are ODEs: Newton's second law, radioactive decay, circuits, chemical kinetics, population dynamics, epidemics and drug pharmacokinetics. Learning to set them up, solve them and simulate them is central to science.</p>
-
-<h2>Core ideas</h2>
-<h3>What an ODE says</h3>
-<p>$\frac{dy}{dt}=f(t,y)$ tells you the slope of the solution at every point. Draw those slopes as little ticks (a <b>slope field</b>) and solutions are curves that follow the ticks. An initial condition $y(0)=y_0$ picks one curve.</p>
-<div class="viz" data-viz="ode"></div>
-
-<h3>First-order equations you can solve</h3>
-<ul><li><b>Separable:</b> $\frac{dy}{dt}=g(t)h(y)$. Separate and integrate: $\int\frac{dy}{h(y)}=\int g\,dt$. Example: $y'=ky\Rightarrow\ln|y|=kt+C\Rightarrow y=y_0e^{kt}$.</li>
-<li><b>Linear:</b> $y'+p(t)y=q(t)$. Multiply by the integrating factor $\mu=e^{\int p\,dt}$; the left side becomes $(\mu y)'$.</li>
-<li><b>Logistic:</b> $y'=ry(1-y/K)$. Growth that saturates at carrying capacity $K$; an S-curve. Models populations, tumour growth, technology adoption.</li></ul>
-
-<h3>Second-order linear equations</h3>
-<p>$ay''+by'+cy=0$. Try $y=e^{rt}$: you get the characteristic equation $ar^2+br+c=0$.</p>
-<ul><li>Two real roots: $y=c_1e^{r_1t}+c_2e^{r_2t}$ (overdamped).</li>
-<li>Repeated root: $y=(c_1+c_2t)e^{rt}$ (critically damped, the fastest return without oscillation; what car suspensions and door closers aim for).</li>
-<li>Complex roots $\alpha\pm i\omega$: $y=e^{\alpha t}(c_1\cos\omega t+c_2\sin\omega t)$, a damped oscillation.</li></ul>
-<p>The mass–spring–damper $m\ddot x+c\dot x+kx=F(t)$ and the RLC circuit $L\ddot q+R\dot q+q/C=V(t)$ are the same equation. With a periodic driving force near the natural frequency $\omega_0=\sqrt{k/m}$ you get <b>resonance</b>: large amplitude responses, useful in radios and MRI, dangerous in bridges.</p>
-<p>For forced equations: general solution = homogeneous solution + one particular solution (guess its form from the forcing, "undetermined coefficients").</p>
-
-<h3>Systems and phase portraits</h3>
-<p>Any higher-order ODE can be written as a first-order system $\mathbf x'=\mathbf F(\mathbf x)$. For linear systems $\mathbf x'=A\mathbf x$ the eigenvalues of $A$ decide everything: real negative means a stable node; complex with negative real part means a stable spiral; mixed signs mean a saddle. For nonlinear systems, find equilibria ($\mathbf F=\mathbf0$) and linearise around each with the Jacobian. Classic examples: predator–prey (Lotka–Volterra), the SIR epidemic model, the pendulum.</p>
-
-<h3>Existence, uniqueness and chaos</h3>
-<p>If $f$ is smooth, a unique solution exists through each initial condition (Picard–Lindelöf), so solution curves never cross. In three or more dimensions, deterministic systems can still be <b>chaotic</b>: tiny changes in initial conditions grow exponentially (the Lorenz weather model). Predictability has a horizon.</p>
-
-<h3>Numerical solution</h3>
-<p>Most ODEs have no formula. <b>Euler's method</b> steps along the slope: $y_{n+1}=y_n+\Delta t\,f(t_n,y_n)$, with error proportional to $\Delta t$. <b>Runge–Kutta 4</b> samples four slopes per step for error proportional to $\Delta t^4$. In Python, <code>scipy.integrate.solve_ivp</code> picks the step size automatically. <b>Stiff</b> problems (fast and slow processes together, common in chemistry) need implicit methods.</p>
-
-<h2>Worked example</h2>
-<div class="ex"><b>Example</b><p>A 90 °C coffee in a 20 °C room cools to 70 °C in 10 min (Newton's law of cooling, $T'=-k(T-20)$). When is it 40 °C?</p>
-<p>$T-20=70e^{-kt}$. At $t=10$: $50=70e^{-10k}\Rightarrow k=\frac{\ln1.4}{10}\approx0.0336$. For 40 °C: $20=70e^{-kt}\Rightarrow t=\frac{\ln3.5}{0.0336}\approx37.2$ min.</p></div>
-
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>Solve $y'=ty^2$, $y(0)=1$.</p><details><summary>Show solution</summary><p>$-\frac1y=\frac{t^2}{2}+C$, $C=-1$: $y=\frac{2}{2-t^2}$. Blows up at $t=\sqrt2$.</p></details></div>
-<div class="prob"><p>Solve $y'+2y=4$, $y(0)=0$.</p><details><summary>Show solution</summary><p>$\mu=e^{2t}$: $(e^{2t}y)'=4e^{2t}\Rightarrow e^{2t}y=2e^{2t}+C$; $y=2(1-e^{-2t})$.</p></details></div>
-<div class="prob"><p>Solve $y''+4y'+13y=0$ and describe it.</p><details><summary>Show solution</summary><p>$r=-2\pm3i$: $y=e^{-2t}(c_1\cos3t+c_2\sin3t)$. Damped oscillation, angular frequency 3.</p></details></div>
-<div class="prob"><p>For $m\ddot x+c\dot x+kx=0$ with $m=1$, $k=4$, what value of $c$ gives critical damping?</p><details><summary>Show solution</summary><p>Discriminant zero: $c^2=4mk=16$, $c=4$.</p></details></div>
-<div class="prob"><p>Do two Euler steps of $y'=y$, $y(0)=1$ with $\Delta t=0.5$, and compare with the exact $y(1)$.</p><details><summary>Show solution</summary><p>$1\to1.5\to2.25$. Exact $e\approx2.718$. Euler underestimates convex growth.</p></details></div>
-</div>
-''', ['d1-12', 'd1-20'])
-
 add('d1-33', 'Advanced', r'''
 <p>Partial differential equations (PDEs) govern quantities that vary in both space and time: heat in a metal rod, vibrations of a drum, pressure in air, electric potential, concentration of a diffusing drug, the quantum wavefunction, airflow over a wing. Three equations cover a surprising amount of physics.</p>
 
