@@ -26,35 +26,6 @@ add('d4-31', 'Core', r'''
 </div>
 ''', ['d4-4', 'd4-19'])
 
-add('d4-32', 'Advanced', r'''
-<p>The microbiome is the community of trillions of microbes living in and on us, especially in the gut. It digests fibre, makes vitamins, trains the immune system, protects against pathogens and affects drug metabolism, and it's linked (sometimes causally, often not yet) to many diseases.</p>
-<h2>Core ideas</h2>
-<h3>Composition</h3>
-<p>Bacterial cells in the body roughly equal human cells in number (~3.8×10¹³, mostly in the colon). The gut is dominated by Bacillota (Firmicutes) and Bacteroidota, plus archaea, fungi and many phages. Each person's composition is fairly unique and stable, shaped by birth mode, early feeding, diet, antibiotics, geography and genetics. Skin, mouth, airways and vagina each host distinct communities.</p>
-<h3>Functions</h3>
-<ul><li><b>Fermentation of dietary fibre</b> into short-chain fatty acids (butyrate fuels colon cells and is anti-inflammatory; acetate, propionate affect metabolism).</li>
-<li>Vitamin K and B-vitamin synthesis; bile acid transformation.</li>
-<li><b>Colonisation resistance:</b> occupying niches so pathogens can't (why antibiotics can trigger <i>C. difficile</i> infection).</li>
-<li>Immune education: germ-free mice have underdeveloped immune systems.</li>
-<li>Drug metabolism: gut bacteria inactivate digoxin and reactivate the toxicity of some chemotherapy (irinotecan); they influence responses to checkpoint immunotherapy.</li></ul>
-<h3>How it's studied</h3>
-<ul><li><b>16S rRNA amplicon sequencing:</b> who's there (genus level), cheaply.</li>
-<li><b>Shotgun metagenomics:</b> all genes, species and strain resolution, functional potential (see bioinformatics).</li>
-<li>Metatranscriptomics, metabolomics: what they're doing.</li>
-<li>Culturing ("culturomics"), gnotobiotic (germ-free) animal models colonised with defined communities.</li></ul>
-<p>Data are compositional (relative abundances sum to 1), which requires special statistics; diversity is measured within samples (alpha) and between samples (beta).</p>
-<h3>Health and disease</h3>
-<p>Altered microbiomes ("dysbiosis") are associated with inflammatory bowel disease, obesity, type 2 diabetes, colorectal cancer, allergies and even neurological conditions via the gut–brain axis. Association is not causation: disease and its treatment change the microbiome too. Strong causal evidence exists for recurrent <i>C. difficile</i>, where <b>faecal microbiota transplantation</b> cures ~80–90% of patients (now approved as standardised products).</p>
-<h3>Interventions</h3>
-<p>Diet (fibre diversity), probiotics (evidence is mixed and strain-specific), prebiotics, defined bacterial consortia, phages targeting specific bacteria, and engineered microbes delivering therapeutics.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>A study finds lower Faecalibacterium in IBD patients. Give two explanations besides "low Faecalibacterium causes IBD".</p><details><summary>Show solution</summary><p>Inflammation itself depletes it (reverse causation); IBD medications or diet changes alter it (confounding).</p></details></div>
-<div class="prob"><p>Why do broad-spectrum antibiotics predispose to <i>C. difficile</i> infection?</p><details><summary>Show solution</summary><p>They wipe out competing commensals and change bile acids, removing colonisation resistance so spores can germinate and grow.</p></details></div>
-<div class="prob"><p>16S or shotgun metagenomics to ask which antibiotic-resistance genes are present?</p><details><summary>Show solution</summary><p>Shotgun: 16S only identifies taxa, not their gene content.</p></details></div>
-</div>
-''', ['d4-25', 'd4-27'])
-
 add('d4-33', 'Advanced', r'''
 <p>Cancer is a disease of cells that escape the controls on growth, evolve within the body and invade other tissues. Cancer biology combines genetics, cell signalling, immunology and evolution, and it's where many of the most advanced therapies (targeted drugs, immunotherapy, CAR-T) were born.</p>
 <h2>Core ideas</h2>
@@ -81,31 +52,4 @@ add('d4-33', 'Advanced', r'''
 <div class="prob"><p>Is a gene amplified 20-fold in a tumour more likely an oncogene or a tumour suppressor?</p><details><summary>Show solution</summary><p>An oncogene (more copies, more activity). Tumour suppressors are typically deleted or inactivated.</p></details></div>
 </div>
 ''', ['d4-20', 'd4-14', 'd4-27'])
-
-add('d4-34', 'Advanced', r'''
-<p>Some animals regrow limbs, hearts or even heads; humans regenerate liver and skin but scar elsewhere. Regenerative biology studies how regeneration works and how to induce it, aiming to repair damaged tissues and organs.</p>
-<h2>Core ideas</h2>
-<h3>Regeneration across species</h3>
-<ul><li><b>Planarian flatworms:</b> a small fragment regrows an entire animal, thanks to pluripotent stem cells (neoblasts) spread through the body.</li>
-<li><b>Axolotls and newts:</b> regrow limbs, tail, spinal cord, parts of heart and eye. A <b>blastema</b> forms: a mass of dedifferentiated, lineage-restricted progenitors that rebuilds the structure with correct patterning. Requires nerves and specific wound epidermis signals.</li>
-<li><b>Zebrafish:</b> regenerate fins, heart (cardiomyocytes re-enter the cell cycle), retina.</li>
-<li><b>Mammals:</b> neonatal mice regenerate heart in the first week; adult mammals regenerate the liver (hepatocytes divide to restore mass after up to ~2/3 removal), skin, gut lining, blood, bone fractures, fingertips (if the nail bed is kept), deer antlers. Most other injuries heal with fibrotic scars.</li></ul>
-<h3>Mechanisms</h3>
-<p>Resident stem cells, dedifferentiation, transdifferentiation, and proliferation of mature cells; signals from the wound (Wnt, FGF, BMP, retinoic acid), the immune system (macrophages are required for salamander limb regeneration) and bioelectric cues. Positional memory tells cells what to rebuild. Scarring trades function for speed and infection control.</p>
-<h3>Regenerative medicine strategies</h3>
-<ul><li><b>Cell therapy:</b> stem cell–derived cells (retinal pigment epithelium, dopamine neurons, islets), haematopoietic transplants.</li>
-<li><b>Tissue engineering:</b> scaffolds (biodegradable polymers, decellularised organs) seeded with cells; bioprinting; engineered skin, cartilage, bladders, tracheas.</li>
-<li><b>Organoids</b> and organ-on-chip for modelling and eventually transplantation.</li>
-<li><b>In vivo reprogramming:</b> converting fibroblasts into cardiomyocytes or neurons in place; partial reprogramming to reverse cellular ageing signatures (active research).</li>
-<li><b>Drugs and biologics</b> that promote regeneration or block fibrosis.</li>
-<li><b>Xenotransplantation:</b> gene-edited pig organs (first pig heart and kidney transplants into living patients since 2022).</li></ul>
-<h3>Challenges</h3>
-<p>Vascularising thick tissues, integrating with nerves, immune rejection, tumour risk, scaling manufacturing and regulatory approval.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>Why can the liver regrow after partial removal but the heart can't after a heart attack?</p><details><summary>Show solution</summary><p>Hepatocytes readily re-enter the cell cycle; adult human cardiomyocytes have almost stopped dividing, so damage is replaced by fibrotic scar.</p></details></div>
-<div class="prob"><p>What is a blastema?</p><details><summary>Show solution</summary><p>A mass of proliferating progenitor cells formed at an amputation site that regrows and patterns the lost structure.</p></details></div>
-<div class="prob"><p>What's the main obstacle to engineering a thick organ like a kidney in the lab?</p><details><summary>Show solution</summary><p>Vascularisation: oxygen diffuses only ~100–200 µm, so cells deeper inside die without a perfusable blood-vessel network.</p></details></div>
-</div>
-''', ['d4-22', 'd4-23'])
 
