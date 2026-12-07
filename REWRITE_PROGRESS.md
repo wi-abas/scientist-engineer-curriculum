@@ -14,7 +14,7 @@ Done:
 ## Resume here
 
 Next: Stage 9 (machine learning and deep learning; lesson list in REWRITE_BRIEF.md), then Stages 10–16 in order.
-Remaining: 115 deep + 51 medium = 166 lessons.
+Remaining: 120 deep + 51 medium = 171 lessons.
 Stages can run in parallel: a subagent in a git worktree (isolation: worktree) works on another stage's d*.json, then merge its branch.
 Note: tools/stat.py and tools/show.py read the main checkout's path, not a worktree's.
 Python raw strings: never write ''' inside lesson html (e.g. f''' ); use f^{(3)}.
