@@ -50,6 +50,10 @@ $$\mathbf c_t=\mathbf f_t\odot\mathbf c_{t-1}+\mathbf i_t\odot\tilde{\mathbf c}_
 <p>An LSTM cell entry has $c_{t-1}=2$. Forget gate 0.95, input gate 0.1, candidate $-1$. New value? What if the forget gate were 0.1 and input gate 0.9?</p>
 <p>$0.95(2)+0.1(-1)=1.8$: mostly remembered. $0.1(2)+0.9(-1)=-0.7$: the old memory is wiped and replaced. Over 50 steps with forget gate 0.99, $0.99^{50}=0.6$ of a gradient survives; with a plain RNN factor of 0.9, only 0.005.</p></div>
 
+<div class="ex"><b>Example 4: backpropagation through time on two steps</b>
+<p>Linear scalar RNN $h_t=wh_{t-1}+x_t$, $h_0=0$, inputs $x_1=1$, $x_2=0$, loss $L=\frac12(h_2-1)^2$, with $w=0.5$. Find $\frac{dL}{dw}$.</p>
+<p>Forward: $h_1=1$, $h_2=0.5$, $L=0.125$. Backward: $\frac{\partial L}{\partial h_2}=h_2-1=-0.5$. The weight is used at two steps. At step 2, $h_2=wh_1+x_2$ gives a direct contribution $\frac{\partial h_2}{\partial w}=h_1=1$. At step 1, $h_1=wh_0+x_1$ gives $\frac{\partial h_1}{\partial w}=h_0=0$, carried to $h_2$ through the factor $w$. Total $\frac{dL}{dw}=-0.5\times(1+0.5\times0)=-0.5$. Increasing $w$ helps, because it lets more of the first input survive to step 2. With longer sequences the sum has one term per step, each multiplied by a power of $w$, which is exactly where vanishing comes from.</p></div>
+
 <h2>Common mistakes</h2>
 <div class="callout warn"><ul>
 <li><b>Random train/test splits on time series.</b> Future information leaks into training.</li>
