@@ -1,53 +1,6 @@
 L = []
 def add(id, tier, h, pre=None): L.append(dict(id=id, tier=tier, html=h, pre=pre or []))
 
-add('d5-16', 'Core', r'''
-<p>Endocrinology and metabolism in the clinic covers diabetes, obesity, thyroid, adrenal, pituitary, bone and lipid disorders. Diabetes and obesity alone affect hundreds of millions of people and drive cardiovascular, kidney and eye disease.</p>
-<h2>Core ideas</h2>
-<h3>Diabetes mellitus</h3>
-<p>Diagnosis: fasting glucose ≥ 7.0 mmol/L, HbA1c ≥ 48 mmol/mol (6.5%), or 2-hour glucose ≥ 11.1 on tolerance testing.</p>
-<ul><li><b>Type 1:</b> autoimmune β-cell loss, needs insulin (basal–bolus injections or pumps; continuous glucose monitors; hybrid closed-loop "artificial pancreas" systems). Risk of diabetic ketoacidosis.</li>
-<li><b>Type 2:</b> ~90% of cases; insulin resistance plus declining β-cell function, linked to obesity and genetics. Lifestyle and weight loss (can induce remission), metformin, SGLT2 inhibitors and GLP-1 receptor agonists (both reduce cardiovascular and kidney events), insulin when needed.</li></ul>
-<p>Complications: microvascular (retinopathy, nephropathy, neuropathy, causing blindness, kidney failure and amputations) and macrovascular (heart attack, stroke). Control glucose, blood pressure and lipids; screen eyes, kidneys and feet.</p>
-<h3>Obesity</h3>
-<p>BMI ≥ 30 kg/m² (an imperfect measure; waist circumference adds information). A chronic disease with strong genetic and environmental components and biological defence of body weight. Treatments: lifestyle, GLP-1 and dual GIP/GLP-1 agonists (semaglutide, tirzepatide: ~15–20% weight loss), bariatric surgery.</p>
-<h3>Thyroid</h3>
-<p>Hypothyroidism (fatigue, weight gain, cold; usually Hashimoto's; high TSH, low T₄; treat with levothyroxine). Hyperthyroidism (weight loss, tremor, palpitations; Graves', toxic nodules; low TSH; antithyroid drugs, radioiodine, surgery). Thyroid nodules are common and mostly benign; ultrasound and fine-needle aspiration assess them.</p>
-<h3>Adrenal and pituitary</h3>
-<p>Cushing's syndrome (cortisol excess, most often from steroid medication), Addison's disease (adrenal failure; a crisis is an emergency), primary aldosteronism (a common, under-diagnosed cause of hypertension), phaeochromocytoma; pituitary tumours causing hormone excess (prolactinoma, acromegaly) or deficiency.</p>
-<h3>Bone and calcium; lipids</h3>
-<p>Osteoporosis (DEXA scan T-score ≤ −2.5; bisphosphonates, denosumab), hyperparathyroidism. Dyslipidaemia: statins first-line, then ezetimibe, PCSK9 inhibitors; familial hypercholesterolaemia (~1 in 250) needs early treatment.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>TSH low, free T₄ high. Interpretation?</p><details><summary>Show solution</summary><p>Primary hyperthyroidism (thyroid overactive, suppressing pituitary TSH).</p></details></div>
-<div class="prob"><p>Why do SGLT2 inhibitors lower blood glucose?</p><details><summary>Show solution</summary><p>They block glucose reabsorption in the kidney's proximal tubule, so glucose is excreted in urine.</p></details></div>
-<div class="prob"><p>A patient weighs 102 kg and is 1.75 m tall. BMI?</p><details><summary>Show solution</summary><p>$102/1.75^2=33.3$ kg/m²: obesity class I.</p></details></div>
-</div>
-''', ['d4-30', 'd5-5'])
-
-add('d5-19', 'Core', r'''
-<p>Radiology is the medical specialty that chooses, performs and interprets imaging. This lesson covers the practical fundamentals: choosing the right test, reading images systematically, radiation protection and how radiology workflows (and AI) operate.</p>
-<h2>Core ideas</h2>
-<h3>Choosing the test</h3>
-<p>The right test depends on the clinical question, availability, radiation, contrast risks, cost and patient factors (pregnancy, kidney function, implants). Appropriateness criteria (e.g. ACR, ESR iGuide) codify this. Examples: suspected kidney stone → low-dose CT; gallstones → ultrasound; suspected acute stroke → CT plus CT angiography; spinal cord compression → MRI; pulmonary embolism → CT pulmonary angiography.</p>
-<h3>Systematic reading</h3>
-<p>Check patient, date and projection first. Then use a checklist so you don't stop at the first finding ("satisfaction of search"). Chest X-ray: airway, breathing (lungs, pleura), cardiac (size: cardiothoracic ratio &gt; 0.5 on a PA film suggests enlargement), diaphragm, everything else (bones, soft tissues, lines and tubes), plus review areas (apices, behind the heart, below the diaphragm). Compare with previous images: change over time is often the key finding.</p>
-<h3>Image appearance vocabulary</h3>
-<p>Radiographs: opacity (white) and lucency (black). CT: hyperdense and hypodense. MRI: hyperintense and hypointense on each sequence. Ultrasound: hyperechoic and hypoechoic, anechoic (fluid), acoustic shadowing (stones).</p>
-<h3>Radiation protection</h3>
-<p>ALARA: as low as reasonably achievable. Justify each exam, optimise protocols (dose varies a lot between scanners and settings), shield where it helps, use non-ionising options (ultrasound, MRI) when equally good, especially in children and pregnancy. Effective dose (mSv) allows comparisons; background radiation is ~2–3 mSv per year.</p>
-<h3>Contrast safety</h3>
-<p>Iodinated contrast: allergic-like reactions (rare, mostly mild) and possible kidney effects in at-risk patients. Gadolinium: rare nephrogenic systemic fibrosis with older agents in severe kidney failure; deposition questions with linear agents.</p>
-<h3>Workflow and informatics</h3>
-<p>Images are stored as <b>DICOM</b> files in a PACS; requests and reports flow through the RIS/EHR. Reports state findings and an impression answering the clinical question. Incidental findings follow management guidelines. AI tools assist with triage (flagging bleeds or pneumothorax), detection (lung nodules, fractures, mammography), segmentation and measurements; they're validated on specific tasks and populations and can fail on data unlike their training.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>On a PA chest X-ray, the heart is 16 cm wide and the chest 30 cm. Interpretation?</p><details><summary>Show solution</summary><p>Ratio 0.53: suggests cardiomegaly.</p></details></div>
-<div class="prob"><p>A pregnant woman with suspected appendicitis: first imaging test?</p><details><summary>Show solution</summary><p>Ultrasound, then MRI if inconclusive, avoiding ionising radiation.</p></details></div>
-<div class="prob"><p>Why compare with prior images?</p><details><summary>Show solution</summary><p>A stable finding over years is likely benign; new or growing findings need action.</p></details></div>
-</div>
-''', ['d5-18'])
-
 add('d5-20', 'Core', r'''
 <p>Clinical laboratory methods are the techniques that turn patient samples into reliable results: immunoassays, chemistry analysers, microscopy, culture, flow cytometry and molecular tests. Knowing how they work and fail helps you trust (or question) a number.</p>
 <h2>Core ideas</h2>
@@ -101,30 +54,3 @@ add('d5-24', 'Core', r'''
 </div>
 ''')
 
-add('d5-25', 'Advanced', r'''
-<p>Clinical decision support (CDS) systems give clinicians patient-specific information at the point of care: drug interaction alerts, risk scores, guideline reminders, diagnostic suggestions and, increasingly, machine-learning predictions and large language models. They can improve care, but many fail or cause harm in predictable ways.</p>
-<h2>Core ideas</h2>
-<h3>Types</h3>
-<ul><li><b>Knowledge-based:</b> rules and guidelines (if creatinine clearance &lt; 30, warn about this drug's dose).</li>
-<li><b>Scores:</b> validated calculators (CHA₂DS₂-VASc, Wells, NEWS2 for deterioration).</li>
-<li><b>Predictive models:</b> ML on EHR data (sepsis, readmission, deterioration), image AI.</li>
-<li><b>Generative AI:</b> summarising notes, drafting letters, answering questions; useful, but prone to fluent errors.</li></ul>
-<h3>Why CDS often fails</h3>
-<ul><li><b>Alert fatigue:</b> too many low-value alerts get overridden (often over 90%), including the important ones.</li>
-<li><b>Poor workflow fit:</b> advice at the wrong time, to the wrong person, in the wrong place.</li>
-<li><b>Dataset shift:</b> performance drops when practice, populations or coding change. A widely deployed sepsis model performed much worse in external validation than advertised.</li>
-<li><b>Label leakage and shortcut learning:</b> models learn clinicians' actions (an ordered lactate test predicts sepsis because doctors already suspected it) or artefacts (scanner type, hospital markers on images).</li>
-<li><b>Bias:</b> unequal performance across groups; proxies that encode inequity (using healthcare costs as a proxy for need underestimated illness in Black patients).</li>
-<li><b>Automation bias:</b> people over-trust confident systems and stop checking; or under-trust after errors.</li>
-<li><b>Calibration drift</b> and unclear accountability.</li></ul>
-<h3>Doing it well</h3>
-<p>Define the decision and the action it should change; involve clinicians in design (the "five rights": right information, person, format, channel, time). Validate externally and prospectively, check calibration and subgroup performance, run silent-mode pilots, then evaluate impact on outcomes (ideally randomised). Monitor after deployment and plan updates. Present uncertainty and reasons, keep humans in the loop for consequential decisions. Regulation: software as a medical device (EU MDR, FDA), plus the EU AI Act classifying most medical AI as high-risk.</p>
-<h3>Large language models in the clinic</h3>
-<p>Can pass exam questions yet hallucinate references, miss rare but critical facts, and be swayed by how a question is phrased. Safe use: grounding in verified sources, clear scope, human review, auditability, privacy-preserving deployment, and evaluation on real tasks rather than exam benchmarks.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>A drug interaction module fires 200 alerts a day and clinicians override 95%. What's the risk and the fix?</p><details><summary>Show solution</summary><p>Alert fatigue causing critical alerts to be ignored. Tier alerts by severity, remove low-value ones, make high-severity ones interruptive and actionable.</p></details></div>
-<div class="prob"><p>A chest X-ray model detects pneumothorax mostly by spotting chest drains. Name the problem.</p><details><summary>Show solution</summary><p>Shortcut learning (spurious correlation): it detects treated cases, not untreated ones where it's needed.</p></details></div>
-<div class="prob"><p>Why run a new prediction model in "silent mode" first?</p><details><summary>Show solution</summary><p>To measure real-world performance and alert burden on live data without affecting patient care.</p></details></div>
-</div>
-''', ['d5-23', 'd5-24'])
