@@ -106,58 +106,6 @@ add('d5-4', 'Core', r'''
 </div>
 ''', ['d4-21', 'd4-27'])
 
-add('d5-9', 'Core', r'''
-<p>Pharmacology is the study of how drugs act on the body and how the body handles drugs. It underpins safe prescribing, drug development and understanding side effects and interactions.</p>
-<h2>Core ideas</h2>
-<h3>Drug targets</h3>
-<p>Most drugs act on proteins: receptors (GPCRs, ion channels, kinases, nuclear receptors), enzymes, transporters, and structural proteins. Biologics (antibodies) target extracellular proteins; some drugs act on DNA or RNA.</p>
-<h3>Agonists and antagonists</h3>
-<ul><li><b>Agonist:</b> binds and activates (morphine at μ-opioid receptors, salbutamol at β₂).</li>
-<li><b>Partial agonist:</b> activates submaximally even at full occupancy (buprenorphine).</li>
-<li><b>Antagonist:</b> binds without activating, blocking agonists. Competitive antagonists shift the dose–response curve right (naloxone reverses opioid overdose); non-competitive reduce the maximum.</li>
-<li><b>Inverse agonist</b> reduces constitutive activity; <b>allosteric modulators</b> tune responses (benzodiazepines at GABA-A).</li></ul>
-<h3>Dose–response</h3>
-<p>Response vs log dose is sigmoidal. <b>Potency</b> (EC₅₀: concentration for half-maximal effect) differs from <b>efficacy</b> (maximum achievable effect). Quantal dose–response gives ED₅₀ and TD₅₀; the <b>therapeutic index</b> TD₅₀/ED₅₀ measures safety margin (narrow for digoxin, lithium, warfarin, aminoglycosides: these need monitoring).</p>
-<h3>Major drug classes by system</h3>
-<p>Cardiovascular (ACE inhibitors, β-blockers, statins, diuretics, anticoagulants), CNS (SSRIs, antipsychotics, antiepileptics, opioids, anaesthetics), anti-infectives, anti-inflammatory (NSAIDs, steroids), endocrine (insulin, metformin, GLP-1 agonists, levothyroxine), oncology, immunology. Learn a class's mechanism and you know most of its members' effects and side effects.</p>
-<h3>Adverse effects and interactions</h3>
-<p>Type A: predictable from pharmacology, dose-related (bleeding on anticoagulants). Type B: idiosyncratic (allergy, rare liver injury), some linked to genes (HLA-B*57:01 with abacavir hypersensitivity). Interactions are pharmacodynamic (two drugs that both prolong the QT interval) or pharmacokinetic (enzyme inhibitors raising other drugs' levels). Elderly patients on many drugs (polypharmacy) are most at risk.</p>
-<h3>Drug development and regulation</h3>
-<p>Preclinical studies → phase I (safety, dosing in small groups) → phase II (efficacy signals) → phase III (large randomised trials) → regulatory approval (EMA, FDA) → phase IV (post-marketing surveillance, rare harms).</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>Drug A has EC₅₀ 1 nM and max effect 50%; drug B has EC₅₀ 100 nM and max effect 100%. Which is more potent? More efficacious?</p><details><summary>Show solution</summary><p>A is more potent; B is more efficacious.</p></details></div>
-<div class="prob"><p>Why does naloxone reverse an opioid overdose, and why may the patient relapse into respiratory depression?</p><details><summary>Show solution</summary><p>It's a competitive μ-receptor antagonist that displaces the opioid. Its effect wears off (short half-life) before long-acting opioids are cleared, so repeated doses and monitoring are needed.</p></details></div>
-<div class="prob"><p>Why is a non-selective β-blocker risky in asthma?</p><details><summary>Show solution</summary><p>Blocking β₂ receptors in the airways can cause bronchoconstriction.</p></details></div>
-</div>
-''', ['d4-19', 'd3-24'])
-
-add('d5-10', 'Core', r'''
-<p>Pharmacokinetics (PK) is what the body does to a drug: absorption, distribution, metabolism and excretion. Pharmacodynamics (PD) is what the drug does to the body. Together they determine the right dose, how often to give it, and why patients respond differently.</p>
-<h2>Core ideas</h2>
-<h3>ADME</h3>
-<ul><li><b>Absorption:</b> route matters (IV is 100% bioavailable; oral bioavailability $F$ is reduced by incomplete absorption and <b>first-pass metabolism</b> in gut wall and liver).</li>
-<li><b>Distribution:</b> into tissues, depending on lipophilicity, protein binding and barriers (blood–brain barrier). The <b>volume of distribution</b> $V_d=\frac{\text{amount in body}}{\text{plasma concentration}}$ is apparent, not physical: drugs stored in tissues can have $V_d$ of thousands of litres.</li>
-<li><b>Metabolism:</b> mostly liver. Phase I (oxidation by cytochrome P450s, especially CYP3A4, 2D6, 2C9, 2C19) and phase II (conjugation: glucuronidation, sulfation).</li>
-<li><b>Excretion:</b> mostly kidneys (dose adjustment in kidney failure), also bile.</li></ul>
-<h3>Key equations (one-compartment, first order)</h3>
-$$C(t)=C_0e^{-kt},\qquad t_{1/2}=\frac{\ln2}{k}=\frac{0.693\,V_d}{CL},\qquad\text{AUC}=\frac{F\cdot\text{Dose}}{CL}$$
-<p><b>Clearance</b> $CL$ (volume of plasma cleared per time) determines the maintenance dose: at steady state, dosing rate $=CL\times C_{ss}$. A <b>loading dose</b> $=V_d\times C_{target}$ reaches the target immediately. With repeated dosing, steady state is reached after about 4–5 half-lives regardless of dose.</p>
-<div class="viz" data-viz="pk"></div>
-<h3>Variability</h3>
-<p>Age, weight, kidney and liver function, interactions (CYP inhibitors like clarithromycin and grapefruit raise levels; inducers like rifampicin and St John's wort lower them), and <b>pharmacogenomics</b>: CYP2D6 poor metabolisers get no pain relief from codeine (needs activation to morphine) while ultrarapid metabolisers risk toxicity; CYP2C19 and clopidogrel; TPMT and thiopurines.</p>
-<h3>Pharmacodynamics</h3>
-<p>The $E_{max}$ model $E=\frac{E_{max}C}{EC_{50}+C}$ links concentration to effect. Effects may lag behind plasma levels (effect compartment), and tolerance or sensitisation can develop. PK/PD modelling predicts dosing for trials, children and special populations.</p>
-<h3>Therapeutic drug monitoring</h3>
-<p>Measuring levels for narrow-window drugs: vancomycin, gentamicin, lithium, digoxin, some antiepileptics, tacrolimus.</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>$V_d=40$ L, target 10 mg/L. Loading dose (IV)?</p><details><summary>Show solution</summary><p>400 mg.</p></details></div>
-<div class="prob"><p>$CL=5$ L/h, target average steady-state concentration 4 mg/L, oral $F=0.5$. Daily dose?</p><details><summary>Show solution</summary><p>Rate $=5\times4=20$ mg/h of absorbed drug = 480 mg/day; divide by $F$: 960 mg/day.</p></details></div>
-<div class="prob"><p>A drug with a 24-hour half-life is started without a loading dose. When is steady state roughly reached?</p><details><summary>Show solution</summary><p>About 4–5 days.</p></details></div>
-</div>
-''', ['d5-9', 'd1-7', 'd1-32'])
-
 add('d5-11', 'Core', r'''
 <p>Toxicology studies the harmful effects of chemicals, drugs and physical agents on living things: how they cause damage, at what doses, and how to assess and manage risk. "The dose makes the poison" (Paracelsus) is its founding idea.</p>
 <h2>Core ideas</h2>
@@ -180,33 +128,6 @@ add('d5-11', 'Core', r'''
 <div class="prob"><p>What does the Ames test detect?</p><details><summary>Show solution</summary><p>Mutagenicity: whether a chemical (with or without liver enzyme activation) causes reversion mutations in bacteria.</p></details></div>
 </div>
 ''', ['d5-10'])
-
-add('d5-12', 'Core', r'''
-<p>Medical genetics applies genetics to diagnosing, predicting and managing disease in patients and families. Genomic sequencing is now routine for rare diseases, cancer and some common conditions, so interpreting genetic results is a core clinical skill.</p>
-<h2>Core ideas</h2>
-<h3>Categories of genetic disease</h3>
-<ul><li><b>Chromosomal:</b> trisomies (21, 18, 13), sex chromosome aneuploidies (Turner 45,X; Klinefelter 47,XXY), microdeletions (22q11.2).</li>
-<li><b>Monogenic (Mendelian):</b> cystic fibrosis, sickle cell disease, Huntington's, Duchenne muscular dystrophy, familial hypercholesterolaemia. Individually rare, collectively common (~7,000 rare diseases, ~5% of people).</li>
-<li><b>Mitochondrial</b> and <b>imprinting</b> disorders.</li>
-<li><b>Multifactorial:</b> common diseases (diabetes, heart disease, schizophrenia) with many variants plus environment.</li>
-<li><b>Somatic:</b> cancer genetics.</li></ul>
-<h3>Testing</h3>
-<p>Karyotype; chromosomal microarray (copy-number variants); targeted single-gene tests and gene panels; <b>exome</b> and <b>genome sequencing</b> (diagnostic yield ~25–40% in suspected rare disease); newborn screening (blood spots for treatable conditions like phenylketonuria); carrier screening; prenatal testing (cell-free DNA screening, then confirmatory diagnostic testing); pharmacogenomic testing.</p>
-<h3>Variant interpretation</h3>
-<p>The ACMG/AMP framework classifies variants as pathogenic, likely pathogenic, uncertain significance (VUS), likely benign or benign, using population frequency (gnomAD: too common to cause a rare disease?), segregation in the family, de novo status, computational predictions, functional studies, and databases (ClinVar). A VUS should not drive clinical decisions; it may be reclassified as evidence accumulates.</p>
-<h3>Penetrance and risk</h3>
-<p>Many variants raise risk without guaranteeing disease: BRCA1 carriers have a lifetime breast cancer risk around 60–70%, not 100%. Polygenic risk scores add modest information for common diseases and transfer poorly across ancestries because most data come from European-ancestry cohorts.</p>
-<h3>Genetic counselling and ethics</h3>
-<p>Pre- and post-test counselling, implications for relatives, incidental findings, consent, privacy and the right not to know. Results can affect insurance (protections vary by country).</p>
-<h3>Treatments</h3>
-<p>Dietary management (PKU), enzyme replacement, splicing modulators (nusinersen), small-molecule correctors (CFTR modulators transformed cystic fibrosis), gene therapy (AAV for SMA and inherited retinal disease), gene editing (CRISPR therapy for sickle cell disease).</p>
-<h2>Practice</h2>
-<div class="probs">
-<div class="prob"><p>A missense variant is found in 1% of the general population. Could it cause a severe dominant childhood disease with prevalence 1 in 50,000?</p><details><summary>Show solution</summary><p>Very unlikely: it's far too common to be a fully penetrant cause of such a rare disease.</p></details></div>
-<div class="prob"><p>A child's exome shows a de novo loss-of-function variant in a gene known for the child's syndrome. How strong is that evidence?</p><details><summary>Show solution</summary><p>Strong: de novo occurrence with confirmed parentage plus a matching phenotype and known disease mechanism supports a pathogenic classification.</p></details></div>
-<div class="prob"><p>Why should a VUS not be used to decide on preventive surgery?</p><details><summary>Show solution</summary><p>Its effect is unknown; most VUSs are later reclassified as benign.</p></details></div>
-</div>
-''', ['d4-12', 'd4-14'])
 
 add('d5-13', 'Advanced', r'''
 <p>Oncology is the clinical discipline of cancer: diagnosis, staging, treatment and survivorship. It builds on cancer biology but adds the practical questions of how a specific patient's cancer is classified, what treatment offers the best balance of benefit and harm, and how outcomes are measured.</p>
