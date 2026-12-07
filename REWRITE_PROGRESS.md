@@ -5,12 +5,13 @@ Done:
 - Stage 1: d1-2, d1-3, d1-4, d1-5, d1-6, d1-7, d1-9
 - Stage 2: d6-1, d6-2, d6-3, d1-29, d1-30, d1-31, d6-10, d6-11, d6-6, d6-7
 - Stage 3: d1-8, d1-10, d1-12, d1-13, d1-18, d1-19, d1-20, d1-21, d1-14, d1-15, d1-16, d1-17, d1-32
-- Stage 4 (partial): d2-1, d2-2, d2-3, d2-4, d2-5, d2-6, d2-7
+- Stage 4: d2-1, d2-2, d2-3, d2-4, d2-5, d2-6, d2-7, d2-8, d2-9, d2-10, d2-11, d2-13, d2-14, d2-15, d2-16, d2-17, d2-18
 
 ## Resume here
 
-Next: finish Stage 4: d2-8, d2-9, d2-10, d2-11, d2-13, d2-14, d2-15, d2-16, d2-17, d2-18.
-Then Stages 5–16 in order, per REWRITE_BRIEF.md. Old d2 sources for the rest are in tools/src/d2_a.py / d2_b.py / d2_c.py.
+Next: Stage 5 (general and organic chemistry, d3-*; lesson list in REWRITE_BRIEF.md), then Stages 6–16 in order.
+Find an old lesson's source file with `grep -l "add('<id>'" tools/src/*.py`.
+In bio/chem lessons keep to concepts and mechanisms, no hazardous protocol detail.
 
 ## Workflow per lesson
 
