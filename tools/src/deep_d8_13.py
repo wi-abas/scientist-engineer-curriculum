@@ -23,6 +23,7 @@ $$P(X\ge k)=\sum_{i\ge k}\frac{\binom Ki\binom{N-K}{n-i}}{\binom Nn},$$
 
 <h3>3. The universe matters</h3>
 <p>The urn must contain only genes that <em>could</em> have ended up in your list: genes that were measured and expressed enough to be tested. Suppose you study liver, where 5,000 genes are expressed, and all 100 genes of a liver-metabolism pathway are among them. A DE list of 500 includes 15 of them. With the correct universe of 5,000 the expected overlap is $500\times100/5{,}000=10$, and $P(X\ge15)\approx0.07$: not significant. Use the whole genome of 10,000 (in this toy version) as the universe and the expected overlap halves to 5, giving $p\approx1.2\times10^{-4}$. Including genes that could never be detected makes every pathway active in the tissue look enriched. This is one of the most common errors in published enrichment analyses.</p>
+<!--fig-->
 
 <h3>4. Testing thousands of pathways</h3>
 <p>Databases hold thousands of gene sets, and each test is a chance for a false positive. Apply false discovery rate control (Benjamini–Hochberg) across all sets tested, exactly as with genes. Also note that ORA depends on the arbitrary cut-off used to define the list: a pathway whose genes all changed modestly, just missing the threshold, scores nothing.</p>
@@ -30,6 +31,7 @@ $$P(X\ge k)=\sum_{i\ge k}\frac{\binom Ki\binom{N-K}{n-i}}{\binom Nn},$$
 <h3>5. Gene set enrichment analysis: using the whole ranked list</h3>
 <p>GSEA avoids the cut-off. Rank all genes by a statistic, for example from most up-regulated to most down-regulated. Then ask whether the pathway's genes cluster near the top (or the bottom) rather than being scattered. Walk down the list keeping a running score: step up when you meet a pathway gene and down otherwise, with step sizes chosen so the walk ends at zero. The <b>enrichment score</b> (ES) is the largest distance from zero reached.</p>
 <p>Ten ranked genes; the set holds the genes at ranks 1, 2, 4 and 9. Steps: $+1/4$ for each of the 4 hits, $-1/6$ for each of the 6 misses. The running score goes 0.25, 0.50, 0.33, 0.58, 0.42, 0.25, 0.08, −0.08, 0.17, 0. The maximum, 0.58 at rank 4, is the ES: the set is concentrated near the top. A set at ranks 7–10 would dip to −1.0 at rank 6, a strongly negative ES, meaning concentrated at the bottom (down-regulated).</p>
+<!--fig-->
 <p>Is 0.58 large? It depends on set size and list length, so significance comes from <b>permutation</b>: shuffle sample labels (or gene labels) many times, recompute the ES each time, and see how often a shuffled ES is as extreme. Real GSEA weights steps by each gene's statistic, so strongly changed genes count more. Fast implementations (fgsea) make thousands of permutations practical. GSEA's strength is detecting coordinated small shifts: 40 genes of a pathway each up by 15% may never pass a significance cut-off individually, yet together they move a pathway.</p>
 
 <h3>6. Where gene sets come from</h3>

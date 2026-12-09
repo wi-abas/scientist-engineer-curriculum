@@ -519,4 +519,32 @@ def _d8_12_conf():
 
 F['d8-12'] = [F['d8-12'], _d8_12_hill, _d8_12_conf()]
 
+
+# ---- d8-13 pathway enrichment
+def _hyp(k, N, K=100, n=500):
+    k = round(k)
+    return math.comb(K, k) * math.comb(N - K, n - k) / math.comb(N, n) if 0 <= k <= K else 0
+
+
+_d8_13_hyp = plot([(lambda k: _hyp(k, 10000), 'universe 10,000: mean 5', 'm', 3.2), (lambda k: _hyp(k, 5000), 'universe 5,000: mean 10', 'a', 13.5)],
+                  'Chance overlap between a 100-gene pathway and a 500-gene list, under the hypergeometric null. Against the honest universe of 5,000 expressed genes (blue), an overlap of 15 is unremarkable (P ≥ 15 ≈ 0.07); against a padded universe of 10,000 (grey) the same 15 looks like p ≈ 10⁻⁴.',
+                  (0, 25), (0, 0.2), 'overlap k (pathway genes in the list)', 'probability', H=280,
+                  vlines=[(15, 'observed 15')], pts=[(k, _hyp(k, 5000), 'a') for k in range(26)] + [(k, _hyp(k, 10000), 'm') for k in range(26)])
+
+
+def _d8_13_gsea():
+    hits = {1, 2, 4, 9}; s = [0.0]
+    for r in range(1, 11): s.append(s[-1] + (0.25 if r in hits else -1 / 6))
+    f = lambda x: s[min(10, max(0, round(x)))]
+    p = plot([(lambda x: s[int(x)] + (s[min(10, int(x) + 1)] - s[int(x)]) * (x - int(x)), '', 'a')],
+             'The GSEA running score for the ten-gene example. Each pathway gene (tick) steps up by 1/4, each other gene steps down by 1/6, and the walk ends at 0. The furthest point from zero, 0.58 at rank 4, is the enrichment score: the set sits near the top of the ranking.',
+             (0, 10), (-0.2, 0.7), 'rank in list (most up-regulated first)', 'running score', H=260, xticks=list(range(0, 11)),
+             pts=[(r, s[r], 'w' if r == 4 else 'a') for r in range(11)], hlines=[0],
+             notes=[(4.2, 0.63, 'ES = 0.58 at rank 4')])
+    ticks = ''.join(f'<line x1="{52 + (640 - 70) * r / 10:.1f}" y1="{260 - 40 - 2}" x2="{52 + (640 - 70) * r / 10:.1f}" y2="{260 - 40 - 16}" class="w"/>' for r in hits)
+    return p.replace('</svg>', ticks + '</svg>')
+
+
+F['d8-13'] = [F['d8-13'], _d8_13_hyp, _d8_13_gsea()]
+
 # ==== END
