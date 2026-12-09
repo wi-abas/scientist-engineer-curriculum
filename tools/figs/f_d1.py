@@ -94,9 +94,6 @@ def axes(sx, sy, xr, yr, xl='', yl='', ox=0, oy=0, arrow='ARROW'):
     if yl: s += txt(sx(ox) + 8, sy(yr[1]) + 10, yl, 'm', 'start')
     return s
 
-F['d1-13'] = [plot([(lambda x: 1 + 0.6 * math.sin(x) + 0.1 * x, 'f(t)', 'a')], 'The accumulated area A(x) from a to x. Push x a tiny bit to the right and the area grows by a thin strip of height f(x), so A′(x) = f(x): differentiation undoes integration.',
-                    (0, 8), (0, 2.4), 't', 'f(t)', area=(lambda x: 1 + 0.6 * math.sin(x) + 0.1 * x, 1, 5.5), vlines=[(1, 'a'), (5.5, 'x')], notes=[(3.2, 0.5, 'A(x) = ∫ₐˣ f(t) dt', 'middle')]),
-               flow(['f(x)', ('∫ (integrate)', 'accumulate'), 'F(x)', ('d/dx (differentiate)', 'rate of change'), 'f(x)'], 'Integration and differentiation are inverse operations: go round the loop and you land where you started.', hl=(0, 4))]
 
 F['d1-14'] = plot([(lambda x, c=c: math.sqrt((c - x * x) / 2) if c - x * x >= 0 else None, f'f = {c}', 'a') for c in (1, 2, 4, 8)] +
                   [(lambda x, c=c: -math.sqrt((c - x * x) / 2) if c - x * x >= 0 else None, '', 'a') for c in (1, 2, 4, 8)],
@@ -662,4 +659,58 @@ F['d1-11'] = [over(plot([(lambda t: 5 * t * t, '', 'a'), (lambda t: 20 + 25 * (t
                    'The open box (worked example 2). Volume is zero at both ends, x = 0 and x = 15, and peaks where V′ = 0: x = 5 cm gives 2000 cm³.',
                    (0, 15), (0, 2300), 'corner cut x (cm)', 'volume V (cm³)', pts=[(5, 2000, 'a', 'max: x = 5, V = 2000'), (4, 1936, 'm'), (6, 1944, 'm')], vlines=[5],
                    yticks=[0, 500, 1000, 1500, 2000])]
+
+# ---- d1-12
+def _stairs(sx, sy, f, a, b, n, right, cls, extra=''):
+    w = (b - a) / n; s = ''
+    for i in range(n):
+        x0 = a + i * w; h = f(x0 + w if right else x0)
+        s += f'<rect x="{sx(x0):.1f}" y="{sy(h):.1f}" width="{sx(x0 + w) - sx(x0):.1f}" height="{sy(0) - sy(h):.1f}" class="{cls}" {extra}/>'
+    return s
+
+
+_m = _map((0, 3.2), (0, 10.5))
+F['d1-12'] = [over(plot([(lambda t: t * t, 'v = t²', 'a', 2.75)],
+                        'Speed v = t² over 3 seconds, cut into 1-second pieces. Using each piece’s end speed (outlined) overestimates the distance at 14 m; using its start speed (shaded) underestimates it at 5 m. The true area, 9 m, lies between.',
+                        (0, 3.2), (0, 10.5), 'time t (s)', 'speed v (m/s)', notes=[(2.5, 7.2, '9 m', 'middle'), (0.35, 9.4, 'end speeds: 1 + 4 + 9 = 14', 'start'), (0.35, 8.4, 'start speeds: 0 + 1 + 4 = 5', 'start')]).replace('<polyline', _stairs(*_m, lambda t: t * t, 0, 3, 3, False, 'ar') + '<polyline', 1),
+                   _stairs(*_m, lambda t: t * t, 0, 3, 3, True, 'w')),
+              plot([(lambda t: 3 * t * t - 12 * t + 9, 'v(t) = 3t² − 12t + 9', 'a', 3.3)],
+                   'Worked example 1: the velocity is positive until t = 1 and negative from 1 to 3. The two shaded areas are 4 m forward and 4 m back, so the displacement is 0 but the distance travelled is 8 m.',
+                   (0, 3.5), (-4, 10), 'time t (s)', 'velocity v (m/s)', area=(lambda t: 3 * t * t - 12 * t + 9, 0, 3),
+                   notes=[(0.35, 1.3, '+4 m', 'middle'), (2, -1.6, '−4 m', 'middle')], pts=[(1, 0, 'm'), (3, 0, 'm')]),
+              ]
+
+
+def _d112_sphere():
+    sx, sy = eqmap(200, 140, 100); s = ''
+    s += ln(60, 140, 340, 140, 'ln', 'ARROW') + txt(342, 156, 'x', 'm', 'end')
+    s += curve(sx, sy, lambda t: (math.cos(t), math.sin(t)), 0, math.pi, 'al') + curve(sx, sy, lambda t: (math.cos(t), -math.sin(t)), 0, math.pi, 'ln', extra='style="stroke-dasharray:4 4"')
+    x0 = 0.45; y0 = math.sqrt(1 - x0 * x0); dx = 0.08
+    for xx in (x0, x0 + dx):
+        s += f'<ellipse cx="{sx(xx):.1f}" cy="140" rx="{0.28 * y0 * 100:.1f}" ry="{y0 * 100:.1f}" class="ar"/>'
+    s += f'<ellipse cx="{sx(x0 + dx):.1f}" cy="140" rx="{0.28 * y0 * 100:.1f}" ry="{y0 * 100:.1f}" class="al" style="fill:none"/>'
+    s += ln(sx(x0 + dx), 140, sx(x0 + dx), sy(y0), 'w') + txt(sx(x0 + dx) + 6, 100, 'radius √(r² − x²)', 'lbl lw', 'start')
+    s += txt(sx(-1), 158, '−r', 'm') + txt(sx(1), 158, 'r', 'm') + txt(sx(-0.5), sy(0.95), 'y = √(r² − x²)', 'lbl la', 'end')
+    s += txt(400, 70, 'each slice is a disc:', 'm', 'start') + txt(400, 92, 'volume ≈ π(r² − x²) dx', 't', 'start')
+    s += txt(400, 130, 'add the discs from −r to r:', 'm', 'start') + txt(400, 152, 'V = ∫ π(r² − x²) dx = (4/3)πr³', 't h', 'start')
+    return s
+
+
+F['d1-12'].append(raw(_d112_sphere(), 640, 270, 'Worked example 3: spin the semicircle about the x-axis and slice the sphere into thin discs. Adding up their volumes is the integral that gives (4/3)πr³.'))
+
+# ---- d1-13
+_f13 = lambda x: 1 + 0.6 * math.sin(x) + 0.1 * x
+_m = _map((0, 8), (0, 2.4))
+F['d1-13'] = [over(plot([(_f13, 'f(t)', 'a')], 'The accumulated area A(x) from a to x. Push x a tiny bit to the right, by h, and the area grows by a thin strip (red) of height about f(x), so A′(x) = f(x): differentiation undoes integration.',
+                        (0, 8), (0, 2.4), 't', 'f(t)', area=(_f13, 1, 5.5), vlines=[(1, 'a'), (5.5, 'x')], notes=[(3.2, 0.5, 'A(x) = ∫ₐˣ f(t) dt', 'middle')]),
+                   poly([(_m[0](5.5), _m[1](0))] + [(_m[0](5.5 + 0.4 * k / 10), _m[1](_f13(5.5 + 0.4 * k / 10))) for k in range(11)] + [(_m[0](5.9), _m[1](0))], 'wf', 'style="opacity:.55"') +
+                   txt(_m[0](5.7), _m[1](0) - 6, 'h', 'm')),
+              plot([(lambda t: 1 / t, 'y = 1/t', 'a', 7.2)],
+                   'The logarithm as an area: the area under 1/t from 1 to 2 is ln 2 ≈ 0.693, and from 2 to 6 it is ln 3 ≈ 1.099, the same as from 1 to 3. Together they make the area from 1 to 6, so ln 6 = ln 2 + ln 3.',
+                   (0, 7.5), (0, 1.6), 't', '1/t', area=(lambda t: 1 / t, 1, 6), vlines=[1, 2, 6],
+                   notes=[(1.5, 0.25, 'ln 2', 'middle'), (3.9, 0.08, 'ln 3 (area from 2 to 6)', 'middle'), (1.05, 1.45, '1', 'start'), (2.05, 1.45, 'a = 2', 'start'), (6.05, 1.45, 'ab = 6', 'start')]),
+              plot([(lambda t: 20 * math.exp(-0.1 * t), 'r(t) = 20e^(−0.1t)', 'a', 22)],
+                   'Worked example 2: water flowing in at a falling rate. The shaded area over the first 10 minutes is 200(1 − e⁻¹) ≈ 126.4 L; the whole area out to infinity is finite, 200 L.',
+                   (0, 40), (0, 22), 'time t (min)', 'flow rate (L/min)', area=(lambda t: 20 * math.exp(-0.1 * t), 0, 10), vlines=[(10, 't = 10')],
+                   notes=[(5, 6, '≈ 126.4 L', 'middle'), (24, 5, 'the tail adds the other 73.6 L', 'middle')])]
 # END
