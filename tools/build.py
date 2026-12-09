@@ -25,6 +25,13 @@ for k, figs in FIG.items():
     ci = h.find('<h2>Core ideas</h2>'); ci = 0 if ci < 0 else ci
     p1 = h.find('</p>', ci); p1 = (p1 + 4) if p1 >= 0 else 0
     h = h[:p1] + figs[0] + h[p1:]
+    # extra figures go at <!--fig--> markers in the lesson html, in order; any left over fall back
+    # to the end of Core ideas
+    extra = list(figs[1:])
+    while extra and '<!--fig-->' in h:
+        h = h.replace('<!--fig-->', extra.pop(0), 1)
+    assert '<!--fig-->' not in h, ('more <!--fig--> markers than figures', k)
+    figs = figs[:1] + extra
     if len(figs) > 1:
         nxt = h.find('<h2>', p1 + len(figs[0]))
         while nxt >= 0 and h.startswith('<h2>Core', nxt): nxt = h.find('<h2>', nxt + 4)
