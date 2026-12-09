@@ -130,29 +130,6 @@ add('d11-8', 'Foundation', r'''
 ('Error bars are shown but not defined. Why does that matter?', 'SD, SEM and 95% CI differ by large factors; without knowing which, the figure can\'t be interpreted.'),
 ('Why read the figures before the discussion?', 'The discussion is interpretation; the figures are the evidence. Forming your own reading first avoids being anchored by the authors\' framing.')), ['d11-7'])
 
-add('d11-9', 'Core', r'''
-<p>Research methodology is the overall strategy linking a question to defensible conclusions: the choice of approach, design, sampling, measurement, analysis and interpretation, and the assumptions behind each.</p>
-<h2>Core ideas</h2>
-<h3>Matching method to question</h3>
-<table><tr><th>Question type</th><th>Typical approach</th></tr>
-<tr><td>What exists? How common?</td><td>descriptive studies, surveys, cross-sectional sampling</td></tr>
-<tr><td>Is A associated with B?</td><td>cohort, case–control, correlational analysis</td></tr>
-<tr><td>Does A cause B?</td><td>randomised experiment; otherwise quasi-experiments and causal inference</td></tr>
-<tr><td>How does it work?</td><td>mechanistic experiments, perturbation, modelling</td></tr>
-<tr><td>How much / what parameters?</td><td>measurement studies, model fitting</td></tr>
-<tr><td>Why do people do X?</td><td>qualitative methods (interviews, ethnography), mixed methods</td></tr></table>
-<h3>Quantitative, qualitative and mixed</h3>
-<p>Quantitative methods measure and generalise; qualitative methods (semi-structured interviews, focus groups, thematic analysis) explore meaning, mechanism and context and are evaluated by different criteria (credibility, transferability, reflexivity, saturation). Mixed methods combine them: qualitative work to generate hypotheses and interpret surprising quantitative findings.</p>
-<h3>Sampling</h3>
-<p>Probability sampling (simple random, stratified, cluster, systematic) supports generalisation; convenience sampling limits it. Define the target population and the sampling frame; quantify non-response. In lab science, the equivalent questions are which cell lines, strains, donors or conditions you sample from, and whether conclusions generalise beyond them.</p>
-<h3>Causal inference without randomisation</h3>
-<p>Natural experiments, difference-in-differences, regression discontinuity, instrumental variables (including Mendelian randomisation), propensity scores, and target-trial emulation. Each rests on assumptions that should be stated and probed with sensitivity analyses (how strong would an unmeasured confounder need to be, an E-value?).</p>
-<h3>Protocols</h3>
-<p>Write the protocol before starting: question, hypotheses, design, units, sample size justification, procedures, outcome definitions, analysis plan (including handling of missing data and outliers), and stopping rules. Deviations happen; record them.</p>
-''' + P(('You observe that hospitals using a new device have lower mortality. What design would support causation?', 'A randomised trial (or cluster-randomised by hospital); otherwise a quasi-experimental design such as difference-in-differences around staggered adoption, with careful confounder control.'),
-('Why pre-specify how outliers will be handled?', 'Deciding after seeing the data lets the choice be driven by the desired result.'),
-('A survey sampled volunteers from social media. What limits the conclusions?', 'Selection bias: respondents differ systematically from the target population, so prevalence estimates may be badly off.')), ['d11-2', 'd5-22'])
-
 add('d11-10', 'Core', r'''
 <p>Most of the time in data analysis goes on cleaning, and most analysis errors start there. Provenance, knowing where each number came from and what was done to it, is what makes results trustworthy and auditable.</p>
 <h2>Core ideas</h2>

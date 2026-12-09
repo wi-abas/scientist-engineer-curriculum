@@ -16,11 +16,12 @@ Done:
 - Stage 12: d4-35, d4-36, d4-37, d8-3, d8-4, d8-5, d8-6, d8-7, d8-8, d8-9, d8-10, d8-11, d8-12, d8-13, d8-15, d8-16, d8-17, d8-18, d8-19, d8-20, d8-21, d8-22, d8-23, d8-27, d8-28, d4-32, d4-34, d12-10, d12-9, d8-14, d8-26
 - Stage 13: d9-1, d9-5, d9-6, d9-7, d9-8, d9-9, d9-10, d9-11, d9-12, d9-13, d9-14, d9-15, d9-16, d9-17, d9-19, d9-20, d9-21, d9-22, d9-23, d9-24, d9-27, d9-28, d9-29
 - Stage 14: d1-42, d7-22, d7-23, d7-30, d7-20, d7-21, d7-24, d7-26, d7-27, d7-28
+- Stage 15: d10-1, d10-2, d10-3, d10-4, d10-5, d10-6, d10-7, d10-8, d10-9, d10-11, d10-12, d10-13, d10-14, d10-15, d10-16, d10-17, d10-18, d10-19, d10-20, d10-22, d10-23, d10-24, d10-25
+- Stage 16: d11-9
 
 ## Resume here
 
-Next: Stage 15 (interdisciplinary frontiers; lesson list in REWRITE_BRIEF.md), then Stage 16.
-Remaining: 12 deep + 12 medium = 24 lessons.
+Status: all stages (1–16) complete. Remaining: 0 lessons.
 Stages can run in parallel: a subagent in a git worktree (isolation: worktree) works on another stage's d*.json, then merge its branch.
 Note: tools/stat.py and tools/show.py read the main checkout's path, not a worktree's.
 Python raw strings: never write ''' inside lesson html (e.g. f''' ); use f^{(3)}.
