@@ -33,6 +33,7 @@ ranked  = sorted(samples, key=lambda s: s.reads, reverse=True)
 ''') + r'''
 <p><b>map</b> applies a function to every element. <b>filter</b> keeps elements passing a test. <b>reduce</b> combines elements into one value by repeatedly applying a two-argument function: here $((((0+3)+8)+1)+12)=24$. (<code>lambda x: ...</code> is a short way to write a small unnamed function.) In Python, list comprehensions such as <code>[x*x for x in values if x % 2 == 0]</code> express map and filter more readably.</p>
 <p>This trio is the idea behind <b>MapReduce</b> and Spark. Because the mapped function is pure, each element can be processed on a different machine; if the reducing function is also <b>associative</b> (grouping doesn't matter: $(a+b)+c=a+(b+c)$), partial results from each machine can be combined in any grouping. That is how a sum over a billion records is split across a thousand machines.</p>
+<!--fig-->
 
 <h3>4. Closures and composition</h3>
 <p>A function defined inside another function can use the outer function's variables, and keeps them even after the outer function has returned. Such a function is a <b>closure</b>: it "closes over" its environment.</p>
@@ -58,6 +59,7 @@ clean("  acgu ")                     # 'ACGT'
 <h3>6. Functional ideas in machine learning</h3>
 <p><b>JAX</b> is explicitly functional. Model parameters are passed into functions as arguments rather than stored inside objects, so a model is just a pure function <code>loss(params, batch)</code>. This is what allows JAX's <b>transformations</b>: <code>grad(loss)</code> returns a new function computing the gradient; <code>jit(f)</code> returns a compiled version; <code>vmap(f)</code> returns a version that works on a whole batch. These are only correct for pure functions: if <code>f</code> secretly read a global variable or printed, the compiled or differentiated version would not behave the same.</p>
 <p>You don't need a purely functional language (Haskell, OCaml, Clojure, Elixir) to benefit. A practical rule in any language: keep the core of your analysis pure, and push side effects (reading files, randomness, plotting, saving) to the edges of the program.</p>
+<!--fig-->
 
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: refactoring to pure functions</b><p>An analysis script reads a CSV, filters low-quality rows, computes means and saves a plot, all in one function that also prints progress. Restructure it.</p>

@@ -560,3 +560,230 @@ def _d6_10_heap():
 
 
 F['d6-10'] = [_d6_10_array(), _d6_10_amort(), _d6_10_hash(), _d6_10_heap()]
+
+
+# ---- d6-11: counting steps, merge-sort recursion tree, Fibonacci call tree
+_d6_11_steps = plot([(lambda n: n * (n - 1) / 2000, 'compare every pair: n(n − 1)/2', 'w', 70), (lambda n: n / 1000, 'sum a list: n', 'a', 85)],
+                    'Counting steps instead of seconds. Summing n numbers takes n additions; comparing every pair takes n(n − 1)/2. At n = 100 that is 100 against 4950, and the gap keeps widening because one grows like n and the other like n².',
+                    (0, 100), (0, 5), 'input size n', 'basic steps (thousands)', pts=[(100, 0.1, 'a', '100'), (100, 4.95, 'w', '4950')])
+
+
+def _d6_11_merge():
+    s = ''; W0 = 440; x0 = 20; lh = 44
+    levels = [1, 2, 4, 8]
+    for d, k in enumerate(levels):
+        y = 12 + d * lh; w = W0 / k
+        for i in range(k):
+            s += R(x0 + i * w + 2, y, w - 4, 28, 'a' if d == 0 else 'b', 4)
+            lab = 'n' if k == 1 else f'n/{k}'
+            s += T(x0 + i * w + w / 2, y + 19, lab, 't' if k < 8 else 'm')
+        s += T(x0 + W0 + 16, y + 19, f'{k} merge{"s" if k > 1 else ""} × {"n" if k == 1 else "n/" + str(k)} = n', 't', 'start')
+    y = 12 + 4 * lh
+    s += T(x0 + W0 / 2, y + 14, '⋮   halving down to single items', 'm')
+    s += Ln(x0 + W0 + 8, 12, x0 + W0 + 8, y - 8, 'ln') + T(x0 + W0 + 16, y + 14, 'log₂ n levels', 't h', 'start')
+    s += T(x0 + W0 + 16, y + 34, 'total ≈ n log₂ n', 't h', 'start')
+    return raw(s, 640, y + 44, 'Merge sort as a recursion tree. Every level merges n items in total, and there are log₂ n levels, so the whole sort costs about n log₂ n steps.')
+
+
+def _d6_11_fib():
+    s = ''
+    # F(5) call tree
+    nodes = []
+    def build(n, x, y, span):
+        nodes.append((n, x, y))
+        if n < 2: return
+        for c, dx in ((n - 1, -span), (n - 2, span)):
+            s_ = (x, y, x + dx, y + 46)
+            edges.append(s_)
+            build(c, x + dx, y + 46, span / 2)
+    edges = []
+    build(5, 320, 22, 160)
+    for x1, y1, x2, y2 in edges:
+        s += Ln(x1, y1 + 13, x2, y2 - 13, 'ln')
+    for n, x, y in nodes:
+        w = 48 if y < 150 else 34
+        s += R(x - w / 2, y - 13, w, 26, 'a' if n == 3 else 'b', 13)
+        if n == 2: s += R(x - w / 2, y - 13, w, 26, 'w', 13)
+        s += T(x, y + 4, f'F({n})', 't' if y < 150 else 'm')
+    s += T(320, 244, 'F(3) is computed 2 times (blue) and F(2) 3 times (red outline): the calls grow like 1.6ⁿ', 'm')
+    return raw(s, 640, 254, 'The call tree of naive recursive Fibonacci for F(5). The same subproblems are solved again and again; memoisation computes each F(k) once, so only n distinct calls remain.')
+
+
+F['d6-11'] = [_d6_11_steps, _d6_11_merge(), _d6_11_fib()]
+
+
+# ---- d6-12: class vs instances, inheritance vs composition
+def _d6_12_class():
+    s = ''
+    s += R(20, 30, 220, 110, 'a', 8) + T(130, 52, 'class Sample', 't h')
+    s += T(36, 78, 'attributes: sid, reads', 'm', 'start') + T(36, 98, 'method: is_deep(self, threshold)', 'm', 'start')
+    s += T(36, 122, 'one copy of the method code', 'm', 'start')
+    for k, (sid, rd, deep) in enumerate([('"S1"', '12,500,000', 'True'), ('"S2"', '3,100,000', 'False')]):
+        y = 14 + k * 92
+        s += R(380, y, 230, 72, 'b', 8) + T(392, y + 20, f'object: Sample({sid}, …)', 't h', 'start')
+        s += T(392, y + 40, f'sid = {sid} · reads = {rd}', 'm', 'start') + T(392, y + 58, f'is_deep() → {deep}', 'm', 'start')
+        s += Ln(242, 85, 376, y + 36, 'al', 'a')
+    s += T(300, 44, 'build with __init__', 'm')
+    return raw(s, 640, 186, 'A class is the blueprint; each object built from it has its own attribute values but shares the method code. s.is_deep() is Sample.is_deep(s), with s passed in as self.')
+
+
+def _d6_12_comp():
+    s = ''
+    s += T(150, 16, 'inheritance: "is a"', 't h')
+    s += Bx(90, 28, 120, 32, 'Joint', 'b')
+    s += Bx(20, 108, 120, 32, 'ServoJoint', 'b') + Bx(160, 108, 120, 32, 'StepperJoint', 'b')
+    s += Ln(80, 106, 140, 62, 'ln', 'm') + Ln(220, 106, 160, 62, 'ln', 'm')
+    s += T(150, 162, 'subclasses depend on the parent’s details', 'm')
+    s += T(470, 16, 'composition: "has a"', 't h')
+    s += Bx(410, 28, 120, 32, 'Robot', 'a')
+    for i, n in enumerate(['Motor', 'Sensor', 'Controller']):
+        s += Bx(340 + i * 92, 108, 84, 32, n, 'b', 't')
+        s += Ln(470, 62, 382 + i * 92, 106, 'al', 'a')
+    s += T(470, 162, 'swap a part without touching the others', 'm')
+    return raw(s, 640, 172, 'Two ways to reuse code. Inheritance ties a subclass to its parent’s internals; composition builds an object from independent parts that each keep their own interface.')
+
+
+X('d6-12', _d6_12_class(), _d6_12_comp())
+
+
+# ---- d6-13: map/reduce split over machines, pure core with impure edges
+def _d6_13_mapreduce():
+    s = ''
+    chunks = [([3, 8], 73), ([1, 12], 145), ([5, 2], 29)]
+    cols = [40, 250, 460]
+    s += T(10, 20, 'data', 'm', 'start') + T(10, 74, 'map x → x²', 'm', 'start') + T(10, 128, 'reduce (+)', 'm', 'start')
+    for (xs, p), x in zip(chunks, cols):
+        cx = x + 70
+        s += Bx(x + 20, 26, 100, 28, str(xs).replace(' ', ' '), 'b', 't')
+        s += Ln(cx, 56, cx, 76, 'ln', 'm')
+        s += Bx(x + 20, 80, 100, 28, str([v * v for v in xs]), 'b', 't')
+        s += Ln(cx, 110, cx, 130, 'ln', 'm')
+        s += Bx(x + 30, 134, 80, 28, str(p), 'a', 't h')
+        s += Ln(cx, 164, 320, 196, 'al', 'a')
+        s += T(x + 130, 44, f'machine {cols.index(x) + 1}', 'm', 'start') if False else ''
+    s += Bx(270, 200, 100, 30, '247', 'a')
+    s += T(380, 220, '(73 + 145) + 29 = 73 + (145 + 29)', 'm', 'start')
+    return raw(s, 640, 240, 'Sum of squares split across three machines. Because squaring is pure, each chunk can be mapped anywhere; because + is associative, the partial sums can be combined in any order.')
+
+
+def _d6_13_edges():
+    s = ''
+    s += R(20, 20, 600, 150, 'b', 14)
+    s += T(40, 42, 'edges: side effects', 't h', 'start')
+    s += Bx(40, 74, 130, 44, 'load(path)', 'b', 't', sub='reads a file')
+    s += Bx(470, 74, 130, 44, 'save_plot(…)', 'b', 't', sub='writes a file')
+    s += R(200, 56, 240, 84, 'a', 10) + T(320, 76, 'pure core', 't h')
+    s += Bx(214, 88, 100, 40, 'filter_quality', 'b', 'm') + Bx(326, 88, 100, 40, 'summarise', 'b', 'm')
+    s += Ln(172, 96, 210, 104, 'al', 'a') + Ln(315, 108, 324, 108, 'ln', 'm') + Ln(428, 104, 466, 96, 'al', 'a')
+    s += T(320, 158, 'no files, clock or randomness inside: testable with five hand-made rows', 'm')
+    return raw(s, 640, 180, 'Worked example 1 as a picture: keep the analysis itself pure and push reading, writing and plotting out to the edges of the program.')
+
+
+X('d6-13', _d6_13_mapreduce(), _d6_13_edges())
+
+
+# ---- d6-14: reference cycle, concurrency vs parallelism, deadlock
+def _d6_14_cycle():
+    s = ''
+    s += Bx(20, 30, 110, 34, 'variable x', 'b', 't')
+    s += Bx(200, 30, 110, 40, 'object P', 'a', 't h', sub='refcount 1')
+    s += Ln(132, 47, 196, 49, 'al', 'a')
+    s += T(165, 92, 'reachable: kept', 'm')
+    s += R(350, 12, 280, 120, 'b', 10, 'stroke-dasharray:5 4') + T(490, 30, 'nothing else refers to A or B', 'm')
+    s += Bx(370, 52, 100, 40, 'object A', 'b', 't h', sub='refcount 1')
+    s += Bx(510, 52, 100, 40, 'object B', 'b', 't h', sub='refcount 1')
+    s += f'<path d="M 470,62 C 490,46 492,46 508,62" class="w" marker-end="ARROW"/>'
+    s += f'<path d="M 510,84 C 490,100 488,100 472,84" class="w" marker-end="ARROW"/>'
+    s += T(490, 120, 'unreachable, but counts never reach 0', 'm')
+    s += T(320, 158, 'Python’s cycle collector periodically finds such islands and frees them.', 'm')
+    return raw(s, 640, 168, 'Reference counting frees an object the moment its count drops to 0, but a cycle keeps every count at 1 even when the program can no longer reach it.')
+
+
+def _d6_14_conc():
+    s = ''; x0 = 140; u = 44
+    def lane(y, lab, segs):
+        o = T(x0 - 10, y + 15, lab, 't', 'end')
+        for a, b, c in segs:
+            o += R(x0 + a * u, y, (b - a) * u - 2, 20, 'a' if c == 'a' else 'b', 3) + T(x0 + (a + b) / 2 * u - 1, y + 14, {'a': 'task 1', 'wf': 'task 2', 'mf': 'task 3'}[c], 'm')
+        return o
+    s += T(10, 18, 'Concurrency on 1 core: tasks take turns while others wait on I/O', 't h', 'start')
+    A = [(0, 1, 'a'), (3, 4, 'a'), (6, 7, 'a')]; B = [(1, 2, 'wf'), (4, 5, 'wf'), (7, 8, 'wf')]; Cc = [(2, 3, 'mf'), (5, 6, 'mf'), (8, 9, 'mf')]
+    s += lane(30, 'core 1', A + B + Cc)
+    s += T(10, 84, 'Parallelism on 3 cores: tasks run at the same instant', 't h', 'start')
+    s += lane(96, 'core 1', [(0, 3, 'a')]) + lane(122, 'core 2', [(0, 3, 'wf')]) + lane(148, 'core 3', [(0, 3, 'mf')])
+    s += Ln(x0, 180, x0 + 9 * u, 180, 'ln', 'm') + T(x0 + 9 * u + 6, 184, 'time', 'm', 'start')
+    return raw(s, 640, 192, 'Concurrency is about structure (overlapping lifetimes); parallelism is about execution (simultaneous work). One core can be concurrent; it takes several cores to be parallel.')
+
+
+def _d6_14_dead():
+    s = ''
+    s += Bx(40, 70, 120, 40, 'Thread A', 'a')
+    s += Bx(480, 70, 120, 40, 'Thread B', 'a')
+    s += Bx(260, 10, 120, 36, 'lock 1', 'b')
+    s += Bx(260, 134, 120, 36, 'lock 2', 'b')
+    s += Ln(258, 30, 160, 76, 'al', 'a') + T(196, 40, 'held by A', 'm', 'end')
+    s += Ln(160, 104, 256, 150, 'w', 'm') + T(196, 146, 'A waits for', 'm', 'end')
+    s += Ln(382, 150, 480, 104, 'al', 'a') + T(444, 146, 'held by B', 'm', 'start')
+    s += Ln(480, 76, 382, 30, 'w', 'm') + T(444, 40, 'B waits for', 'm', 'start')
+    s += T(320, 96, 'circular wait', 't h')
+    s += T(320, 196, 'Fix: every thread takes locks in the same global order (lock 1 before lock 2), so no cycle can form.', 'm')
+    return raw(s, 640, 206, 'A deadlock. Each thread holds one lock and waits for the other’s, so neither can ever proceed. Breaking any one of the four conditions, usually circular wait, prevents it.')
+
+
+X('d6-14', _d6_14_cycle(), _d6_14_conc(), _d6_14_dead())
+
+
+# ---- d6-15: patients/results schema (replaces), inner vs left join, B-tree index
+def _tbl(x, y, title, cols, rows, cw, hl_rows=(), warn_rows=(), dim_rows=()):
+    s = T(x, y - 8, title, 't h', 'start')
+    for j, c in enumerate(cols):
+        s += Bx(x + sum(cw[:j]), y, cw[j], 22, c, 'a', 'm')
+    for i, r in enumerate(rows):
+        for j, v in enumerate(r):
+            cls = 'b'
+            s += R(x + sum(cw[:j]), y + 22 + i * 22, cw[j], 22, cls, 0)
+            s += T(x + sum(cw[:j]) + cw[j] / 2, y + 22 + i * 22 + 15, v, 'm' if i in dim_rows else 't')
+        if i in warn_rows:
+            s += R(x, y + 22 + i * 22, sum(cw), 22, 'w', 0)
+    return s
+
+
+def _d6_15_schema():
+    s = ''
+    s += _tbl(20, 30, 'patients', ['id (PK)', 'name', 'birth'], [['1', 'Ana', '1980'], ['2', 'Ben', '1975'], ['3', 'Cleo', '1991']], [70, 70, 70])
+    s += _tbl(340, 30, 'results', ['id (PK)', 'patient_id (FK)', 'test', 'value'], [['10', '1', 'Hb', '13.1'], ['11', '1', 'Na', '140'], ['12', '2', 'Hb', '11.8']], [60, 110, 50, 60])
+    s += f'<path d="M 455,63 C 380,40 330,40 92,56" class="al" style="fill:none" marker-end="AARROW"/>'
+    s += T(240, 22, 'foreign key → primary key', 'm')
+    s += T(320, 140, 'Each fact is stored once: a patient’s name lives in one row, however many results they have.', 'm')
+    return raw(s, 640, 150, 'Two related tables. The results table refers to patients through a foreign key, so the database can join them back together and refuse a result for a patient who does not exist.')
+
+
+def _d6_15_join():
+    s = ''
+    s += _tbl(10, 26, 'patients', ['id'], [['1'], ['2'], ['3']], [40])
+    s += _tbl(70, 26, 'results', ['patient_id', 'test'], [['1', 'Hb'], ['1', 'Na'], ['2', 'Hb'], ['9', 'K']], [70, 46], warn_rows=(3,))
+    s += _tbl(250, 26, 'inner JOIN: 3 rows', ['id', 'test'], [['1', 'Hb'], ['1', 'Na'], ['2', 'Hb']], [40, 60])
+    s += _tbl(410, 26, 'LEFT JOIN: 4 rows', ['id', 'test'], [['1', 'Hb'], ['1', 'Na'], ['2', 'Hb'], ['3', 'NULL']], [40, 60], dim_rows=(3,))
+    s += T(105, 152, 'patient 9 does not exist', 'm', 'start').replace('x="105.0"', 'x="70.0"')
+    s += T(250, 152, 'patient 3 and the orphan result for 9 vanish', 'm', 'start')
+    s += T(410, 168, 'patient 3 kept, with NULL', 'm', 'start')
+    return raw(s, 640, 178, 'The lesson’s join example. An inner join keeps only matching pairs; a left join keeps every patient, filling missing results with NULL. Neither keeps the orphan result for patient 9.')
+
+
+def _d6_15_btree():
+    s = ''
+    s += Bx(220, 14, 200, 30, 'root: 500 keys', 'a', 't')
+    for i, x in enumerate([40, 250, 460]):
+        s += Bx(x, 74, 140, 28, 'node: 500 keys' if i != 1 else '…', 'b', 'm')
+        s += Ln(320, 46, x + 70, 72, 'ln', 'm')
+    for i, x in enumerate([10, 90, 170]):
+        s += Bx(x, 130, 70, 24, 'leaf', 'b', 'm')
+        s += Ln(110, 104, x + 35, 128, 'ln', 'm')
+    s += T(500, 142, '…', 't h')
+    for k, (y, lab) in enumerate([(29, 'level 1: 500'), (88, 'level 2: 500² = 250,000'), (142, 'level 3: 500³ = 1.25 × 10⁸ rows')]):
+        s += T(630, y + 4, lab, 'm', 'end')
+    s += T(320, 182, 'a lookup reads one node per level: 3 or 4 reads instead of scanning every row', 't')
+    return raw(s, 640, 192, 'A B-tree index. Each node holds hundreds of keys, so every level narrows the search a few hundred times: three levels already cover 125 million rows.')
+
+
+F['d6-15'] = [_d6_15_schema(), _d6_15_join(), _d6_15_btree()]
