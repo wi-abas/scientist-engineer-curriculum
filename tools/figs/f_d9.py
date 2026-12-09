@@ -337,3 +337,41 @@ F['d9-12'] = [F['d9-12'],
                    pts=[(L1(r), e, 'a') for n, r, e in _AM],
                    notes=[(L1(0.48), 7.5, 'spruce'), (L1(1.5), 50, 'CFRP'), (L1(2.6), 50, 'aluminium'), (L1(7.5), 150, 'steel', 'end'),
                           (L1(4), 95, 'tie line: E/ρ = 43.8'), (L1(0.32), 70, 'beam line: E^½/ρ = 7.03')])]
+
+# ---- d9-13: steel corner of the Fe–C phase diagram with the lever rule, and composite stiffness vs fibre fraction
+F['d9-13'] = [F['d9-13'],
+              plot([(lambda x: 912 - 185 * x / 0.76 if x <= 0.76 else None, '', 'a'), (lambda x: 727 + 421 * (x - 0.76) / 1.34 if x >= 0.76 else None, '', 'a'),
+                    (lambda x: 727 if 0.02 <= x else None, '', 'm')],
+                   'The steel corner of the iron–carbon phase diagram (simplified, straight phase boundaries). Just above 727 °C a 0.4% carbon steel is ferrite (0.02% C) plus austenite (0.76% C). The lever rule gives (0.4 − 0.02)/(0.76 − 0.02) = 51% austenite, which becomes pearlite on cooling.',
+                   (0, 2.2), (550, 1200), 'carbon content (wt %)', 'temperature (°C)',
+                   pts=[(0.02, 740, 'm'), (0.76, 740, 'm'), (0.4, 740, 'w')], vlines=[(0.4, '0.4% steel')],
+                   notes=[(0.75, 1050, 'austenite γ (FCC)'), (0.15, 790, 'α + γ'), (1.5, 790, 'γ + cementite'), (0.06, 640, 'ferrite + pearlite'),
+                          (1.05, 640, 'pearlite + cementite'), (1.4, 712, '727 °C eutectoid', 'start'), (0.76, 680, '0.76%', 'middle')]),
+              plot([(lambda v: v * 230 + (1 - v) * 3.5, 'along fibres (parallel springs)', 'a', 0.78), (lambda v: 1 / (v / 230 + (1 - v) / 3.5), 'across fibres (series springs)', 'w', 0.86)],
+                   'Ply stiffness against fibre volume fraction for carbon fibre (230 GPa) in epoxy (3.5 GPa). Along the fibres stiffnesses add (rule of mixtures); across them compliances add, so the soft matrix dominates. At V_f = 0.6 the ply is 139 GPa one way and only 8.6 GPa the other.',
+                   (0, 1), (0, 240), 'fibre volume fraction V_f', 'Young\'s modulus (GPa)', pts=[(0.6, 139, 'a', 'E_L = 139 GPa'), (0.6, 8.6, 'w', 'E_T = 8.6 GPa')], vlines=[(0.6, '')])]
+
+
+# ---- d9-14: low-side MOSFET switch with flyback diode, and linear vs buck efficiency
+def _lowside():
+    X, D = 312, 430
+    b = _ln(200, 40, 480, 40, 'ln') + _t(200, 32, '+12 V', 't h')
+    b += _ln(X, 40, X, 100) + f'<circle cx="{X}" cy="128" r="28" class="b"/>' + _t(X, 134, 'M', 't h', 'middle') + _ln(X, 156, X, 200)
+    b += _t(X - 40, 124, 'pump', 't h', 'end') + _t(X - 40, 140, '2 A, 1 mH winding', 'm', 'end')
+    b += _ln(D, 40, D, 112) + _poly([(D, 112), (D - 12, 140), (D + 12, 140)], 'b') + _ln(D - 13, 112, D + 13, 112) + _ln(D, 140, D, 200) + _ln(D, 200, X, 200)
+    b += _t(D + 20, 124, 'flyback diode', 't h') + _t(D + 20, 140, '(cathode to +12 V)', 'm')
+    b += f'<circle cx="{X}" cy="200" r="3" class="af"/>'
+    b += _ln(X, 200, X, 232) + f'<line x1="{X}" y1="232" x2="{X}" y2="288" class="ln" style="stroke-width:3"/>' + _ln(X - 14, 238, X - 14, 282) + _ln(X, 288, X, 330)
+    b += _ln(170, 260, X - 14, 260) + _t(164, 264, '3.3 V pin', 't h', 'end')
+    b += _ln(X - 16, 330, X + 16, 330) + _ln(X - 10, 336, X + 10, 336) + _ln(X - 4, 342, X + 4, 342)
+    b += _t(X + 14, 262, 'logic-level N-MOSFET', 't h') + _t(X + 14, 278, 'R_DS(on) = 0.05 Ω → 0.2 W', 'm')
+    b += f'<path d="M{X + 34},92 L{D - 22},92 L{D - 22},186 L{X + 34},186" class="al" style="fill:none;stroke-dasharray:6 4"/>'
+    b += _arr(X + 34, 186, X + 34, 100, 'al') if False else ''
+    b += _t(470, 220, 'switch opens: the winding\'s', 'm') + _t(470, 236, 'current loops through the', 'm') + _t(470, 252, 'diode, capping the spike', 'm') + _t(470, 268, 'at ≈ 12.7 V instead of 2000 V', 'm')
+    return raw(b, 640, 350, 'The pump switch of Example 2. The MOSFET sits on the low side, so a 3.3 V gate signal relative to ground turns it fully on. The diode across the pump gives the inductor\'s current a loop (dashed) when the MOSFET turns off; without it L·dI/dt = 1 mH × 2 A / 1 µs = 2000 V would appear across a 30 V transistor.')
+
+
+F['d9-14'] = [F['d9-14'], _lowside(),
+              plot([(lambda v: 500 / v, 'linear regulator: η ≤ V_out / V_in', 'w', 18), (lambda v: 90, 'buck converter ≈ 90%', 'a', 15)],
+                   'Efficiency of making 5 V from a higher input. A linear regulator burns the whole voltage difference as heat, so its efficiency falls as V_out/V_in; a switching buck converter stays near 90%. From a 12 V battery (Example 3) the linear part wastes 3.5 W against the buck\'s 0.28 W.',
+                   (5, 24), (0, 105), 'input voltage (V)', 'efficiency (%)', pts=[(12, 41.7, 'w', '42% at 12 V'), (12, 90, 'a', '90%')], vlines=[(12, '12 V battery')])]
