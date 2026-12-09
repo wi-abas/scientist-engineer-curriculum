@@ -389,3 +389,38 @@ add('d2-10',
          "Poiseuille's law: at the same pressure difference, laminar flow scales as the fourth power of the radius. Narrowing an artery by 20% leaves only 41% of the flow, while its cross-sectional area is still 64%.",
          (0.3, 1), (0, 105), 'radius (fraction of original)', 'flow (% of original)', pts=[(0.8, 40.96, 'w'), (0.8, 64, 'm'), (1, 100, 'a')], vlines=[0.8], notes=[(0.81, 33, '41% of the flow'), (0.78, 70, '64% of the area', 'end')]),
     _venturi())
+
+# ---- d2-11 thermodynamics
+_hc = [(0, -20), (42, 0), (376, 0), (795, 100), (3055, 100), (3155, 150)]
+def _heat(q):
+    for (q0, t0), (q1, t1) in zip(_hc, _hc[1:]):
+        if q0 <= q <= q1: return t0 + (t1 - t0) * (q - q0) / (q1 - q0)
+F['d2-11'] = plot([(_heat, '', 'a')],
+                  'Heating 1 kg of water from ice at −20 °C to steam. On the flat parts the heat goes into breaking bonds (Q = mL), not into raising the temperature: melting takes 334 kJ, and boiling 2260 kJ, more than five times the 419 kJ needed to warm the water from 0 to 100 °C.',
+                  (0, 3200), (-30, 160), 'heat added (kJ)', 'temperature (°C)',
+                  xticks=[(0, '0'), (500, '500'), (1000, '1000'), (1500, '1500'), (2000, '2000'), (2500, '2500'), (3000, '3000')],
+                  notes=[(240, -18, 'melting: 334 kJ', 'middle'), (1925, 110, 'boiling: 2260 kJ', 'middle'), (620, 40, 'water warms: 419 kJ', 'start')])
+_P1, _V1 = 100, 1.0
+add('d2-11',
+    plot([(lambda v: _P1 * _V1 / v, '', 'a'), (lambda v: _P1 * (_V1 / v) ** 1.4, '', 'w')],
+         'Expanding an ideal gas from the same start (100 kPa, 1 L) to three times the volume. Along the adiabat no heat comes in, so the gas pays for its work from internal energy and cools; its pressure falls faster. The work done is the area under each curve (shaded for the isotherm, nRT ln 3 ≈ 110 J).',
+         (0.8, 3.2), (0, 130), 'volume (L)', 'pressure (kPa)', area=(lambda v: _P1 * _V1 / v, 1, 3), pts=[(1, 100, 'm', 'start'), (3, 33.3, 'a'), (3, 21.5, 'w')], notes=[(2.2, 52, 'isothermal: PV = const'), (1.6, 22, 'adiabatic: PVᵞ = const')]),
+    plot([(lambda th: 100 * (1 - 300 / th), '', 'a')],
+         'The Carnot limit η = 1 − T_C/T_H with a 300 K cooling river. Steam at 800 K caps a power plant at 62.5% (real plants reach about 40%). Gains come only from a hotter source, which is why turbine temperatures are pushed as high as materials allow.',
+         (300, 1600), (0, 100), 'hot-source temperature T_H (K)', 'maximum efficiency (%)', pts=[(800, 62.5, 'a', '800 K: 62.5%'), (800, 40, 'w', 'real plant ≈ 40%')], vlines=[800],
+         xticks=[(300, '300'), (500, '500'), (800, '800'), (1000, '1000'), (1200, '1200'), (1400, '1400'), (1600, '1600')], notes=[(1000, 88, 'Carnot limit, cold sink at 300 K')]))
+
+# ---- d2-12 statistical mechanics
+from math import comb as _comb
+F['d2-12'] = plot([(lambda k: 100 * _comb(100, int(round(k))) / 2 ** 100, '', 'a')],
+                  'Share of the 2¹⁰⁰ microstates of 100 coins with each number of heads. "50 heads" alone has 10²⁹ microstates (8% of all), and 73% lie between 45 and 55 heads (shaded); "100 heads" has just one. With 10²⁰ particles the peak is so sharp that only the most probable macrostate is ever seen.',
+                  (20, 80), (0, 9), 'number of heads out of 100', '% of all microstates', area=(lambda k: 100 * _comb(100, int(round(k))) / 2 ** 100, 44.5, 55.5),
+                  pts=[(50, 7.96, 'w', '50 heads: 8%')], notes=[(66, 4, '45–55 heads: 73%', 'start')])
+_rt = 8.314 * 310 / 1000
+add('d2-12',
+    plot([(lambda t: 1 / (math.exp(1 / t) + 1), 'excited fraction', 'a', 2.5), (lambda t: 0.5, 'equal filling', 'm', 3.4)],
+         'A two-level system (gap Δ): fraction in the upper level, equal to ⟨E⟩/Δ, against temperature. Cold, everything sits in the ground state; hot, the levels approach equal filling but never invert. Example 2 (Δ = 0.05 eV at 300 K, k_BT/Δ = 0.52) gives 12.7%.',
+         (0, 4), (0, 0.6), 'temperature k_BT / Δ', 'fraction excited', pts=[(0.518, 0.127, 'w', 'Example 2: 12.7%')]),
+    plot([(lambda de: 100 / (1 + math.exp(de / _rt)), '', 'a')],
+         'Boltzmann populations for a protein with an open state ΔE above its closed state, at 310 K (RT = 2.58 kJ/mol). Each extra RT of energy cost divides the open population by e: 5 kJ/mol leaves 12.6% open, 10 kJ/mol about 2%.',
+         (0, 15), (0, 52), 'energy of open state above closed, ΔE (kJ/mol)', '% open', pts=[(0, 50, 'm', 'equal energies: 50%'), (5, 12.6, 'w', '5 kJ/mol: 12.6%'), (10, 2.0, 'w', '10 kJ/mol: 2%')]))
