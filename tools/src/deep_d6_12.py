@@ -23,6 +23,7 @@ s = Sample("S1", 12_500_000)
 s.is_deep()      # True; Python calls Sample.is_deep(s)
 ''') + r'''
 <p>The call <code>s.is_deep()</code> is just shorthand for <code>Sample.is_deep(s)</code>: that is all <code>self</code> is. Two samples share the method code but each has its own <code>sid</code> and <code>reads</code>.</p>
+<!--fig-->
 
 <h3>2. Encapsulation: one guardian per rule</h3>
 <p>Now the freezer. Instead of letting any code edit its list of items, the class offers a method <code>add</code> that checks capacity, and everyone uses that.</p>
@@ -55,6 +56,7 @@ for sensor in sensors:      # any mix of sensor types
 <h3>4. Inheritance, and why to prefer composition</h3>
 <p><b>Inheritance</b> lets a class (the <b>subclass</b>) reuse and extend another (the <b>parent</b>): <code>class ServoJoint(Joint)</code> gets all of <code>Joint</code>'s methods and can override some of them. It expresses an "is-a" relationship: a servo joint <em>is a</em> joint.</p>
 <p>Inheritance is a strong commitment. A subclass depends on the details of its parent, so a change to the parent can break subclasses written by people you have never met, and a hierarchy five levels deep becomes hard to follow. The safer default is <b>composition</b>, an object holding other objects as parts ("has-a"): a <code>Robot</code> <em>has</em> motors and sensors, rather than <em>being</em> a special kind of motor. Parts can be swapped (a simulated motor for testing, a real one in the lab) without touching the robot's code.</p>
+<!--fig-->
 <p>When you do inherit, obey the <b>Liskov substitution principle</b>: a subclass object must work correctly anywhere the parent is expected. The classic violation is a <code>Square</code> inheriting from <code>Rectangle</code>. Code that sets a rectangle's width to 5 and height to 4 expects area 20; for a square, setting the height also changes the width, and the area comes out 16. A square is a rectangle in geometry but not in behaviour, so it shouldn't inherit.</p>
 
 <h3>5. Python conveniences</h3>

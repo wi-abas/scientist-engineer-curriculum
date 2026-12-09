@@ -75,6 +75,7 @@ total = a @ b            # dot product in compiled code: about 1 ms
 # vs. a Python loop over a million elements: about 100 ms
 ''') + r'''
 <p>When a loop genuinely can't be vectorised, tools like Numba, Cython or a small Rust or C extension compile it.</p>
+<!--fig-->
 
 <h3>7. Environments</h3>
 <p>Different projects need different library versions. Give each project its own environment (<code>python -m venv .venv</code>, conda/mamba, or <code>uv</code>) and record exact versions in <code>requirements.txt</code> or <code>pyproject.toml</code>. Then someone else, or you in two years, can recreate exactly the setup that produced your results.</p>

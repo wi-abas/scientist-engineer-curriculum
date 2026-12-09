@@ -31,6 +31,7 @@ add('d6-11', 'Core', r'''
 <h3>4. Divide and conquer: merge sort</h3>
 <p>Split a problem in half, solve each half (recursively), and combine. <b>Merge sort</b> splits a list in two, sorts each half, then merges the two sorted halves by repeatedly taking the smaller front item: a merge of $n$ items takes $n$ steps.</p>
 <p>How much work in total? Draw the recursion as a tree. The top level merges $n$ items. The next level has two merges of $\frac n2$ items each: $n$ in total again. Every level does $n$ work in total, and halving from $n$ down to 1 takes $\log_2n$ levels. So the total is $n\log_2n$, i.e. $O(n\log n)$. In recurrence form, $T(n)=2T(\frac n2)+n$. Compare a simple sort that repeatedly finds the minimum: $n+(n-1)+\cdots+1\approx\frac{n^2}2$. For a million items that is $2\times10^7$ steps against $5\times10^{11}$.</p>
+<!--fig-->
 
 <h3>5. You can't sort faster than $n\log n$ (by comparing)</h3>
 <p>Is there a sorting algorithm faster than $n\log n$? Not one that works only by comparing items. Each comparison is a yes/no question, and the algorithm has to tell apart all $n!$ possible orderings of the input. With $k$ yes/no answers you can distinguish at most $2^k$ cases, so you need $2^k\ge n!$, i.e. $k\ge\log_2(n!)$. Since $n!$ is roughly $(n/e)^n$, $\log_2(n!)\approx n\log_2n$. So every comparison sort needs on the order of $n\log n$ comparisons in the worst case. Merge sort is optimal. (Sorts that aren't purely comparison-based, like counting sort on small integers, can beat this.)</p>
@@ -42,6 +43,7 @@ add('d6-11', 'Core', r'''
 
 <h3>7. Dynamic programming: never solve the same problem twice</h3>
 <p>The Fibonacci numbers satisfy $F(n)=F(n-1)+F(n-2)$. The direct recursive code is shockingly slow, because it recomputes the same values over and over: computing $F(5)$ computes $F(3)$ twice and $F(2)$ three times, and the number of calls grows like $1.6^n$. $F(50)$ takes about 40 billion calls. But there are only 50 distinct subproblems. Store each answer the first time (<b>memoisation</b>), or build up from the bottom in a table, and it's 50 steps.</p>
+<!--fig-->
 <p>That is <b>dynamic programming</b>: when a problem breaks into subproblems that <em>overlap</em>, solve each once and store it. It powers sequence alignment in bioinformatics, edit distance (spell checkers), shortest paths, the knapsack problem, and the Viterbi algorithm for hidden Markov models. The hard part is always the same: define the subproblem so that each one's answer follows from smaller ones.</p>
 
 <h3>8. Graph search</h3>

@@ -19,6 +19,7 @@ add('d6-5', 'Core', r'''
 <tr><td>Network</td><td>routing between networks</td><td>IP (v4, v6)</td></tr>
 <tr><td>Link</td><td>one hop on a physical medium</td><td>Ethernet, Wi-Fi</td></tr></table>
 <p>When your browser sends a request, the application layer writes the text of the request. The transport layer adds a header saying which program (port) it is for and a sequence number. The network layer adds a header with the source and destination addresses. The link layer adds a header for the next hop on the local cable. Each layer wraps the one above, like envelopes inside envelopes, and the receiver unwraps them in reverse order. The benefit is independence: HTTP does not care whether the bits travel by Wi-Fi or fibre, and Wi-Fi does not care whether it carries a web page or a video call.</p>
+<!--fig-->
 
 <h3>3. IP addresses and routing</h3>
 <p>The <b>Internet Protocol (IP)</b> gives every machine an address. An IPv4 address is 32 bits, written as four numbers from 0 to 255, such as 192.168.1.10. Thirty-two bits allow $2^{32}\approx4.3\times10^9$ addresses, fewer than the number of devices on Earth, which is why IPv6 uses 128 bits ($2^{128}\approx3.4\times10^{38}$). The shortage was also patched with private ranges (10.x.x.x, 192.168.x.x): your laptop's private address is used only inside your home network, and your router performs <b>NAT</b> (network address translation), rewriting outgoing packets so they all appear to come from the router's one public address.</p>
@@ -30,6 +31,7 @@ add('d6-5', 'Core', r'''
 <ul><li><b>Sequence numbers.</b> Every byte is numbered, so the receiver can put packets back in order and spot gaps.</li>
 <li><b>Acknowledgements and retransmission.</b> The receiver replies "I have everything up to byte 52,000". If the sender hears nothing within a timeout, it sends the missing data again.</li>
 <li><b>The three-way handshake.</b> Before data flows, the two sides exchange SYN, SYN-ACK, ACK messages to agree on starting sequence numbers. That costs one full round trip before the first byte of real data.</li></ul>
+<!--fig-->
 <p>TCP also performs <b>congestion control</b>: it starts by sending a little, increases its rate while acknowledgements come back, and halves it when packets are lost, because loss usually means a router queue somewhere has overflowed. This is why a new connection starts slowly and why many connections share a link fairly.</p>
 <p>When is unreliability better? In a video call, a packet that arrives 300 ms late is useless: the moment has passed. TCP would stall the whole stream waiting to retransmit it; UDP simply moves on. Games, live audio, and DNS lookups (one tiny question, one tiny answer) use UDP. <b>QUIC</b>, used by HTTP/3, runs over UDP and implements its own reliability per stream, so one lost packet doesn't hold up unrelated data.</p>
 
@@ -46,6 +48,7 @@ add('d6-5', 'Core', r'''
 <p>The time to move a message of $B$ bits is roughly</p>
 $$T\approx\text{RTT}+\frac{B}{\text{bandwidth}},$$
 <p>where RTT is the round-trip time. For small messages the first term dominates (latency-bound); for big transfers the second does (bandwidth-bound). The cure is different in each case: for latency, do fewer round trips (batch requests, reuse connections, run them concurrently); for bandwidth, compress, or move less data, or move the computation to the data. For tens of terabytes, physically shipping disks can still beat the network.</p>
+<!--fig-->
 
 <h3>8. Debugging tools</h3>
 <p>Debug layer by layer, from the bottom up. <code>ping host</code> checks whether a machine is reachable and measures RTT. <code>traceroute host</code> lists the routers along the path and where delay appears. <code>dig name</code> or <code>nslookup name</code> tests DNS by itself. <code>curl -v URL</code> shows a full HTTP exchange, including TLS and status codes. On a server, <code>ss -tlnp</code> lists which ports are listening. If ping by IP works but ping by name fails, the problem is DNS; if the port isn't listening, no client fix will help.</p>

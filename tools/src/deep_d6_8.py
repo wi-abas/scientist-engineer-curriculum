@@ -34,6 +34,7 @@ async function loadSamples() {
 }
 ''') + r'''
 <p>The code reads top to bottom like ordinary sequential code, but each <code>await</code> is really a point where the function is set aside and resumed later as a new task. An <code>async</code> function always returns a promise itself, so callers <code>await</code> it in turn. To run several requests at once rather than one after another, start them all and wait for all: <code>await Promise.all(ids.map(id =&gt; fetch(`/api/s/${id}`)))</code>.</p>
+<!--fig-->
 
 <h3>4. The DOM: the page as a tree of objects</h3>
 <p>The browser represents the page as a tree of objects, the <b>Document Object Model</b> (DOM): the document contains a body, which contains divs, which contain buttons and text. JavaScript can find elements, change them, and register <b>event listeners</b>, functions to call when something happens:</p>

@@ -21,6 +21,7 @@ b.append(3)
 print(a)       # [1, 2, 3]  -- a "changed" too
 ''') + r'''
 <p>Some objects can be changed in place (<b>mutable</b>: lists, dictionaries); others cannot (<b>immutable</b>: numbers, strings, tuples). Changing a shared mutable object is visible through every name for it. This is the source of many confusing bugs, and the fix is to copy explicitly when you need independence: <code>b = a.copy()</code>.</p>
+<!--fig-->
 
 <h3>3. Control flow: three patterns are enough</h3>
 <p>Programs run top to bottom (<b>sequence</b>), choose between paths (<b>selection</b>: <code>if</code>/<code>else</code>) and repeat (<b>iteration</b>: <code>for</code>, <code>while</code>).</p>
@@ -48,6 +49,7 @@ def fact(n):
     return n * fact(n - 1)
 ''') + r'''
 <p>How does this work when <code>fact(3)</code> needs <code>fact(2)</code>, which needs <code>fact(1)</code>? Each call gets its own <b>frame</b> on the <b>call stack</b>, holding its own <code>n</code>. <code>fact(1)</code> returns 1; then <code>fact(2)</code> resumes and returns $2\times1=2$; then <code>fact(3)</code> returns $3\times2=6$. Without a base case the calls never stop, the stack fills up, and the program crashes ("maximum recursion depth exceeded"). Recursion suits problems that contain smaller copies of themselves: trees, nested folders, divide-and-conquer algorithms.</p>
+<!--fig-->
 
 <h3>6. Decomposition</h3>
 <p>The real skill is not syntax. It is breaking a problem into parts small enough to solve, each with a clear job. A reliable method: write the top level in plain words first ("read the sequences; compute each GC content; report the highest"), then turn each line into a function, and repeat until every piece is obvious. Small pieces are easy to test, and a bug is confined to one place.</p>
