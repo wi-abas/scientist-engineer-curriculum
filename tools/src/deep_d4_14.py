@@ -19,6 +19,7 @@ add('d4-14', 'Core', r'''
 <h3>2. Not all point changes are equally likely</h3>
 <p>A point mutation can be a <b>transition</b> (purine to purine, A↔G, or pyrimidine to pyrimidine, C↔T) or a <b>transversion</b> (purine to pyrimidine or the reverse). From any base there is 1 possible transition and 2 possible transversions, so if all changes were equally likely, transversions would be twice as common. In human genomes, transitions are about twice as common as transversions. Why? Because the main chemical accidents favour them. Bases of the same shape are easier to mistake for each other during copying, and the commonest spontaneous damage, loss of an amino group from cytosine, turns C into a base that pairs like T.</p>
 <p>That last reaction has a striking consequence. Cytosine that loses its amino group becomes uracil, which does not belong in DNA, so repair enzymes spot it and fix it. But in human DNA, many cytosines carry a methyl group (5-methylcytosine), mostly where C is followed by G (a <b>CpG</b> site). Methylated C that loses its amino group becomes <em>thymine</em>, a normal DNA base. Repair has a harder time telling which strand is wrong. As a result, C→T changes at CpG sites happen roughly ten times more often than other point mutations, and CpG sites have become rare in the genome over evolutionary time.</p>
+<!--fig-->
 
 <h3>3. What a point change does to a protein</h3>
 <table><tr><th>Type</th><th>What changes</th><th>Typical effect</th></tr>
@@ -28,6 +29,7 @@ add('d4-14', 'Core', r'''
 <tr><td>Frameshift</td><td>insertion or deletion not divisible by 3</td><td>scrambles everything after; usually loss</td></tr>
 <tr><td>Splice-site</td><td>signals at exon–intron borders disrupted</td><td>exon skipped or intron kept</td></tr></table>
 <p>How often is each type expected? Each of the 61 amino-acid codons has 9 possible single-letter changes (3 positions, 3 alternatives each): 549 in total. Counting through the code, about a quarter are synonymous (mostly third-position changes, thanks to redundancy), about 70% are missense, and about 4% create a stop codon. So a random point change in a gene usually alters the protein, but only occasionally truncates it.</p>
+<!--fig-->
 <p>Mutations outside genes can matter too. Changes in promoters, enhancers or untranslated regions can alter how much protein is made, or where. Most DNA variants linked to common diseases lie in such non-coding regions.</p>
 
 <h3>4. Judging a missense change</h3>

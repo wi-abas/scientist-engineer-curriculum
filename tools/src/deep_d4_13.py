@@ -20,6 +20,7 @@ $$p^2\;(\text{AA}),\qquad2pq\;(\text{Aa}),\qquad q^2\;(\text{aa}),$$
 <p>Suppose individuals carrying allele A have relative fitness $1+s$ compared with others (they leave a fraction $s$ more offspring). To keep the maths simple, take a haploid organism such as a bacterium, with one copy of each gene. If A has frequency $p$, then after selection its share becomes</p>
 $$p'=\frac{p(1+s)}{p(1+s)+(1-p)}.$$
 <p>For small $s$, the change per generation is approximately $\Delta p\approx sp(1-p)$. Notice the factor $p(1-p)$: change is slowest when A is very rare (few copies for selection to act on) or nearly fixed (few alternatives left), and fastest in between. That gives the S-shaped (logistic) rise seen when a favoured variant spreads. Roughly, a new advantageous allele takes on the order of $\frac{2}{s}\ln(2N)$ generations to sweep through a population of size $N$, so for $s=0.01$ and $N=10^6$ about 2900 generations.</p>
+<!--fig-->
 <p>In diploids, the details depend on dominance. Selection against a rare recessive allele is very weak, because almost all its copies are in carriers who are not affected. This is why, after a recessive disease allele becomes rare, selection struggles to remove it.</p>
 
 <h3>4. Drift: chance in finite populations</h3>
@@ -43,6 +44,7 @@ $$\text{Var}(\Delta p)=\frac{p(1-p)}{2N}.$$
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: testing Hardy–Weinberg</b><p>In a sample of 100 people, 50 are AA, 20 are Aa and 30 are aa. Is this consistent with Hardy–Weinberg?</p>
 <p>Allele count: A = $2\times50+20=120$ of 200, so $p=0.6$, $q=0.4$. Expected: AA $0.36\times100=36$, Aa $0.48\times100=48$, aa $0.16\times100=16$. Chi-squared: $\frac{(50-36)^2}{36}+\frac{(20-48)^2}{48}+\frac{(30-16)^2}{16}=5.4+16.3+12.3=34$. With one degree of freedom, anything above 3.84 is significant at 5%, so this is far from equilibrium. There are too few heterozygotes, which suggests inbreeding, a mix of two populations, or genotyping errors.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: one generation of selection</b><p>A bacterial variant with a 10% advantage ($s=0.1$) is at frequency $p=0.01$. What is its frequency after one generation, and roughly how many generations to reach 50%?</p>
 <p>$p'=\frac{0.01\times1.1}{0.01\times1.1+0.99}=\frac{0.011}{1.001}\approx0.011$. While rare, the ratio of variant to others grows by 1.1 each generation; going from odds of $\frac{1}{99}$ to $\frac11$ needs $1.1^n=99$, so $n=\frac{\ln99}{\ln1.1}\approx48$ generations.</p></div>

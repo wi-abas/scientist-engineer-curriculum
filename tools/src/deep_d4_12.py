@@ -39,11 +39,13 @@ add('d4-12', 'Foundation', r'''
 
 <h3>7. Complex traits</h3>
 <p>Most traits, such as height or risk of type 2 diabetes, are not controlled by one gene. They are <b>polygenic</b>: thousands of variants each nudge the trait a tiny amount, and environment adds more. Adding many small independent effects produces a bell-shaped (normal) distribution, which is why height follows a bell curve rather than falling into a few classes. <b>Heritability</b> is the fraction of the variation in a trait, within a particular population and environment, that comes from genetic differences. It is easily misunderstood: height is about 80% heritable, yet average height rose by over 10 cm in many countries in the twentieth century as nutrition improved. High heritability does not mean a trait cannot change. <b>Polygenic scores</b> add up the effects of many variants to estimate an individual's risk.</p>
+<!--fig-->
 
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: two carrier parents</b><p>Two healthy parents both carry one cystic fibrosis allele. What are the chances for their child? If their first child is healthy, what is the chance that child is a carrier?</p>
 <p>Each parent passes the faulty allele with probability $\frac12$. Affected (two faulty copies): $\frac14$. Carrier: $\frac12$. Not a carrier: $\frac14$. Each child is independent: having one affected child does not change the odds for the next.</p>
 <p>For a healthy child, the affected outcome is ruled out, leaving carrier ($\frac12$) and non-carrier ($\frac14$). The conditional chance of being a carrier is $\frac{1/2}{3/4}=\frac23$, not $\frac12$. This "two-thirds" answer often surprises people.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: two genes at once</b><p>A parent is heterozygous for two genes on different chromosomes (AaBb). What fraction of their gametes carry ab? In a cross AaBb × AaBb, what fraction of children show both recessive traits?</p>
 <p>The genes assort independently, so the probability of a gamete carrying a and b is $\frac12\times\frac12=\frac14$. A child is aabb with probability $\frac14\times\frac14=\frac1{16}$. Similarly, both dominant traits: $\frac34\times\frac34=\frac9{16}$; one of each: $\frac3{16}$ each way. That is Mendel's 9 : 3 : 3 : 1.</p></div>
