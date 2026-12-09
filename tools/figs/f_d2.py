@@ -289,3 +289,103 @@ add('d2-6',
          'Speed at the bottom after rolling down a 1 m drop, from v² = 2gh / (1 + I/MR²). The ball wins because it puts only 2/7 of its energy into spinning; the ring puts in half. Mass and radius cancel.',
          unit=' m/s', hl=(0,), maxv=5),
     _plank())
+
+# ---- d2-7 gravity and orbits
+def _kepler():
+    e, a = 0.6, 180; b = a * math.sqrt(1 - e * e); cx, cy = 320, 172; fx = cx + a * e
+    def pos(M):
+        E = M
+        for _ in range(50): E = E - (E - e * math.sin(E) - M) / (1 - e * math.cos(E))
+        return cx + a * math.cos(E), cy - b * math.sin(E)
+    s = f'<ellipse cx="{cx}" cy="{cy}" rx="{a}" ry="{b:.1f}" class="ln"/>'
+    for M0, cls in ((-0.35, 'a'), (math.pi - 0.35, 'a')):
+        pts = [(fx, cy)] + [pos(M0 + 0.7 * k / 30) for k in range(31)]
+        s += poly(pts, cls, True)
+    s += f'<circle cx="{fx:.1f}" cy="{cy}" r="9" class="wf"/>' + T(fx, cy + 26, 'Sun (focus)')
+    s += T(cx + a + 8, cy - 40, 'near: fast,', 'm', 'start') + T(cx + a + 8, cy - 26, 'short wide wedge', 'm', 'start')
+    s += T(cx - a - 8, cy - 40, 'far: slow,', 'm', 'end') + T(cx - a - 8, cy - 26, 'long thin wedge', 'm', 'end')
+    s += T(cx, 16, 'equal times → equal areas', 't h')
+    return raw(s, 640, 325, "Kepler's second law on an orbit of eccentricity 0.6. Both shaded wedges are swept in the same time and have the same area: near the Sun the planet covers a much longer arc. Angular momentum conservation is the reason.")
+
+_GM = 3.986e14
+add('d2-7',
+    plot([(lambda x: 9.81 * x if x < 1 else 9.81 / x ** 2, '', 'a')],
+         "Gravity's strength around the Earth. Outside, it falls as 1/r²: twice as far from the centre, a quarter as strong. At the Space Station (400 km up) it is still 8.7 m/s², about 90% of surface gravity. (Inside, for a uniform Earth, it falls linearly to zero at the centre.)",
+         (0, 6), (0, 10.5), 'distance from Earth\'s centre (Earth radii)', 'g (m/s²)',
+         pts=[(1, 9.81, 'w', 'surface 9.81'), (6771 / 6371, 9.81 * (6371 / 6771) ** 2, 'a', 'ISS 8.7'), (2, 9.81 / 4, 'w', '2 R: one quarter')],
+         vlines=[1]),
+    _kepler(),
+    plot([(lambda r: math.sqrt(_GM / (r * 1e6)) / 1000, 'circular speed', 'a', 30), (lambda r: math.sqrt(2 * _GM / (r * 1e6)) / 1000, 'escape speed = √2 × circular', 'w', 26)],
+         'Circular-orbit and escape speeds around the Earth. Low orbit needs 7.8 km/s and escape from the surface 11.2 km/s; farther out both fall as 1/√r. Geostationary orbit, at 42,164 km from the centre (Example 1), moves at only 3.1 km/s.',
+         (0, 46), (0, 12), 'distance from Earth\'s centre (thousand km)', 'speed (km/s)',
+         pts=[(6.571, 7.79, 'a', 'low orbit 7.8'), (6.371, 11.19, 'w', 'surface escape 11.2'), (42.164, 3.07, 'a', 'geostationary 3.1')], vlines=[(6.371, '')]))
+
+# ---- d2-8 simple harmonic motion
+def _spring():
+    def coil(x0, x1, y):
+        n = 12; pts = [(x0, y)]
+        for i in range(1, n): pts.append((x0 + (x1 - x0) * i / n, y + (9 if i % 2 else -9)))
+        return poly(pts + [(x1, y)], 'ln')
+    s = ''
+    for row, (xm, lab, fx) in enumerate(((330, 'equilibrium, x = 0: no force', 0), (410, 'stretched, x > 0: pulled back', -1), (260, 'compressed, x < 0: pushed out', 1))):
+        y = 40 + row * 70
+        s += f'<rect x="30" y="{y - 22}" width="10" height="44" class="b"/>' + coil(40, xm, y)
+        s += f'<rect x="{xm}" y="{y - 18}" width="50" height="36" rx="4" class="a"/>' + T(xm + 25, y + 5, 'm', 't h')
+        s += L(355, y - 26, 355, y + 26, 'dash')
+        if fx: s += L(xm + 25, y + 26, xm + 25 + fx * 60, y + 26, 'w', 'ARROW')
+        s += T(630, y + 4, lab.replace('<', '&lt;').replace('>', '&gt;'), 'm', 'end')
+    s += T(355, 232, 'F = −kx always points back toward x = 0', 't h')
+    return raw(s, 640, 245, 'A mass on a spring. The restoring force is proportional to the displacement and opposite to it, so the further the mass moves, the harder it is pulled back. That linear force law is all simple harmonic motion needs.')
+
+def _K(k):
+    a, b = 1.0, math.sqrt(1 - k * k)
+    for _ in range(30): a, b = (a + b) / 2, math.sqrt(a * b)
+    return math.pi / (2 * a)
+_ptheta = lambda d: 2 / math.pi * _K(math.sin(math.radians(d) / 2))
+add('d2-8', _spring(),
+    plot([(_ptheta, 'exact period', 'a', 120), (lambda d: 1, 'small-angle formula', 'm', 135)],
+         'Pendulum period relative to 2π√(ℓ/g) as the swing grows. Up to about 20° the error is under 1%; at 45° the period is 4% longer, and at 90° 18% longer, because sin θ falls below θ and the restoring force weakens.',
+         (0, 150), (0.95, 1.8), 'amplitude (degrees)', 'period ÷ small-angle period',
+         pts=[(20, _ptheta(20), 'a'), (45, _ptheta(45), 'a', '45°: +4%'), (90, _ptheta(90), 'w', '90°: +18%')]),
+    plot([(lambda r, z=z: 1 / math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2), f'Q = {q}', c, lx) for z, q, c, lx in ((0.5, 1, 'm', 1.6), (0.1, 5, 'a', 1.32), (0.025, 20, 'w', 0.83))] and [(lambda r, z=z: 1 / math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2), '', c) for z, c in ((0.5, 'm'), (0.1, 'a'), (0.025, 'w'))],
+         'Resonance: steady amplitude of a driven oscillator, relative to its response to a steady force, against driving frequency (the nearly flat grey curve is Q = 1). The peak height is about Q and its width about ω₀/Q, so a high-Q system responds hugely, but only near ω₀.',
+         (0, 2), (0, 22), 'driving frequency ω / ω₀', 'amplitude (× static response)', vlines=[1], notes=[(1.04, 20, 'Q = 20'), (1.13, 5.4, 'Q = 5')]))
+
+# ---- d2-9 waves
+def _doppler():
+    sx_, cy, u = 400, 140, 21
+    s = ''
+    for a in range(1, 7):
+        s += f'<circle cx="{sx_ - 0.5 * u * a:.1f}" cy="{cy}" r="{u * a}" class="ln"/>'
+    s += f'<circle cx="{sx_}" cy="{cy}" r="6" class="wf"/>' + L(sx_ + 8, cy, sx_ + 44, cy, 'w', 'ARROW')
+    s += T(sx_ - 63, 292, 'source (dot) moving right at half the wave speed', 'm')
+    s += T(600, 70, 'ahead:', 't h', 'middle') + T(600, 88, 'crests bunched,', 'm') + T(600, 102, 'higher pitch', 'm')
+    s += T(80, 70, 'behind:', 't h') + T(80, 88, 'crests spread out,', 'm') + T(80, 102, 'lower pitch', 'm')
+    return raw(s, 640, 300, 'The Doppler effect. Each circle is a crest emitted one period apart from where the source was then; the source moves right at half the wave speed. Ahead, the crests are squeezed together (higher frequency); behind, they are stretched apart (lower frequency).')
+
+F['d2-9'] = plot([(lambda x: math.sin(2 * math.pi * x), '', 'a'), (lambda x: math.sin(2 * math.pi * (x - 0.15)), '', 'i')],
+                 'A travelling wave y = A sin(kx − ωt) frozen at time t (solid) and a moment later (dashed): the whole pattern has slid to the right. The crests are one wavelength λ apart; in one period every crest moves forward one wavelength, so the speed is v = λ/T = fλ. The medium itself only moves up and down.',
+                 (0, 2.5), (-1.4, 1.6), 'position x (in wavelengths)', 'displacement y', vlines=[(0.25, 'crest'), (1.25, 'next crest, one λ on')],
+                 pts=[(0.25, 1, 'a'), (1.25, 1, 'a'), (0.4, 1, 'm')])
+add('d2-9',
+    plot([(lambda t: math.sin(2 * math.pi * 10 * t) + math.sin(2 * math.pi * 11 * t), '', 'a'), (lambda t: 2 * abs(math.cos(math.pi * t)), '', 'i'), (lambda t: -2 * abs(math.cos(math.pi * t)), '', 'i')],
+         'Beats: a 10 Hz and an 11 Hz wave added together. They drift in and out of step, so the combined wave swells and fades once per second, at the beat frequency |f₁ − f₂| = 1 Hz.',
+         (0, 2), (-2.3, 2.6), 'time (s)', 'combined displacement'),
+    _doppler())
+
+# ---- d2-10 fluids
+def _venturi():
+    s = poly([(30, 110), (230, 110), (290, 130), (420, 130), (480, 110), (610, 110)], 'ln') + poly([(30, 190), (230, 190), (290, 170), (420, 170), (480, 190), (610, 190)], 'ln')
+    s += L(80, 150, 120, 150, 'al', 'AARROW') + L(80, 132, 120, 132, 'al', 'AARROW') + L(80, 168, 120, 168, 'al', 'AARROW') + T(130, 213, 'wide: 4 cm, v₁ = 2 m/s')
+    s += L(300, 150, 410, 150, 'al', 'AARROW') + T(355, 213, 'narrow: 2 cm, v₂ = 8 m/s')
+    for x, top in ((130, 30), (355, 75)):
+        s += f'<rect x="{x - 8}" y="20" width="16" height="{(110 if x == 130 else 130) - 20}" class="b"/><rect x="{x - 8}" y="{top}" width="16" height="{(110 if x == 130 else 130) - top}" class="ar"/>'
+    s += L(150, 30, 345, 30, 'dash') + L(365, 75, 395, 75, 'dash') + L(380, 30, 380, 75, 'ln') + T(388, 50, 'ΔP = ½ρ(v₂² − v₁²)', 't', 'start') + T(388, 66, '= 30 kPa lower', 'm', 'start')
+    s += T(130, 245, 'A₁v₁ = A₂v₂: a quarter of the area, four times the speed', 'm', 'start')
+    return raw(s, 640, 255, 'Example 1 as a Venturi meter. Continuity forces the water to speed up fourfold in the narrow section, and Bernoulli says faster flow means lower pressure: the liquid in the side tube over the throat stands lower. (Tube heights schematic.)')
+
+add('d2-10',
+    plot([(lambda f: 100 * f ** 4, 'flow ∝ r⁴', 'a', 0.5), (lambda f: 100 * f ** 2, 'area ∝ r²', 'm', 0.4)],
+         "Poiseuille's law: at the same pressure difference, laminar flow scales as the fourth power of the radius. Narrowing an artery by 20% leaves only 41% of the flow, while its cross-sectional area is still 64%.",
+         (0.3, 1), (0, 105), 'radius (fraction of original)', 'flow (% of original)', pts=[(0.8, 40.96, 'w'), (0.8, 64, 'm'), (1, 100, 'a')], vlines=[0.8], notes=[(0.81, 33, '41% of the flow'), (0.78, 70, '64% of the area', 'end')]),
+    _venturi())
