@@ -16,6 +16,7 @@ $$\mathbf F_{\text{net}}=m\mathbf a.$$
 <h3>2. Why the third law holds, and why it doesn't stop motion</h3>
 <p>The third law is really a statement that forces are interactions: there is no such thing as a one-sided push. It is also equivalent to conservation of momentum (next lessons): if A's push on B and B's push on A were not equal and opposite, an isolated pair of objects could speed itself up from nothing.</p>
 <p>A classic puzzle: if the cart pulls back on the horse as hard as the horse pulls the cart, how does anything move? Look at each object separately. The cart accelerates because the horse's forward pull <em>on the cart</em> exceeds the friction on the cart. The horse accelerates because the ground's forward push <em>on the horse's hooves</em> exceeds the cart's backward pull on the horse. The equal and opposite pair acts on different bodies, so it can't cancel. That is why the method below always isolates one object at a time.</p>
+<!--fig-->
 
 <h3>3. Inertial frames and fictitious forces</h3>
 <p>The laws hold as stated only in an <b>inertial frame</b>, one that is not accelerating. In a car that brakes hard you feel thrown forward, but no force pushes you: the car decelerates and your body, by the first law, carries on. If you insist on describing things from inside an accelerating or rotating frame, you must add <b>fictitious forces</b> to make the laws work: the "centrifugal force" on a roundabout, and the Coriolis force that makes large weather systems rotate on the spinning Earth. For most lab and engineering problems the ground is close enough to inertial.</p>
@@ -46,6 +47,7 @@ $$\mathbf F_{\text{net}}=m\mathbf a.$$
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: sliding down a slope</b><p>A 10 kg block slides down a $30^\circ$ incline with $\mu_k=0.2$. Find its acceleration.</p>
 <p>Forces: weight $mg$ down, normal force perpendicular to the slope, friction up the slope. Perpendicular to the slope there is no acceleration, so $N=mg\cos30^\circ$. Along the slope: $mg\sin30^\circ-\mu_kmg\cos30^\circ=ma$. So $a=g(\sin30^\circ-0.2\cos30^\circ)=9.81(0.5-0.173)=3.2$ m/s². The mass cancels: a heavy block and a light one of the same material slide together.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: the Atwood machine</b><p>Masses of 3 kg and 5 kg hang over a frictionless pulley on a light rope. Find the acceleration and the tension.</p>
 <p>The heavy side goes down. For the 5 kg mass (down positive): $5g-T=5a$. For the 3 kg mass (up positive): $T-3g=3a$. Adding eliminates $T$: $2g=8a$, so $a=\frac g4=2.45$ m/s². Then $T=3(g+a)=36.8$ N, between the two weights (29.4 N and 49.1 N), as it must be.</p></div>

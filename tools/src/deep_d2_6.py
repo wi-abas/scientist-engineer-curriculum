@@ -41,6 +41,7 @@ $$KE=\tfrac12\Big(\sum m_ir_i^2\Big)\omega^2=\tfrac12I\omega^2,\qquad I=\sum m_i
 <p>An object rolling without slipping turns exactly once for every circumference it travels, so $v=R\omega$. Its kinetic energy has two parts, moving and spinning:</p>
 $$KE=\tfrac12Mv^2+\tfrac12I\omega^2=\tfrac12Mv^2\left(1+\frac{I}{MR^2}\right).$$
 <p>Rolling down a height $h$, the energy $Mgh$ must pay for both. Setting them equal, $v^2=\frac{2gh}{1+I/MR^2}$. The ratio $\frac I{MR^2}$ is $\frac25$ for a solid ball, $\frac12$ for a solid cylinder and 1 for a ring. The ring must put half its energy into spinning, the ball only $\frac27$; more energy left for forward motion means more speed. Mass and radius cancel completely: only the <em>shape</em> matters. That answers the first puzzle.</p>
+<!--fig-->
 
 <h3>6. Angular momentum and its conservation</h3>
 <p>Angular momentum is $L=I\omega$ (for a point particle, $\mathbf L=\mathbf r\times\mathbf p$). Just as force changes momentum, torque changes angular momentum: $\boldsymbol\tau=\frac{d\mathbf L}{dt}$. So with no external torque, <b>angular momentum is conserved</b>. (The deeper reason: the laws of physics are the same in every direction.)</p>
@@ -55,6 +56,7 @@ $$KE=\tfrac12Mv^2+\tfrac12I\omega^2=\tfrac12Mv^2\left(1+\frac{I}{MR^2}\right).$$
 
 <div class="ex"><b>Example 2: a plank on two supports</b><p>A 4 m uniform plank of mass 20 kg rests on supports at its ends. A 60 kg person stands 1 m from the left end. Find the force at each support.</p>
 <p>Take torques about the left support (its unknown force drops out). The plank's weight acts at its centre, 2 m away; the person at 1 m; the right support at 4 m: $4R=60g(1)+20g(2)$, so $R=25g=245$ N. Vertical balance: $L+R=80g$, so $L=55g=540$ N. The support nearer the person carries more.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 3: the skater</b><p>A skater spins at 2 rev/s with $I=4$ kg·m², then pulls in their arms to $I=1.6$ kg·m². Find the new spin rate and what happens to the kinetic energy.</p>
 <p>$L$ conserved: $4\times2=1.6\,\omega'$, so $\omega'=5$ rev/s. $KE=\frac12I\omega^2$ goes from $\frac12(4)(4\pi)^2=316$ J to $\frac12(1.6)(10\pi)^2=790$ J, a factor of 2.5. The extra 474 J came from the skater's muscles.</p></div>

@@ -117,3 +117,175 @@ F['d2-29'] = raw(''.join(
 F['d2-30'] = scale([(0, 'Big Bang', '13.8 billion yr ago'), (1, 'Inflation', '10⁻³² s'), (2, 'Nuclei form', '3 minutes'), (3, 'CMB released', '380,000 yr'),
                     (4, 'First stars', '≈ 100 million yr'), (5, 'Sun forms', '9.2 billion yr'), (6, 'Today', '13.8 billion yr')],
                    'A brief history of the universe (not to scale). The cosmic microwave background we observe today is light released when atoms first formed and space became transparent.', left='', right='')
+
+
+# ================================================================ extra figures (build-up lessons)
+def add(k, *figs, first=None):
+    """Append figures to lesson k; first= replaces/sets figs[0]."""
+    cur = F.get(k, [])
+    cur = cur if isinstance(cur, list) else [cur]
+    if first is not None:
+        cur = [first] + cur[1:]
+    F[k] = cur + list(figs)
+
+
+def axes(x0, y0, x1, y1, xl='', yl=''):
+    """Plain L-shaped axes for raw figures: origin (x0,y0) bottom-left, to x1 right and y1 top."""
+    s = f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}" class="ln" marker-end="ARROW"/><line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}" class="ln" marker-end="ARROW"/>'
+    if xl: s += f'<text x="{x1}" y="{y0 + 18}" class="m" text-anchor="end">{xl}</text>'
+    if yl: s += f'<text x="{x0 + 6}" y="{y1 + 4}" class="m">{yl}</text>'
+    return s
+
+
+def T(x, y, s, cls='m', an='middle'):
+    return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{an}">{s}</text>'
+
+
+def L(x1, y1, x2, y2, cls='ln', end=''):
+    m = f' marker-end="{end}"' if end else ''
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" class="{cls}"{m}/>'
+
+
+def poly(pts, cls='al', close=False):
+    tag = 'polygon' if close else 'polyline'
+    return f'<{tag} points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts) + f'" class="{cls}"/>'
+
+
+# ---- d2-1 units, dimensions, uncertainty
+add('d2-1',
+    plot([(lambda n: 1 / math.sqrt(n), '', 'a')],
+         'Uncertainty of a mean shrinks as 1/√N. Four readings halve it, but you need 100 readings to cut it tenfold: each extra reading buys less than the one before.',
+         (0, 100), (0, 1.05), 'number of readings N', 'uncertainty of the mean (× σ)',
+         pts=[(1, 1, 'w'), (4, 0.5, 'w', 'N = 4: half'), (25, 0.2, 'w', 'N = 25: one fifth'), (100, 0.1, 'w', 'N = 100: one tenth')]),
+    bars([('length ℓ (0.2%)', 0.2), ('period T, squared (2 × 0.5%)', 1.0), ('combined in quadrature', 1.02)],
+         'Error budget for the pendulum measurement of g. Squaring T doubles its 0.5% error to 1.0%, which swamps the 0.2% from the length; combined, √(0.2² + 1.0²) ≈ 1.02%. Improve the timing, not the ruler.',
+         unit='%', hl=(1,), maxv=1.2))
+
+# ---- d2-2 kinematics
+_ax, _ay, _s = 60, 215, 36
+F['d2-2'] = raw(
+    L(_ax, _ay, _ax + 3 * _s, _ay, 'al', 'AARROW') + L(_ax + 3 * _s, _ay, _ax + 3 * _s, _ay - 4 * _s, 'al', 'AARROW')
+    + L(_ax, _ay, _ax + 3 * _s, _ay - 4 * _s, 'w', 'ARROW')
+    + T(_ax + 1.5 * _s, _ay + 18, '3 km east') + T(_ax + 3 * _s + 8, _ay - 2 * _s, '4 km north', 'm', 'start')
+    + T(_ax + 1.1 * _s, _ay - 2.4 * _s, '5 km', 't h', 'end') + T(_ax + 22, _ay - 7, '53°', 'm', 'start')
+    + T(_ax + 1.6 * _s, 22, 'tip to tail: 3 + 4 = 5, not 7', 't h')
+    + T(430, 22, 'components of the kick in Example 1', 't h')
+    + L(300, 215, 300 + 173 * 1.25, 215, 'al', 'AARROW') + L(300 + 173 * 1.25, 215, 300 + 173 * 1.25, 215 - 100 * 1.25, 'al', 'AARROW')
+    + L(300, 215, 300 + 173 * 1.25, 215 - 100 * 1.25, 'w', 'ARROW')
+    + '<path d="M350,215 A50,50 0 0 0 343.3,190" class="ln"/>' + T(356, 207, '30°', 'm', 'start')
+    + T(408, 233, 'horizontal: 20 cos 30° = 17.3 m/s') + T(300 + 173 * 1.25 + 8, 215 - 62, 'vertical:', 'm', 'start') + T(300 + 173 * 1.25 + 8, 215 - 48, '20 sin 30° = 10 m/s', 'm', 'start')
+    + T(385, 140, '20 m/s', 't h', 'end'),
+    640, 245, 'Vectors add tip to tail (left). Any vector can be split into perpendicular components (right): the kick of 20 m/s at 30° is 17.3 m/s sideways plus 10 m/s upward, and the two parts can be treated separately.')
+
+def _vt():
+    ox, oy, sx, sy = 70, 230, 120, 24  # t from 0..4 s, v from 0..8 m/s ; u=2, a=1.5
+    u, a, t1 = 2, 1.5, 4
+    X = lambda t: ox + t * sx; Y = lambda v: oy - v * sy
+    s = axes(ox, oy, 600, 20, 'time t', 'velocity v')
+    s += poly([(X(0), Y(0)), (X(t1), Y(0)), (X(t1), Y(u)), (X(0), Y(u))], 'a', True)
+    s += poly([(X(0), Y(u)), (X(t1), Y(u)), (X(t1), Y(u + a * t1))], 'ar', True)
+    s += L(X(0), Y(u), X(t1), Y(u + a * t1), 'al')
+    s += T(X(2), Y(1) + 4, 'rectangle: u × t', 't h') + T(X(2.75), Y(3.8), 'triangle: ½ × t × at = ½at²', 't h')
+    s += L(X(t1), Y(u), X(t1), Y(u + a * t1), 'dash') + T(X(t1) + 8, Y(5), 'at', 't', 'start')
+    s += T(ox - 8, Y(u) + 4, 'u', 't', 'end') + T(ox - 8, Y(u + a * t1) + 4, 'v', 't', 'end') + L(ox, Y(u + a * t1), X(t1), Y(u + a * t1), 'gr')
+    s += T(X(t1), oy + 16, 't') + T(X(0), oy + 16, '0')
+    s += T(X(3.3), Y(7.2), 'slope = a', 'm', 'end')
+    return raw(s, 640, 260, 'Constant acceleration on a velocity–time graph. The line rises from u to v = u + at; the displacement is the area under it, a rectangle ut plus a triangle ½at², which is where s = ut + ½at² comes from.')
+
+def _traj(th):
+    t = math.radians(th); return lambda x: x * math.tan(t) - 9.81 * x * x / (2 * 400 * math.cos(t) ** 2)
+add('d2-2', _vt(),
+    plot([(_traj(30), '30°', 'a', 24), (_traj(45), '45°', 'm', 28), (_traj(60), '60°', 'w', 9)],
+         'Example 1 drawn to scale: a 20 m/s kick at 30° peaks at 5.1 m and lands 35.3 m away. The 60° kick (its complement) lands on the same spot after a higher, slower flight; 45° goes farthest, 40.8 m. Without air, every path is a parabola.',
+         (0, 44), (0, 17), 'horizontal distance (m)', 'height (m)',
+         pts=[(17.65, 5.1, 'a', 'peak 5.1 m'), (35.3, 0, 'w'), (40.8, 0, 'm')], notes=[(26, 15.6, '30° and 60° both land at 35.3 m')]))
+
+# ---- d2-3 Newton's laws
+def _horse():
+    s = '<rect x="60" y="80" width="150" height="60" rx="8" class="b"/>' + T(135, 115, 'cart', 't h')
+    s += '<rect x="390" y="80" width="150" height="60" rx="8" class="b"/>' + T(465, 115, 'horse', 't h')
+    s += L(210, 110, 288, 110, 'al', 'AARROW') + T(250, 100, 'P (horse on cart)')
+    s += L(60, 130, 18, 130, 'w', 'ARROW') + T(38, 120, 'friction')
+    s += L(390, 110, 312, 110, 'al', 'AARROW') + T(350, 100, 'P (cart on horse)')
+    s += L(500, 150, 620, 150, 'w', 'ARROW') + T(560, 166, 'ground on hooves')
+    s += '<path d="M250,118 L250,190 L350,190 L350,118" class="dash" fill="none"/>'
+    s += T(300, 207, 'third-law pair: equal size, opposite,', 'm') + T(300, 221, 'acting on different bodies', 'm')
+    s += T(135, 40, 'cart: P beats friction → accelerates', 't') + T(465, 40, 'horse: ground push beats P → accelerates', 't')
+    return raw(s, 640, 232, 'The horse and cart drawn as separate free bodies (vertical forces left out). The two forces P form a third-law pair, but one acts on the cart and one on the horse, so they never cancel. Each body accelerates because of the other forces on it.')
+
+def _incline():
+    th = math.radians(30); d = (math.cos(th), math.sin(th)); n = (math.sin(th), -math.cos(th))
+    P = (120 + 0.45 * 360, 40 + 0.45 * 208); C = (P[0] + 21 * n[0], P[1] + 21 * n[1]); k = 1.2
+    s = poly([(120, 40), (480, 248), (120, 248)], 'b', True)
+    s += f'<rect x="-32" y="-20" width="64" height="40" rx="3" class="a" transform="translate({C[0]:.1f},{C[1]:.1f}) rotate(30)"/>'
+    s += L(*C, C[0], C[1] + 98.1 * k, 'w', 'ARROW') + T(C[0] - 12, C[1] + 98.1 * k - 12, 'mg = 98 N', 't', 'end')
+    s += L(*C, C[0] + 85 * k * n[0], C[1] + 85 * k * n[1], 'al', 'AARROW') + T(C[0] + 85 * k * n[0] + 8, C[1] + 85 * k * n[1] + 4, 'N = mg cos 30° = 85 N', 't', 'start')
+    F0 = (C[0] - 34 * d[0], C[1] - 34 * d[1]); s += L(*F0, F0[0] - 17 * k * d[0], F0[1] - 17 * k * d[1], 'al', 'AARROW')
+    s += T(F0[0] - 26, F0[1] - 14, 'friction μN = 17 N', 't', 'end')
+    s += L(*C, C[0] + 49 * k * d[0], C[1] + 49 * k * d[1], 'dash') + T(C[0] + 49 * k * d[0] + 6, C[1] + 49 * k * d[1] + 14, 'mg sin 30° = 49 N down the slope', 'm', 'start')
+    s += '<path d="M430,248 A50,50 0 0 0 436.7,223" class="ln"/>' + T(424, 241, '30°', 'm', 'end')
+    return raw(s, 640, 262, 'Free-body diagram for Example 1 (10 kg block, 30° slope, μₖ = 0.2), arrows to scale. Across the slope N balances mg cos 30°; along it, 49 N of weight minus 17 N of friction leaves 32 N, so a = 32/10 = 3.2 m/s².')
+
+add('d2-3', _horse(), _incline())
+
+# ---- d2-4 energy
+_U = lambda x: x ** 4 - 2 * x * x
+add('d2-4',
+    plot([(_U, '', 'a'), (lambda x: -0.5, '', 'w'), (lambda x: 0.5, '', 'm')],
+         'Reading a potential-energy curve (the double well of Example 3). The force points downhill: valleys at x = ±1 are stable, the hilltop at x = 0 unstable. With E = −0.5 the particle rattles between turning points at x = 0.54 and 1.31 in one valley; with E = +0.5 it rolls over the top and visits both.',
+         (-1.8, 1.8), (-1.3, 1.6), 'position x', 'energy',
+         pts=[(-1, -1, 'a', 'stable'), (1, -1, 'a', 'stable'), (0, 0, 'w', 'unstable'), (0.541, -0.5, 'w'), (1.307, -0.5, 'w'), (-1.4916, 0.5, 'm'), (1.4916, 0.5, 'm')],
+         notes=[(0.12, 1.3, 'U(x) = x⁴ − 2x²'), (1.42, -0.43, 'E = −0.5'), (-0.3, 0.58, 'E = +0.5')]))
+
+# ---- d2-5 momentum
+_lg = lambda r: math.log10(r)
+add('d2-5',
+    plot([(lambda t: 10 * math.sin(math.pi * t / 2) if 0 <= t <= 2 else 0, '', 'w'),
+          (lambda t: math.sin(math.pi * t / 20) if 0 <= t <= 20 else 0, 'cushion: 20 ms', 'a', 14)],
+         'Impulse is the area under the force–time curve. Both pulses give the same change of momentum (same area), but stretching the stop ten times longer cuts the peak force ten times. That is what airbags, helmets and bent knees do.',
+         (-1, 24), (0, 11), 'time (ms)', 'force (× cushion peak)', notes=[(2.8, 8.6, 'hard surface: 2 ms')], area=(lambda t: math.sin(math.pi * t / 20) if 0 <= t <= 20 else 0, 0, 20)),
+    plot([(lambda x: (10 ** x - 1) / (10 ** x + 1), 'incoming ball, v₁′/v₁', 'w', -1.2), (lambda x: 2 * 10 ** x / (10 ** x + 1), 'struck ball, v₂′/v₁', 'a', 1.2)],
+         'Elastic collision with the second ball at rest: final velocities as a fraction of v₁, against the mass ratio. A light ball bounces back at −v₁ (ping-pong on bowling ball); equal masses swap velocities (Newton\'s cradle); a heavy ball knocks a light one forward at nearly 2v₁.',
+         (-2, 2), (-1.1, 2.1), 'mass ratio m₁/m₂', 'velocity after ÷ v₁', xticks=[(-2, '0.01'), (-1, '0.1'), (0, '1'), (1, '10'), (2, '100')],
+         pts=[(0, 0, 'w', 'equal masses: swap'), (0, 1, 'a'), (-2, -0.98, 'w'), (2, 1.98, 'a')]),
+    plot([(lambda dv: math.exp(dv / 3), 'vₑ = 3 km/s', 'w', 8.2), (lambda dv: math.exp(dv / 4.5), 'vₑ = 4.5 km/s', 'a', 10.8)],
+         'The rocket equation, m₀/m_f = e^(Δv/vₑ), on a log scale: each extra vₑ of speed multiplies the mass ratio by e ≈ 2.7. Reaching orbit (about 9 km/s) needs a ratio near 20 with 3 km/s exhaust, or 7.4 with 4.5 km/s: the rocket must be mostly fuel.',
+         (0, 12), (1, 100), 'Δv (km/s)', 'mass ratio m₀ / m_f', logy=True, vlines=[(9, 'orbit ≈ 9 km/s')],
+         pts=[(9, math.exp(3), 'w', '20'), (9, math.exp(2), 'a', '7.4')]))
+
+# ---- d2-6 rotation
+def _disc():
+    cx, cy, R = 170, 130, 100
+    s = f'<circle cx="{cx}" cy="{cy}" r="{R}" class="b"/><circle cx="{cx}" cy="{cy}" r="3" class="mf"/>'
+    s += f'<path d="M{cx - 112},{cy + 40} A120,120 0 0 0 {cx - 40},{cy + 112}" class="ln" marker-end="ARROW"/>' + T(cx - 112, cy + 96, 'ω', 't h', 'end')
+    for r, lab in ((45, 'r'), (90, '2r')):
+        s += L(cx, cy, cx + r, cy, 'dash') + f'<circle cx="{cx + r}" cy="{cy}" r="4.5" class="af"/>'
+        s += L(cx + r, cy, cx + r, cy - r * 0.8, 'al', 'AARROW') + T(cx + r - 6, cy - r * 0.8 + 10, 'v = ωr' if r == 45 else 'v = 2ωr', 'm', 'end')
+        s += T(cx + r / 2 + (0 if r == 45 else 22), cy + 15, lab)
+    s += T(470, 40, 'all points share θ, ω, α', 't h')
+    s += T(470, 70, 'speed grows with distance:', 'm') + T(470, 86, 'v = rω,  aₜ = rα', 't')
+    s += T(470, 120, 'kinetic energy of a piece:', 'm') + T(470, 136, '½ m r² ω²', 't')
+    s += T(470, 170, 'so mass far from the axis', 'm') + T(470, 186, 'counts as r²: I = Σ m r²', 't')
+    return raw(s, 640, 260, 'A rigid wheel turning at angular velocity ω. A point twice as far from the axis moves twice as fast, which is why the moment of inertia weighs each bit of mass by r².')
+
+def _plank():
+    x0, y0, s_ = 80, 120, 120  # 4 m plank, 120 px/m
+    X = lambda m: x0 + m * s_
+    s = f'<rect x="{x0}" y="{y0 - 8}" width="{4 * s_}" height="16" rx="3" class="b"/>'
+    s += poly([(X(0) - 14, y0 + 40), (X(0) + 14, y0 + 40), (X(0), y0 + 8)], 'b', True) + poly([(X(4) - 14, y0 + 40), (X(4) + 14, y0 + 40), (X(4), y0 + 8)], 'b', True)
+    s += L(X(0), y0 + 8 + 84, X(0), y0 + 10, 'al', 'AARROW') + T(X(0) - 8, y0 + 82, 'L = 540 N', 't h', 'end')
+    s += L(X(4), y0 + 8 + 38, X(4), y0 + 10, 'al', 'AARROW') + T(X(4) + 8, y0 + 40, 'R = 245 N', 't h', 'start')
+    s += L(X(1), y0 - 8 - 90, X(1), y0 - 10, 'w', 'ARROW') + T(X(1) + 6, y0 - 70, 'person 60g = 588 N', 't', 'start')
+    s += L(X(2), y0 - 8 - 30, X(2), y0 - 10, 'w', 'ARROW') + T(X(2) + 6, y0 - 32, 'plank 20g = 196 N', 't', 'start')
+    for m in range(5): s += L(X(m), y0 + 100, X(m), y0 + 106, 'ln') + T(X(m) + (12 if m == 0 else 0), y0 + 120, f'{m} m')
+    s += T(320, y0 + 145, 'torques about the left support: 4R = 588 × 1 + 196 × 2  →  R = 245 N;  then L = 784 − 245 = 540 N', 'm')
+    return raw(s, 640, 275, 'Example 2 to scale (arrow lengths ∝ force). Taking torques about the left support removes L from the equation. The support nearer the person carries more of the load.')
+
+_g2h = 2 * 9.81
+F['d2-6'] = _disc()
+add('d2-6',
+    bars([('sliding, no friction', round(math.sqrt(_g2h), 2)), ('solid ball, I = ⅖MR²', round(math.sqrt(_g2h / 1.4), 2)),
+          ('solid cylinder, I = ½MR²', round(math.sqrt(_g2h / 1.5), 2)), ('ring, I = MR²', round(math.sqrt(_g2h / 2), 2))],
+         'Speed at the bottom after rolling down a 1 m drop, from v² = 2gh / (1 + I/MR²). The ball wins because it puts only 2/7 of its energy into spinning; the ring puts in half. Mass and radius cancel.',
+         unit=' m/s', hl=(0,), maxv=5),
+    _plank())

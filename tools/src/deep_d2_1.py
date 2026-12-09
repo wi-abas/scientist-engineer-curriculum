@@ -29,6 +29,7 @@ add('d2-1', 'Foundation', r'''
 <p><b>Random errors</b> scatter readings above and below the true value: reaction time with a stopwatch, electrical noise. Averaging helps, because the scatter partly cancels. If single readings scatter with standard deviation $\sigma$, the mean of $N$ readings has uncertainty</p>
 $$\sigma_{\text{mean}}=\frac{\sigma}{\sqrt N}.$$
 <p>(Why the square root: the random deviations add up like a random walk, growing as $\sqrt N$, while the sum itself grows as $N$; dividing gives $\frac1{\sqrt N}$.) So four times as many readings halve the uncertainty, and 100 times as many cut it tenfold. This diminishing return is why precision measurements are expensive.</p>
+<!--fig-->
 <p><b>Systematic errors</b> shift every reading the same way: a miscalibrated balance, a thermometer that reads 0.5 °C high, a clock that runs slow. Averaging does nothing to them. They are found only by calibration against a known standard, or by measuring the same thing a completely different way. <b>Precision</b> means readings agree with each other (small random error); <b>accuracy</b> means they agree with the truth (small total error). A tight cluster of darts far from the bullseye is precise but not accurate.</p>
 
 <h3>5. How uncertainties combine</h3>
@@ -48,6 +49,7 @@ $$\delta f=\sqrt{\left(\frac{\partial f}{\partial x}\delta x\right)^2+\left(\fra
 
 <div class="ex"><b>Example 2: measuring $g$ with a pendulum</b><p>$g=\frac{4\pi^2\ell}{T^2}$, with $\ell=1.000\pm0.002$ m and $T=2.006\pm0.010$ s. Find $g$ and its uncertainty, and say how to improve it.</p>
 <p>$g=\frac{39.48\times1.000}{4.024}=9.81$ m/s². Relative uncertainties: length 0.2%, period 0.5%, but the period is squared, so it contributes 1.0%. Combined: $\sqrt{0.2^2+1.0^2}\approx1.02\%$, so $g=9.81\pm0.10$ m/s². The timing dominates. Improve it by timing 20 swings and dividing by 20: the reaction-time error is spread over 20 periods.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 3: speed of a wave on a string, by dimensions</b><p>How does the wave speed $v$ on a string depend on the tension $F$ (newtons) and the linear density $\mu$ (kg/m)?</p>
 <p>Try $v=F^a\mu^b$. Dimensions: $[L T^{-1}]=[M L T^{-2}]^a[M L^{-1}]^b$. M: $a+b=0$. T: $-2a=-1$, so $a=\frac12$ and $b=-\frac12$. L: $a-b=1$ ✓. So $v=\sqrt{F/\mu}$ (the constant turns out to be 1). Tighter strings carry waves faster; heavier strings, slower. That is how a guitarist tunes.</p></div>

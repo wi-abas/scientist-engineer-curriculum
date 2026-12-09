@@ -9,6 +9,7 @@ add('d2-5', 'Foundation', r'''
 <h3>1. Momentum and impulse</h3>
 <p>An object's <b>momentum</b> is its mass times its velocity, $\mathbf p=m\mathbf v$: a vector, measured in kg·m/s. Newton actually wrote his second law in this form: force is the rate of change of momentum, $\mathbf F=\frac{d\mathbf p}{dt}$. Integrate over the duration of a collision and you get the <b>impulse</b>, $\mathbf J=\int\mathbf F\,dt=\Delta\mathbf p$.</p>
 <p>So the same change in momentum can come from a large force for a short time or a small force for a long time. That is the whole idea behind airbags, crumple zones, helmets and bending your knees when you land: stretch the stopping time and you shrink the force. An egg dropped on concrete stops in a millisecond and breaks; on a cushion, the same momentum change takes 50 times longer, with 50 times less force.</p>
+<!--fig-->
 
 <h3>2. Why momentum is conserved</h3>
 <p>Take two objects that interact: they collide, or push each other, or pull through a spring. By the third law, at every instant the force of A on B is equal and opposite to the force of B on A. So in every tiny time interval, A gains exactly the momentum B loses: $\frac{d\mathbf p_A}{dt}=-\frac{d\mathbf p_B}{dt}$. The total $\mathbf p_A+\mathbf p_B$ never changes. With many objects the same holds: internal forces cancel in pairs, and only <b>external</b> forces can change the total momentum. If the external forces are zero, or negligible over the short time of a collision:</p>
@@ -26,6 +27,7 @@ $$\sum\mathbf p_{\text{before}}=\sum\mathbf p_{\text{after}}.$$
 <p><b>Elastic collisions in one dimension.</b> Solving momentum and energy conservation together gives a neat result: the relative velocity just reverses, $v_2'-v_1'=-(v_2-v_1)$. Combining that with momentum conservation gives</p>
 $$v_1'=\frac{m_1-m_2}{m_1+m_2}v_1+\frac{2m_2}{m_1+m_2}v_2,$$
 <p>and the same with the labels swapped for $v_2'$. Check the special cases. Equal masses: $v_1'=v_2$ and $v_2'=v_1$, the balls swap velocities (Newton's cradle). A ping-pong ball hitting a stationary bowling ball ($m_1\ll m_2$): $v_1'\approx-v_1$, it bounces straight back. A bowling ball hitting a stationary ping-pong ball: the ping-pong ball flies off at nearly $2v_1$.</p>
+<!--fig-->
 
 <h3>4. The centre of mass</h3>
 <p>For a system of particles, the <b>centre of mass</b> is the mass-weighted average position, $\mathbf R=\frac{\sum m_i\mathbf r_i}{\sum m_i}$. Its velocity is the total momentum divided by the total mass. So when no external force acts, the centre of mass moves at constant velocity, whatever the parts do. When external forces act, the centre of mass moves as if all the mass were concentrated there and all the external forces acted on that single point. A diver twisting and somersaulting still has a centre of mass that follows a perfect parabola. An exploding firework's fragments scatter, but (ignoring air) their centre of mass carries on along the original arc.</p>
@@ -34,6 +36,7 @@ $$v_1'=\frac{m_1-m_2}{m_1+m_2}v_1+\frac{2m_2}{m_1+m_2}v_2,$$
 <p>A rocket in space has nothing to push against. Instead, it throws mass backward: exhaust at speed $v_e$ relative to the rocket. By momentum conservation, each bit of exhaust thrown back pushes the rocket forward. Applying this to each tiny piece of fuel burned and adding up (an integral) gives the <b>Tsiolkovsky rocket equation</b>:</p>
 $$\Delta v=v_e\ln\frac{m_0}{m_f},$$
 <p>with $m_0$ the starting mass and $m_f$ the mass when the fuel is gone. The logarithm is brutal. Each extra $v_e$ of speed multiplies the required mass ratio by $e\approx2.7$. Reaching orbit needs about 9 km/s including losses, with exhaust speeds around 3–4.5 km/s: a mass ratio between about 7 and 20, so the rocket must be mostly fuel. That is why rockets drop empty tanks (staging): there's no point carrying dead weight.</p>
+<!--fig-->
 
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: the ballistic pendulum</b><p>A 0.01 kg bullet at 400 m/s embeds in a 2 kg wooden block hanging from strings. How high does the block swing?</p>

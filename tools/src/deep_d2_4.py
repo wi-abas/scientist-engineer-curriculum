@@ -27,6 +27,7 @@ $$F=-\frac{dU}{dx}.$$
 
 <h3>4. Reading potential energy curves</h3>
 <p>Since $F=-\frac{dU}{dx}$, the force always points <b>downhill</b> on a graph of $U(x)$. A ball rolling in a valley is a perfect picture. At a <b>minimum</b> of $U$ the force is zero and any small displacement creates a force pushing back: a <b>stable equilibrium</b>. At a <b>maximum</b>, the force is zero but small displacements are pushed further away: <b>unstable</b>. If the total energy is $E$, the object can only be where $U\le E$ (kinetic energy can't be negative), so it bounces between <b>turning points</b> where $U=E$. This one picture explains why molecules have a definite bond length (the minimum of the bond's energy curve), why a pendulum swings between fixed heights, and why a planet with too little energy can't escape the Sun.</p>
+<!--fig-->
 
 <h3>5. Conservation of energy</h3>
 <p>If only conservative forces do work, every joule of kinetic energy gained is a joule of potential energy lost:</p>

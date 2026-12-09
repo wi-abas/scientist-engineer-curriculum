@@ -19,6 +19,7 @@ $$\mathbf v=\frac{d\mathbf r}{dt},\qquad\mathbf a=\frac{d\mathbf v}{dt}=\frac{d^
 <p>When acceleration $a$ is constant, two integrations give everything. Start with velocity $u$ at $t=0$. Velocity increases steadily: $v=u+at$. Displacement is the area under that straight-line velocity graph, a rectangle $ut$ plus a triangle $\frac12(at)t$:</p>
 $$s=ut+\tfrac12at^2.$$
 <p>Since velocity changes linearly, the average velocity is just the average of start and end: $s=\frac12(u+v)t$. Eliminating $t$ between the first two gives a relation with no time in it: $v^2=u^2+2as$. These four "suvat" equations (for $s,u,v,a,t$) solve every constant-acceleration problem: pick the one containing the three quantities you know and the one you want. Near Earth's surface, ignoring air, falling objects have constant acceleration $g\approx9.81$ m/s² downward, whatever their mass.</p>
+<!--fig-->
 
 <h3>4. Projectiles: two independent motions</h3>
 <p>Once thrown, a projectile (ignoring air) feels only gravity, which pulls straight down. So the horizontal velocity never changes, and the vertical motion is free fall. Treat them separately and connect them through the shared time:</p>
@@ -45,6 +46,7 @@ $$\mathbf v_{\text{boat/ground}}=\mathbf v_{\text{boat/water}}+\mathbf v_{\text{
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: a football kick</b><p>A ball is kicked at 20 m/s, $30^\circ$ above horizontal, from flat ground. Find the flight time, range and maximum height.</p>
 <p>Components: $v_x=20\cos30^\circ=17.3$ m/s, $v_y=20\sin30^\circ=10$ m/s. Vertically, it rises until $v_y=0$: $t_{\text{up}}=\frac{10}{9.81}=1.02$ s, so total flight time $2.04$ s. Range $=17.3\times2.04=35.3$ m. Maximum height from $v^2=u^2+2as$: $0=10^2-2(9.81)h$, so $h=5.1$ m.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: reading motion from a position formula</b><p>An object's position is $x(t)=t^3-6t^2+9t$ (metres, seconds). When is it at rest, and what is its acceleration then?</p>
 <p>$v=\frac{dx}{dt}=3t^2-12t+9=3(t-1)(t-3)$, zero at $t=1$ s and $t=3$ s. $a=\frac{dv}{dt}=6t-12$: $-6$ m/s² at $t=1$ (it stops and turns back) and $+6$ m/s² at $t=3$ (it stops and turns forward again).</p></div>
