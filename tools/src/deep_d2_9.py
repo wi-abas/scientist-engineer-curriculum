@@ -19,6 +19,7 @@ $$\frac{\partial^2y}{\partial t^2}=v^2\frac{\partial^2y}{\partial x^2},\qquad v=
 <h3>3. Superposition and interference</h3>
 <p>The wave equation is linear: if two waves each solve it, so does their sum. So when waves meet, they simply add, then pass through each other unchanged. Where two waves arrive in step (crest on crest), they add to a bigger wave: <b>constructive interference</b>. Where they arrive half a wavelength out of step (crest on trough), they cancel: <b>destructive interference</b>. Noise-cancelling headphones record the incoming noise and play the inverted signal, so the two cancel at your ear.</p>
 <p>Two notes of slightly different frequencies $f_1$ and $f_2$ drift in and out of step, so the combined loudness rises and falls at the <b>beat frequency</b> $|f_1-f_2|$. Musicians tune by adjusting until the beats slow down and vanish.</p>
+<!--fig-->
 
 <h3>4. Standing waves: why a string plays only certain notes</h3>
 <p>A wave on a guitar string reflects off the fixed ends and travels back. The forward and reflected waves superpose into a <b>standing wave</b>: a pattern that oscillates in place, with points that never move (<b>nodes</b>) between points of maximum motion (<b>antinodes</b>). Since both ends are fixed, they must be nodes, so a whole number of half-wavelengths must fit on the string: $L=n\frac\lambda2$. So only certain wavelengths, and therefore frequencies, are allowed:</p>
@@ -36,6 +37,7 @@ $$\beta=10\log_{10}\frac I{I_0},\qquad I_0=10^{-12}\text{ W/m}^2.$$
 <p>When a source moves toward you, each wave crest is emitted a little closer than the last, so crests arrive bunched together: higher frequency. Moving away, they are spread out: lower. If you move toward the source, you meet crests more often. Together:</p>
 $$f'=f\,\frac{v+v_o}{v-v_s},$$
 <p>with $v$ the wave speed, $v_o$ the observer's speed toward the source and $v_s$ the source's speed toward the observer. That's the rising then falling pitch of a passing siren. Doppler ultrasound measures blood flow speed from the frequency shift of echoes off moving blood cells; radar guns measure car speeds; and the same effect with light, the redshift of distant galaxies, revealed that the universe is expanding.</p>
+<!--fig-->
 
 <h3>7. Reflection and impedance: how ultrasound sees inside</h3>
 <p>When a wave reaches a boundary between two materials, part passes through and part reflects. How much reflects depends on the mismatch in <b>acoustic impedance</b> $Z=\rho v$ (density × speed). The fraction of intensity reflected is</p>

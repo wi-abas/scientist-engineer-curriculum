@@ -33,6 +33,7 @@ $$p_i=\frac{e^{-E_i/k_BT}}{Z},\qquad Z=\sum_ie^{-E_i/k_BT}.$$
 $$\langle E\rangle=-\frac{1}{Z}\frac{\partial Z}{\partial\beta}=-\frac{\partial\ln Z}{\partial\beta}.$$
 <p>Similarly the free energy is $F=-k_BT\ln Z$, entropy is $S=-\frac{\partial F}{\partial T}$, and pressure is $P=-\frac{\partial F}{\partial V}$. Compute one sum and differentiate.</p>
 <p>Simplest case: a two-level system with energies 0 and $\Delta$. $Z=1+e^{-\beta\Delta}$, and $\langle E\rangle=\frac{\Delta e^{-\beta\Delta}}{1+e^{-\beta\Delta}}=\frac{\Delta}{e^{\beta\Delta}+1}$. At low temperature ($\beta\Delta\gg1$) it is nearly 0: everyone is in the ground state. At high temperature it approaches $\frac\Delta2$: the two levels are equally filled, never inverted.</p>
+<!--fig-->
 
 <h3>6. Equipartition: $\frac12k_BT$ per quadratic term</h3>
 <p>For a molecule's velocity component $v_x$, the energy is $\frac12mv_x^2$ and the Boltzmann weight is $e^{-mv_x^2/2k_BT}$, a Gaussian. The average of $\frac12mv_x^2$ under a Gaussian works out (by the standard Gaussian integral) to exactly $\frac12k_BT$, independent of $m$. The same holds for any energy term that is quadratic in one variable, like a spring's $\frac12kx^2$. This is the <b>equipartition theorem</b>. A monatomic gas has three such terms per atom, so $U=\frac32Nk_BT$ and the molar heat capacity at constant volume is $\frac32R=12.5$ J/mol·K, as measured for helium and argon. Diatomic gases add two rotational terms, giving $\frac52R$. Their vibrations should add two more but do not at room temperature: the vibrational level spacing is much larger than $k_BT$, so by the two-level result the mode is "frozen out". That failure of classical equipartition was one of the first clues to quantum mechanics.</p>
@@ -54,6 +55,7 @@ $$f(v)\propto v^2e^{-mv^2/2k_BT}.$$
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: a protein's two conformations</b><p>A protein's open state is 5 kJ/mol higher in energy than its closed state. What fraction is open at 310 K?</p>
 <p>$RT=8.314\times310=2.58$ kJ/mol. Ratio open:closed $=e^{-5/2.58}=0.144$. Fraction open $=\frac{0.144}{1+0.144}=12.6\%$. Raising the gap to 10 kJ/mol drops it to about 2%: each extra $RT$ of cost divides the population by $e$.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: average energy of a two-level system</b><p>A defect has two states separated by $\Delta=0.05$ eV. What fraction is excited at 300 K, and what is $\langle E\rangle$?</p>
 <p>$\beta\Delta=\frac{0.05}{0.0259}=1.93$, $e^{-1.93}=0.145$. Excited fraction $=\frac{0.145}{1.145}=12.7\%$. $\langle E\rangle=0.127\times0.05=6.3$ meV. Check with the formula: $\frac{\Delta}{e^{\beta\Delta}+1}=\frac{0.05}{6.9+1}=6.3$ meV. ✓</p></div>

@@ -16,6 +16,7 @@ $$\Delta U=Q-W,$$
 
 <h3>3. Ideal gases and their processes</h3>
 <p>For a dilute gas, $PV=nRT$. The four standard processes are easy to analyse with the first law. In an <b>isochoric</b> process (constant volume) no work is done, so all heat goes into internal energy. In an <b>isobaric</b> process (constant pressure), $W=P\Delta V$. In an <b>isothermal</b> process (constant temperature), $\Delta U=0$ for an ideal gas, so heat in equals work out, $W=nRT\ln\frac{V_2}{V_1}$. In an <b>adiabatic</b> process (no heat exchange, e.g. very fast) the gas does work at the expense of its internal energy, so it cools as it expands, following $PV^\gamma=$ constant. Rising air expands adiabatically and cools, which is why mountains are cold and clouds form; a bicycle pump heats up because compression is nearly adiabatic.</p>
+<!--fig-->
 
 <h3>4. Entropy: counting arrangements</h3>
 <p>Here is the answer to the ice cube puzzle. Describe a system by what you can measure, its <b>macrostate</b> (temperature, pressure, volume), and count the number $\Omega$ of microscopic arrangements of molecules consistent with it. Boltzmann's <b>entropy</b> is</p>
@@ -27,6 +28,7 @@ $$S=k_B\ln\Omega.$$
 <p>A heat engine takes heat $Q_H$ from a hot source at $T_H$, does work $W$, and dumps heat $Q_C$ into a cold sink at $T_C$. Why must it dump any heat at all? Taking $Q_H$ from the hot source lowers its entropy by $\frac{Q_H}{T_H}$. Work carries no entropy. So to avoid a net decrease, the engine must give the cold sink at least as much entropy: $\frac{Q_C}{T_C}\ge\frac{Q_H}{T_H}$. Because $T_C$ is lower, a smaller amount of heat does it, but not zero. The best possible efficiency is when equality holds:</p>
 $$\eta_{\max}=\frac W{Q_H}=1-\frac{Q_C}{Q_H}=1-\frac{T_C}{T_H}.$$
 <p>This is the <b>Carnot limit</b>. A power plant with steam at 800 K and a cooling river at 300 K cannot exceed 62.5%; real ones get about 40%. The only ways to improve are a hotter source or a colder sink, which is why engineers push turbine temperatures as high as materials allow.</p>
+<!--fig-->
 <p>Run the cycle backwards and you have a <b>refrigerator</b> or <b>heat pump</b>: work moves heat from cold to hot. A heat pump delivering heat at $T_H$ can move several joules of heat for each joule of electricity: the ideal coefficient of performance is $\frac{T_H}{T_H-T_C}$, about 10 for heating a house at 20 °C from 0 °C air. Real ones manage 3 to 4, which is why they beat electric heaters, which deliver exactly 1.</p>
 
 <h3>6. Free energy: the chemist's version</h3>

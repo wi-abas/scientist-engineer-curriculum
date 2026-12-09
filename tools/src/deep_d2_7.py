@@ -27,6 +27,7 @@ $$\frac{GMm}{r^2}=\frac{mv^2}r\quad\Rightarrow\quad v=\sqrt{\frac{GM}r}.$$
 <li><b>The square of the period is proportional to the cube of the orbit's size:</b> $T^2=\frac{4\pi^2}{GM}a^3$, with $a$ the semi-major axis (half the long axis of the ellipse). For a circle this follows directly: $T=\frac{2\pi r}v$, and substituting $v=\sqrt{GM/r}$ gives $T^2=\frac{4\pi^2r^3}{GM}$.</li>
 </ul>
 <p>The third law is how we <b>weigh things in the sky</b>. Measure the size and period of any orbit and you know the mass of the body at the centre. That is how we know the mass of the Sun, of stars that host exoplanets, and of the black hole at the centre of our galaxy, about 4 million solar masses, found by tracking stars orbiting an invisible object.</p>
+<!--fig-->
 
 <h3>4. Orbital energy: bound or free</h3>
 <p>The energy per unit mass of an orbiting body is</p>
@@ -40,6 +41,7 @@ $$\varepsilon=\frac{v^2}2-\frac{GM}r=-\frac{GM}{2a}.$$
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: the geostationary orbit</b><p>At what altitude does a satellite orbit once per sidereal day (23.93 h), so it hovers over one spot?</p>
 <p>$r^3=\frac{GM_ET^2}{4\pi^2}=\frac{(3.986\times10^{14})(86{,}164)^2}{39.48}=7.50\times10^{22}$ m³, so $r=42{,}164$ km. Subtracting Earth's radius: altitude $\approx35{,}786$ km. Every geostationary communications and weather satellite is at this height, above the equator.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: weighing the Earth with the Moon</b><p>The Moon orbits at 384,000 km with period 27.3 days. Estimate Earth's mass.</p>
 <p>$M=\frac{4\pi^2r^3}{GT^2}$. $r^3=5.66\times10^{25}$ m³, $T=2.36\times10^6$ s, $T^2=5.56\times10^{12}$ s². $M=\frac{39.48\times5.66\times10^{25}}{6.674\times10^{-11}\times5.56\times10^{12}}\approx6.0\times10^{24}$ kg ✓.</p></div>

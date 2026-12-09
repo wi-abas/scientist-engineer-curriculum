@@ -30,6 +30,7 @@ $$P+\tfrac12\rho v^2+\rho gh=\text{constant along a streamline}.$$
 <p>Real fluids stick to walls and drag on themselves. In a pipe with smooth (laminar) flow, the fluid at the wall is at rest and the centre moves fastest, giving a parabolic velocity profile. Working out the forces gives <b>Poiseuille's law</b> for the flow rate:</p>
 $$Q=\frac{\pi r^4\,\Delta P}{8\mu L}.$$
 <p>The fourth power of the radius is dramatic. One factor of $r^2$ comes from the area; another $r^2$ because a wider pipe has fluid further from the walls, which moves faster. Narrow an artery's radius by 20% and the flow at the same pressure falls to $0.8^4=41\%$. Small changes in blood vessel radius are how the body controls blood flow to each organ, and why plaque build-up is so serious.</p>
+<!--fig-->
 
 <h3>6. The Reynolds number in practice</h3>
 <p>At <b>low Reynolds number</b> ($Re\ll1$), viscosity dominates completely. Flow is smooth and reversible, and there is no coasting: stop pushing and you stop instantly. That is the world of bacteria, sperm, cells and microfluidic chips, where mixing is very slow because there is no turbulence. At <b>high Reynolds number</b>, inertia dominates, and above about 2300 flow in a pipe becomes <b>turbulent</b>: chaotic eddies at many scales, much more drag and much faster mixing. Two flows with the same Reynolds number behave the same way, which is why engineers can test small models in wind tunnels and water channels, adjusting speed to match the full-size $Re$.</p>
@@ -43,6 +44,7 @@ $$\rho\left(\frac{\partial\mathbf v}{\partial t}+\mathbf v\cdot\nabla\mathbf v\r
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: a narrowing pipe</b><p>Water flows at 2 m/s through a 4 cm diameter pipe that narrows to 2 cm. Find the speed and the pressure drop in the narrow section.</p>
 <p>The area falls by a factor of 4, so $v_2=8$ m/s. Bernoulli (same height): $\Delta P=\frac12\rho(v_2^2-v_1^2)=\frac12(1000)(64-4)=30$ kPa, about 0.3 atm lower in the narrow part.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: the bacterium</b><p>Find the Reynolds number for a bacterium 1 µm long swimming at 30 µm/s in water ($\mu=10^{-3}$ Pa·s).</p>
 <p>$Re=\frac{1000\times3\times10^{-5}\times10^{-6}}{10^{-3}}=3\times10^{-5}$. Viscosity outweighs inertia by a factor of 30,000. For a human, swimming at that Reynolds number would be like swimming in thick honey.</p></div>

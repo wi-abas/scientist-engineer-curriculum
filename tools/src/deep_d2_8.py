@@ -26,6 +26,7 @@ $$U(x)\approx U(x_0)+U'(x_0)(x-x_0)+\tfrac12U''(x_0)(x-x_0)^2+\cdots$$
 <p>A pendulum of length $\ell$ at angle $\theta$ feels a restoring force $-mg\sin\theta$ along its arc. That's not exactly proportional to the displacement $\ell\theta$, but for small angles $\sin\theta\approx\theta$ (in radians), which gives $\ddot\theta=-\frac g\ell\theta$: simple harmonic motion with</p>
 $$T=2\pi\sqrt{\frac\ell g}.$$
 <p>The mass cancels (heavier bobs feel more gravity but are equally harder to accelerate). A pendulum about 1 m long ticks once per second each way. At large amplitudes $\sin\theta&lt;\theta$, the restoring force is a little weaker than the linear law, and the period grows: about 4% longer at $45^\circ$. Galileo's observation holds only for small swings, which is why precision pendulum clocks keep the swing small.</p>
+<!--fig-->
 
 <h3>5. Damping: oscillations die away</h3>
 <p>Real oscillators lose energy to friction and air resistance. A force proportional to velocity, $-c\dot x$, gives</p>
@@ -36,6 +37,7 @@ $$\ddot x+2\zeta\omega_0\dot x+\omega_0^2x=0,$$
 
 <h3>6. Driving and resonance</h3>
 <p>Now push the oscillator periodically, with force $F_0\cos\omega t$. After the initial transients die out, it oscillates at the <em>driving</em> frequency $\omega$, with an amplitude that depends on how close $\omega$ is to $\omega_0$. Far below $\omega_0$, it just follows the force. Far above, it can't keep up and barely moves. Near $\omega_0$, each push arrives at just the right moment to add energy, like pushing a child on a swing, and the amplitude builds up until damping removes energy as fast as the driving adds it. At resonance the amplitude is about $Q$ times what the same force would produce if applied steadily. A high-$Q$ system responds hugely but only in a narrow band of frequencies (of width about $\frac{\omega_0}Q$).</p>
+<!--fig-->
 <p>Resonance is used deliberately in radio tuners, MRI machines, musical instruments and atomic clocks. It is avoided carefully in bridges, aircraft wings, engine mounts and buildings near earthquake faults, where a structure's natural frequency matching a periodic force can be catastrophic.</p>
 
 <h3>7. Coupled oscillators and normal modes</h3>
