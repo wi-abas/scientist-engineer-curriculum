@@ -495,4 +495,28 @@ def _d8_11_rank():
 
 F['d8-11'] = [F['d8-11'], _d8_11_mod(), _d8_11_rank()]
 
+
+# ---- d8-12 gene regulatory networks
+_hill = lambda x, n: 20 * x ** n / (1 + x ** n)
+_d8_12_hill = plot([(lambda x: _hill(x, 2), 'n = 2', 'a', 2.6), (lambda x: _hill(x, 4), 'n = 4', 'w', 1.35)],
+                   'Steady-state level of the target, Y* = (β/γ)·Xⁿ/(Kⁿ + Xⁿ), with β/γ = 20 and K = 1. Y* is half its maximum at X = K and saturates beyond about 3K; a larger Hill exponent n turns the same edge into a sharper switch.',
+                   (0, 4), (0, 23), 'regulator level X (units of K)', 'target level Y*', H=280,
+                   hlines=[(20, 'maximum β/γ = 20')], vlines=[1], notes=[(1.06, 6, 'X = K: half of maximum')],
+                   pts=[(0.3, _hill(0.3, 2), 'a', '1.7'), (1, 10, 'a', '10'), (3, 18, 'a', '18'), (0.5, _hill(0.5, 4), 'w', '1.2'), (2, _hill(2, 4), 'w', '18.8')])
+
+
+def _d8_12_conf():
+    o = '<circle cx="320" cy="40" r="24" class="a"/>' + T(320, 45, 'X', 't h', 'middle')
+    o += '<circle cx="180" cy="150" r="24" class="b"/>' + T(180, 155, 'Y', 't h', 'middle')
+    o += '<circle cx="460" cy="150" r="24" class="b"/>' + T(460, 155, 'Z', 't h', 'middle')
+    o += L_(302, 56, 200, 134, 'al', 'AARROW') + L_(338, 56, 440, 134, 'al', 'AARROW')
+    o += T(230, 84, 'Y = X + ε₁', 'm', 'end') + T(410, 84, 'Z = X + ε₂', 'm')
+    o += f'<line x1="206" y1="150" x2="434" y2="150" class="w" style="stroke-dasharray:6 5"/>'
+    o += T(320, 142, 'correlation 1/1.5 = 0.67', 'm', 'middle') + T(320, 170, 'partial correlation given X = 0', 'm', 'middle')
+    o += T(320, 200, 'no Y–Z edge exists: X drives both', 't h', 'middle')
+    return raw(o, 640, 210, 'A shared regulator makes two unrelated targets correlate. With Var(X) = 1 and noise variance 0.5 each, Y and Z correlate at 0.67, but once X is accounted for nothing is left between them.')
+
+
+F['d8-12'] = [F['d8-12'], _d8_12_hill, _d8_12_conf()]
+
 # ==== END
