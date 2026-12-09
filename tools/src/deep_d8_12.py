@@ -12,6 +12,7 @@ add('d8-12', 'Advanced', r'''
 $$\frac{dY}{dt}=\beta\,\frac{X^n}{K^n+X^n}-\gamma Y.$$
 <p>The fraction $X^n/(K^n+X^n)$ is a <b>Hill function</b>: it rises from 0 to 1 as X increases, reaching one half at $X=K$. The exponent $n$ (cooperativity, often from several X molecules binding together) sets how switch-like the response is. $\beta$ is the maximal production rate and $\gamma$ the degradation rate. At steady state $dY/dt=0$, so $Y^*=\frac\beta\gamma\cdot\frac{X^n}{K^n+X^n}$.</p>
 <p>Put in numbers: $\beta=10$, $\gamma=0.5$, $K=1$, $n=2$. At $X=0.3$, $Y^*=20\times0.09/1.09\approx1.7$; at $X=1$, $Y^*=10$; at $X=3$, $Y^*=18$. A tenfold change in X from 0.3 to 3 gives roughly a tenfold change in Y, but the response saturates: beyond about $3K$, more X adds little. With $n=4$, the same curve becomes a sharper switch: $Y^*=1.2$ at $X=0.5$ and $18.8$ at $X=2$. This non-linearity is one reason correlations between regulator and target can be weak even when the edge is real.</p>
+<!--fig-->
 
 <h3>2. Small circuits with characteristic behaviour</h3>
 <p>Networks are built from recurring <b>motifs</b> (small wiring patterns), each with a typical behaviour:</p>
@@ -30,6 +31,7 @@ $$\frac{dY}{dt}=\beta\,\frac{X^n}{K^n+X^n}-\gamma Y.$$
 
 <h3>4. Why correlation misleads: a worked example</h3>
 <p>Suppose factor X activates both Y and Z, and Y and Z have nothing to do with each other. Model it as $Y=X+\epsilon_1$ and $Z=X+\epsilon_2$, where X varies across cells with variance 1 and each $\epsilon$ is independent noise with variance 0.5. Then $\text{Cov}(Y,Z)=\text{Var}(X)=1$, and each of Y and Z has variance 1.5, so their correlation is $1/1.5=0.67$. A correlation network would draw a strong Y–Z edge that does not exist.</p>
+<!--fig-->
 <p>The cure is to ask whether Y and Z are still related once X is accounted for. Their <b>partial correlation</b> given X is the correlation between what is left of each after removing X's contribution, here $\epsilon_1$ and $\epsilon_2$, which is 0. Methods that look for direct dependencies (regression of each gene on all candidate regulators, or the ARACNe method that removes the weakest edge of every triangle) exploit exactly this. But they can only adjust for regulators that were measured, and they still cannot tell direction: correlation between X and Y is symmetric, so "X regulates Y" and "Y regulates X" look the same without extra information, such as knowing which gene is a transcription factor, timing, or perturbations.</p>
 
 <h3>5. Inference methods, and the logic of each</h3>

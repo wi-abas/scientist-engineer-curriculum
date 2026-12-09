@@ -23,6 +23,7 @@ add('d8-11', 'Advanced', r'''
 $$Q=\sum_c\left[\frac{e_c}{m}-\gamma\left(\frac{d_c}{2m}\right)^2\right],$$
 <p>where $m$ is the total number of edges, $e_c$ the edges inside community $c$, $d_c$ the sum of degrees of its nodes, and $\gamma$ the <b>resolution</b> (1 by default). The first term is the fraction of edges that fall inside; the second is the fraction expected by chance.</p>
 <p>Take two triangles joined by one bridge edge: 6 nodes, $m=7$. Split into the two triangles: each contains 3 edges, and its degrees are 2, 2 and 3 (the bridge node), summing to 7. So $Q=2\times\left[\frac37-\left(\frac7{14}\right)^2\right]=2\times(0.429-0.25)=0.357$. Putting everything in one community gives $Q=1-1=0$. Moving one node of a triangle into a community of its own drops $Q$ to 0.19. The two triangles win, as intuition says.</p>
+<!--fig-->
 <p>The <b>Leiden</b> algorithm (an improved version of Louvain) searches for a high-modularity split efficiently: it moves single nodes between communities when that raises $Q$, refines communities so they stay well connected, then merges each community into one node and repeats. Raising $\gamma$ increases the penalty for large communities, so higher resolution gives more, smaller clusters. At $\gamma=2$ the two-triangle split scores $2\times(0.429-0.5)=-0.14$, still the best this tiny graph allows; but in a large graph, where big communities contain tighter sub-groups, the doubled penalty on big communities makes splitting them pay off.</p>
 
 <h3>3. How many clusters? There is no single answer</h3>
@@ -31,6 +32,7 @@ $$Q=\sum_c\left[\frac{e_c}{m}-\gamma\left(\frac{d_c}{2m}\right)^2\right],$$
 
 <h3>4. Marker genes: a rank test, by hand</h3>
 <p>To name a cluster, find genes that are higher in it than in all other cells. The default test in many tools is the <b>Wilcoxon rank-sum test</b>, which uses ranks rather than raw values, so it is not thrown off by a few extreme counts. Example: a gene's normalised expression in cluster A is 5, 7, 8 and in the rest 1, 2, 3, 6. Rank all seven values from smallest: 1, 2, 3 get ranks 1–3; 5 is rank 4; 6 rank 5; 7 rank 6; 8 rank 7. Cluster A's rank sum is $4+6+7=17$. Subtract the smallest possible rank sum for 3 values ($1+2+3=6$) to get $U=11$. The maximum possible is $3\times4=12$, reached if every A value beats every other value.</p>
+<!--fig-->
 <p>So $U/12=0.92$ is the probability that a random A cell has higher expression than a random other cell, known as the <b>AUC</b> (area under the receiver operating characteristic curve). An AUC near 1 means a clean marker; 0.5 means no difference. Good markers are both <b>specific</b> (rarely expressed elsewhere) and <b>sensitive</b> (expressed in most cells of the cluster). A <b>dot plot</b> shows both at a glance: dot size is the fraction of cells expressing the gene, colour the average level.</p>
 
 <h3>5. Naming clusters</h3>

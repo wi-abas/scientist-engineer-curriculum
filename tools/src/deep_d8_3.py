@@ -28,6 +28,7 @@ add('d8-3', 'Foundation', r'''
 <p>Why are long ORFs evidence of a real gene? Count. In random sequence, each codon is a stop with probability $3/64$ (3 of the 64 possible triplets). The chance that 100 codons in a row contain no stop is</p>
 $$\left(\tfrac{61}{64}\right)^{100}\approx0.008.$$
 <p>So a random frame rarely runs 300 bases without a stop; stops appear on average every $64/3\approx21$ codons. An ORF of 300 codons is overwhelmingly unlikely by chance, which is why bacterial gene finders (such as Prodigal) begin by looking for long ORFs, then refine with start-site signals like the ribosome binding site. In eukaryotes, genes are split by <b>introns</b> (stretches removed from the RNA before translation), so the coding sequence is broken into pieces in the genome and gene finding needs statistical models of exon and intron structure, plus evidence from RNA and protein data.</p>
+<!--fig-->
 
 <h3>4. Motifs and why a single string is not enough</h3>
 <p>A <b>motif</b> is a short pattern with a function: a site where a transcription factor (a protein that switches genes on or off) binds, a splice site, a protein domain. Real binding sites are fuzzy. Here are four sites for one hypothetical factor:</p>
@@ -48,6 +49,7 @@ $$\left(\tfrac{61}{64}\right)^{100}\approx0.008.$$
 $$w_{ib}=\log_2\frac{p_{ib}}{0.25}.$$
 <p>A count of 0 gives $\log_2(0.125/0.25)=-1$; 1 gives 0; 3 gives $+1$; 4 gives $\log_2 2.5=1.32$. The result is the <b>position weight matrix</b> (PWM). Step three: because positions are treated as independent, the probability of a whole site is the product of per-position probabilities, and the log of a product is a sum. So a candidate's score is just the sum of its letters' weights.</p>
 <p>Score TATAAT: $1+1.32+1+1+1.32+1.32=6.97$. Score TAGAAT: position 3 has G (weight $-1$ instead of $+1$), so $4.97$. Score GCGCGC: G at position 1 is 0, and C, G, C, G, C at positions 2 to 6 each score $-1$, total $-5$. A positive score means the motif explains the string better than background; scanning a genome means sliding this window along both strands and reporting high scorers. Sequence <b>logos</b> draw the same matrix as stacked letters whose heights show how informative each position is. Discovery tools such as MEME find PWMs from sets of sequences; scanners such as FIMO apply them; databases such as JASPAR store them for hundreds of transcription factors.</p>
+<!--fig-->
 
 <h3>6. Is a pattern significant? Expected counts</h3>
 <p>Every search must ask: how often would this turn up by chance? For a specific 6-letter word in random DNA with equal base frequencies, each position matches with probability $1/4$, so a given window matches with probability $4^{-6}=1/4096$. The human genome has about $3.1\times10^9$ positions per strand, so a fixed 6-mer appears roughly $3.1\times10^9/4096\approx760{,}000$ times on one strand. Finding your motif near a gene therefore proves nothing by itself.</p>
