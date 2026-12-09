@@ -39,6 +39,7 @@ $$V(t)=V_0\left(1-e^{-t/RC}\right).$$
 <h3>6. AC circuits and filters</h3>
 <p>For sinusoidal signals there is a shortcut. Represent each signal by a complex number (engineers write $j=\sqrt{-1}$), and each component by an <b>impedance</b>: $Z_R=R$, $Z_C=\frac1{j\omega C}$, $Z_L=j\omega L$. Then Ohm's and Kirchhoff's laws work unchanged with complex numbers, and differential equations become algebra. The impedances show at a glance how components behave. A capacitor's impedance is huge at low frequency and small at high frequency: it blocks DC and passes fast signals. An inductor does the opposite.</p>
 <p>So a resistor and capacitor make a <b>filter</b>. In a low-pass filter the output is taken across the capacitor. Slow signals pass, while fast ones are shorted away. The crossover is the <b>cutoff frequency</b> $f_c=\frac1{2\pi RC}$. Filters remove noise from sensor signals, separate bass from treble in loudspeakers, and prevent aliasing before digitisation.</p>
+<!--fig-->
 
 <h3>7. The neuron as a circuit</h3>
 <p>In 1952 Hodgkin and Huxley modelled the membrane of a nerve cell as a circuit. The lipid membrane is a capacitor. Ion channels for sodium and potassium are resistors whose conductance depends on the voltage. Ion concentration differences are batteries. Their equations reproduced the shape and speed of the nerve impulse (the action potential) and won the 1963 Nobel Prize. Computational neuroscience still builds on this circuit picture.</p>
@@ -46,6 +47,7 @@ $$V(t)=V_0\left(1-e^{-t/RC}\right).$$
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: a mixed network</b><p>A 100 Ω resistor is in series with two 200 Ω resistors in parallel, across 12 V. Find the total current and the voltage across the parallel pair.</p>
 <p>Parallel pair: $\frac1R=\frac1{200}+\frac1{200}$, so 100 Ω. Total 200 Ω; $I=\frac{12}{200}=60$ mA. The parallel pair has 100 Ω of the 200 Ω total, so half the voltage, 6 V, with 30 mA in each branch (KCL: 30 + 30 = 60 ✓).</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: designing a divider</b><p>Get 3.3 V from 5 V with a 10 kΩ top resistor.</p>
 <p>$3.3=5\frac{R_2}{10\text{k}+R_2}$, so $3.3(10\text{k}+R_2)=5R_2$, giving $R_2=\frac{33\text{k}}{1.7}\approx19.4$ kΩ. Using a standard 20 kΩ gives 3.33 V. (A divider is fine for a reference voltage, but drawing current from it changes the output; it isn't a power supply.)</p></div>

@@ -424,3 +424,85 @@ add('d2-12',
     plot([(lambda de: 100 / (1 + math.exp(de / _rt)), '', 'a')],
          'Boltzmann populations for a protein with an open state ΔE above its closed state, at 310 K (RT = 2.58 kJ/mol). Each extra RT of energy cost divides the open population by e: 5 kJ/mol leaves 12.6% open, 10 kJ/mol about 2%.',
          (0, 15), (0, 52), 'energy of open state above closed, ΔE (kJ/mol)', '% open', pts=[(0, 50, 'm', 'equal energies: 50%'), (5, 12.6, 'w', '5 kJ/mol: 12.6%'), (10, 2.0, 'w', '10 kJ/mol: 2%')]))
+
+# ---- circuit-drawing helpers
+def res(x1, y1, x2, y2, n=6, amp=7, frac=0.5):
+    """Wire from (x1,y1) to (x2,y2) with a zigzag resistor occupying the middle `frac` of it."""
+    dx, dy = x2 - x1, y2 - y1; ln = math.hypot(dx, dy); ux, uy = dx / ln, dy / ln; px, py = -uy, ux
+    a = (1 - frac) / 2 * ln; b = a + frac * ln
+    pts = [(x1, y1), (x1 + ux * a, y1 + uy * a)]
+    for i in range(1, 2 * n):
+        t = a + (b - a) * i / (2 * n); sgn = 1 if i % 2 else -1
+        pts.append((x1 + ux * t + px * amp * sgn, y1 + uy * t + py * amp * sgn))
+    pts += [(x1 + ux * b, y1 + uy * b), (x2, y2)]
+    return poly(pts, 'ln')
+
+
+def battery(x, y1, y2, lab=''):
+    """Vertical battery between y1 (top, +) and y2."""
+    m = (y1 + y2) / 2
+    s = L(x, y1, x, m - 6) + L(x, m + 6, x, y2) + L(x - 16, m - 6, x + 16, m - 6, 'ln') + L(x - 8, m + 6, x + 8, m + 6, 'ln')
+    s += f'<line x1="{x - 16}" y1="{m - 6}" x2="{x + 16}" y2="{m - 6}" class="ln" style="stroke-width:2.6"/>'
+    s += T(x + 22, m - 10, '+', 'm', 'start')
+    if lab: s += T(x - 22, m + 4, lab, 't h', 'end')
+    return s
+
+
+
+# ---- d2-13 electrostatics
+def _faraday():
+    s = ''
+    for y in (40, 80, 120, 160, 200):
+        if 60 < y < 180:
+            s += L(20, y, 228, y, 'al', 'AARROW') + L(412, y, 620, y, 'al', 'AARROW')
+        else:
+            s += L(20, y, 620, y, 'al', 'AARROW')
+    s += '<rect x="230" y="60" width="180" height="120" rx="6" class="b" style="stroke-width:3"/>'
+    for y in (80, 120, 160):
+        s += T(244, y + 5, '−', 't h') + T(396, y + 5, '+', 't h')
+    s += T(320, 116, 'E = 0 inside', 't h') + T(320, 134, 'charges on the surface', 'm') + T(320, 148, 'cancel the outside field', 'm')
+    s += T(320, 228, 'uniform external field →', 'm')
+    return raw(s, 640, 236, 'A metal box in an outside field. Free electrons drift to the left face until their charge, with the + left behind on the right face, exactly cancels the field inside. Field lines end on the − charges and restart from the + charges: a Faraday cage.')
+
+def _membrane():
+    f = lambda x: -70 if x < 0 else (0 if x > 5 else -70 + 14 * x)
+    return plot([(f, '', 'a')], 'Potential across a cell membrane. The −70 mV resting potential drops across only 5 nm of lipid, so the field, the slope of this graph (E = −dV/dx), is 0.070 V ÷ 5 × 10⁻⁹ m ≈ 1.4 × 10⁷ V/m: stronger than the field that triggers lightning.',
+                (-10, 15), (-85, 15), 'position across the membrane (nm)', 'potential (mV)', vlines=[(0, ''), (5, '')],
+                notes=[(-5, -60, 'inside the cell', 'middle'), (10, 5, 'outside', 'middle'), (2.5, 8, 'lipid', 'middle'), (5.6, -40, 'steep slope = strong field', 'start')])
+
+add('d2-13', _faraday(), _membrane())
+
+# ---- d2-14 circuits
+def _drift():
+    s = ''
+    import random
+    rnd = random.Random(4)
+    for i in range(6):
+        for j in range(3):
+            s += f'<circle cx="{80 + i * 95}" cy="{50 + j * 60}" r="13" class="b"/>' + T(80 + i * 95, 55 + j * 60, '+', 'm')
+    pts = [(40, 140)]; x, y = 40, 140
+    for k in range(14):
+        x += 22 + rnd.random() * 30; y = 90 + rnd.random() * 100; pts.append((x, y))
+    s += poly(pts, 'w') + f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="5" class="wf"/>' + f'<circle cx="40" cy="140" r="5" class="wf"/>'
+    s += L(40, 225, pts[-1][0], 225, 'al', 'AARROW') + T((40 + pts[-1][0]) / 2, 218, 'net drift: slow and steady, proportional to E', 'm')
+    s += L(600, 20, 520, 20, 'ln', 'ARROW') + T(605, 24, 'field E', 'm', 'start')
+    return raw(s, 640, 236, 'Why Ohm\'s law holds. The field pushes an electron (left to right here, since it is negative and the field points left), but it keeps bouncing off vibrating ions and losing its extra speed. The result is a slow average drift proportional to the field, so current is proportional to voltage, and the collisions turn energy into heat.')
+
+def _ex1():
+    s = battery(80, 60, 220, '12 V') + L(80, 60, 190, 60) + res(190, 60, 330, 60) + L(330, 60, 520, 60) + L(80, 220, 520, 220)
+    s += res(400, 60, 400, 220) + res(520, 60, 520, 220)
+    s += f'<circle cx="400" cy="60" r="4" class="mf"/><circle cx="400" cy="220" r="4" class="mf"/>'
+    s += T(260, 44, '100 Ω: 6 V', 't h') + T(388, 145, '200 Ω', 't', 'end') + T(534, 145, '200 Ω', 't', 'start')
+    s += L(120, 76, 170, 76, 'al', 'AARROW') + T(145, 94, '60 mA', 'm')
+    s += L(412, 68, 412, 94, 'al', 'AARROW') + T(418, 86, '30 mA', 'm', 'start') + L(532, 68, 532, 94, 'al', 'AARROW') + T(538, 86, '30 mA', 'm', 'start')
+    s += T(460, 250, 'parallel pair = 100 Ω, so it takes 6 V', 'm')
+    s += T(260, 250, 'total 200 Ω → I = 12 / 200 = 60 mA', 'm')
+    return raw(s, 640, 262, 'Example 1 as a circuit. The two 200 Ω branches in parallel act as 100 Ω, so the 12 V splits evenly: 6 V across the series resistor and 6 V across the pair. At the junction 60 mA splits into 30 + 30 mA (Kirchhoff\'s current law).')
+
+F['d2-14'] = _drift()
+add('d2-14',
+    plot([(lambda lf: 1 / math.sqrt(1 + (10 ** lf / 1591.5) ** 2), '', 'a')],
+         'Response of the RC low-pass filter in Example 3 (R = 1 kΩ, C = 100 nF). Below the cutoff f_c = 1/(2πRC) = 1.59 kHz signals pass almost untouched; at f_c the amplitude is 1/√2 (−3 dB); far above it falls tenfold per decade of frequency.',
+         (1, 6), (0, 1.1), 'frequency', 'output / input amplitude', xticks=[(1, '10 Hz'), (2, '100 Hz'), (3, '1 kHz'), (4, '10 kHz'), (5, '100 kHz'), (6, '1 MHz')],
+         pts=[(math.log10(1591.5), 0.707, 'w', 'f_c = 1.59 kHz: 0.71')], vlines=[math.log10(1591.5)]),
+    _ex1())

@@ -22,6 +22,7 @@ $$F=k\frac{q_1q_2}{r^2},\qquad k=\frac1{4\pi\varepsilon_0}=8.99\times10^9\ \text
 $$\oint\mathbf E\cdot d\mathbf A=\frac{Q_{\text{enc}}}{\varepsilon_0}.$$
 <p>(For a point charge: $E\cdot4\pi r^2=\frac q{\varepsilon_0}$ gives back Coulomb's law.) For symmetric arrangements it gives fields in one line. Near a large flat sheet with charge $\sigma$ per square metre, the field is uniform, $E=\frac\sigma{2\varepsilon_0}$, not weakening with distance. Between two oppositely charged plates, $E=\frac\sigma{\varepsilon_0}$.</p>
 <p><b>Inside a conductor, $E=0$</b> (in equilibrium). Why: if there were a field, the free electrons would move, and they keep moving until their rearrangement cancels the field. So any excess charge sits on the surface, and a closed metal box shields its interior from outside fields: a <b>Faraday cage</b>. That's why you're safe in a car struck by lightning and why your phone loses signal in a lift.</p>
+<!--fig-->
 
 <h3>5. Potential and voltage</h3>
 <p>The electric force is conservative (like gravity), so there is a potential energy. The <b>electric potential</b> $V$ is potential energy per unit charge, measured in volts (1 V = 1 J/C). Moving a charge $q$ through a potential difference $\Delta V$ changes its energy by $q\Delta V$. The field points "downhill" in potential, $\mathbf E=-\nabla V$, just as force points downhill on a potential energy curve; between parallel plates, $E=\frac Vd$. For a point charge, $V=\frac{kq}r$.</p>
@@ -33,6 +34,7 @@ $$\oint\mathbf E\cdot d\mathbf A=\frac{Q_{\text{enc}}}{\varepsilon_0}.$$
 
 <h3>7. Electrostatics in living cells</h3>
 <p>A cell membrane is a capacitor: two conducting salt solutions separated by a 5 nm insulating layer of lipid, with a capacitance of about 1 µF per cm². Ion pumps maintain a resting potential of about −70 mV across it (inside negative). That small voltage across a tiny thickness gives a field of about $10^7$ V/m, stronger than the field that makes lightning in air. Nerve signals are rapid changes in this potential, and the opening and closing of membrane channels is controlled by this field.</p>
+<!--fig-->
 
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: Coulomb's law</b><p>Find the force between two 1 µC charges 10 cm apart.</p>
