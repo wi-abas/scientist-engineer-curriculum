@@ -25,6 +25,7 @@ $$\frac{3+4i}{1-2i}=\frac{(3+4i)(1+2i)}{(1-2i)(1+2i)}=\frac{3+6i+4i-8}{1+4}=\fra
 
 <h3>3. Why multiplying rotates</h3>
 <p>Start with $i$. Multiply $3+2i$ by $i$: $(3+2i)i=3i+2i^2=-2+3i$. The point $(3,2)$ went to $(-2,3)$: that is a rotation by $90^\circ$ anticlockwise, with the length unchanged. Multiply by $i$ again and you rotate another $90^\circ$ to $(-3,-2)=-(3+2i)$. Two quarter turns make a half turn, which is multiplication by $-1$. So $i^2=-1$ is no longer mysterious: <b>$i$ is a quarter turn</b>, and doing it twice reverses direction.</p>
+<!--fig-->
 <p>In general, multiply two numbers in polar form and use the trigonometric addition formulas:</p>
 $$r_1(\cos\alpha+i\sin\alpha)\cdot r_2(\cos\beta+i\sin\beta)=r_1r_2\big[(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\big]$$
 $$=r_1r_2\big[\cos(\alpha+\beta)+i\sin(\alpha+\beta)\big].$$
@@ -65,6 +66,7 @@ $$e^{i\theta}=1+i\theta-\frac{\theta^2}{2!}-i\frac{\theta^3}{3!}+\frac{\theta^4}
 
 <div class="ex"><b>Example 3: roots of a complex number</b><p>Find all cube roots of $8i$.</p>
 <p>$8i=8e^{i\pi/2}$ (length 8, pointing straight up). A cube root has length $\sqrt[3]8=2$ and angle $\frac{\pi/2+2\pi k}3$: $\frac\pi6$, $\frac{5\pi}6$, $\frac{3\pi}2$. So the roots are $2e^{i\pi/6}=\sqrt3+i$, $2e^{i5\pi/6}=-\sqrt3+i$ and $2e^{i3\pi/2}=-2i$. Check the last: $(-2i)^3=-8i^3=-8(-i)=8i$ ✓.</p></div>
+<!--fig-->
 
 <h2>Common mistakes</h2>
 <div class="callout warn">

@@ -485,4 +485,181 @@ F['d1-7'] = [plot([(lambda x: 100 + 10 * x, 'linear: +10 per step', 'm', 22), (l
                   (0, 8), (0.1, 40), 'time t (h)', 'cells, thousands (log scale)', logy=True, pts=[(2, 0.5, 'w'), (5, 4, 'w')], notes=[(2.15, 0.33, '500 at t = 2 h'), (5.15, 2.7, '4000 at t = 5 h'), (6.3, 25, 'N(t) = 125 · 2ᵗ', 'end')],
                   yticks=[0.1, 1, 10])]
 F['d1-7'] = [F['d1-7'][i] for i in (0, 1, 3, 2)]
+
+# ---- d1-8
+def _cplane(ox, oy, s, ext, lab=True):
+    sx, sy = eqmap(ox, oy, s); b = ''
+    for k in range(-ext, ext + 1):
+        b += ln(sx(k), sy(-ext), sx(k), sy(ext), 'gr') + ln(sx(-ext), sy(k), sx(ext), sy(k), 'gr')
+    b += ln(sx(-ext), sy(0), sx(ext), sy(0), 'ln') + ln(sx(0), sy(-ext), sx(0), sy(ext), 'ln')
+    if lab: b += txt(sx(ext) - 2, sy(0) + 14, 'Re', 'm', 'end') + txt(sx(0) + 6, sy(ext) + 12, 'Im', 'm', 'start')
+    return sx, sy, b
+
+
+def _d18_add():
+    sx, sy, s = _cplane(200, 145, 26, 5)
+    s += ln(sx(0), sy(0), sx(2), sy(3), 'al', 'AARROW') + ln(sx(0), sy(0), sx(1), sy(-4), 'w', 'AARROW')
+    s += ln(sx(2), sy(3), sx(3), sy(-1), 'dash') + ln(sx(1), sy(-4), sx(3), sy(-1), 'dash')
+    s += ln(sx(0), sy(0), sx(3), sy(-1), 'id', 'ARROW')
+    s += txt(sx(2) + 6, sy(3) - 4, '2 + 3i', 'lbl la', 'start') + txt(sx(1) + 6, sy(-4) + 4, '1 − 4i', 'lbl lw', 'start') + txt(sx(3) + 8, sy(-1) + 4, 'sum 3 − i', 't h', 'start')
+    s += txt(380, 70, 'Plot a + bi at the point (a, b).', 't', 'start') + txt(380, 92, 'Adding complex numbers adds', 'm', 'start') + txt(380, 108, 'the arrows head to tail,', 'm', 'start') + txt(380, 124, 'like vectors.', 'm', 'start')
+    s += txt(380, 160, 'Modulus |z| = arrow length', 'm', 'start') + txt(380, 176, 'Argument = angle from the', 'm', 'start') + txt(380, 192, 'positive real axis', 'm', 'start')
+    return s
+
+
+def _d18_rot():
+    sx, sy, s = _cplane(200, 145, 26, 5)
+    P = [(3, 2), (-2, 3), (-3, -2), (2, -3)]; L = ['z = 3 + 2i', 'iz = −2 + 3i', 'i²z = −3 − 2i', 'i³z = 2 − 3i']
+    for k, (x, y) in enumerate(P):
+        s += ln(sx(0), sy(0), sx(x), sy(y), 'al' if k == 0 else 'ln', 'AARROW' if k == 0 else 'ARROW')
+        an = 'start' if x > 0 else 'end'
+        s += txt(sx(x) + (8 if x > 0 else -8), sy(y) + (-6 if y > 0 else 14), L[k], 't' if k else 't h', an)
+    for k in range(3):
+        a0 = math.degrees(math.atan2(P[k][1], P[k][0])); s += arc(sx(0), sy(0), 50 + 0 * k, a0 + 6, a0 + 84, 'w')
+    s += txt(400, 70, 'Multiplying by i turns every', 't', 'start') + txt(400, 90, 'arrow a quarter turn (90°)', 't', 'start') + txt(400, 110, 'anticlockwise, same length.', 't', 'start')
+    s += txt(400, 146, 'Two quarter turns = half turn', 'm', 'start') + txt(400, 162, '= multiplying by −1, so i² = −1.', 'm', 'start')
+    return s
+
+
+def _d18_roots():
+    sx, sy, s = _cplane(200, 135, 40, 3)
+    s += f'<circle cx="{sx(0)}" cy="{sy(0)}" r="{2 * 40}" class="dash" style="fill:none"/>'
+    s += ln(sx(0), sy(0), sx(0), sy(2.95), 'id', 'ARROW') + txt(sx(0) + 10, sy(2.35), '8i is this way (90°)', 'm', 'start')
+    R = [(math.sqrt(3), 1, '√3 + i  (30°)'), (-math.sqrt(3), 1, '−√3 + i  (150°)'), (0, -2, '−2i  (270°)')]
+    for x, y, l in R:
+        s += ln(sx(0), sy(0), sx(x), sy(y), 'al', 'AARROW') + dot(sx(x), sy(y))
+        s += txt(sx(x) + (8 if x >= 0 else -8), sy(y) + (-6 if y > 0 else 16), l, 't', 'start' if x >= 0 else 'end')
+    s += txt(400, 190, 'radius ∛8 = 2, angles 120° apart', 'm', 'start') + txt(400, 206, '(90° + 360°k) / 3 for k = 0, 1, 2', 'm', 'start')
+    return s
+
+
+F['d1-8'] = [raw(_d18_add(), 640, 290, 'The complex plane: 2 + 3i and 1 − 4i as arrows. Their sum 3 − i is the diagonal of the parallelogram they span.'),
+             raw(_d18_rot(), 640, 290, 'Multiplying 3 + 2i by i again and again: each step rotates the arrow by 90° and keeps its length. Four quarter turns bring it home, since i⁴ = 1.'),
+             raw(_d18_roots(), 640, 270, 'The three cube roots of 8i (worked example 3) sit on the circle of radius 2, equally spaced 120° apart. Cubing each one triples its angle to land on 90°, pointing at 8i.')]
+
+# ---- d1-9
+def _d19_gauss():
+    n = 6; k = 26; x0, y0 = 100, 30; s = ''
+    for i in range(1, n + 1):
+        for j in range(n + 1):
+            cls = 'a' if j < i else 'b'
+            s += rect(x0 + j * k, y0 + (i - 1) * k, k, k, cls)
+    s += txt(x0 - 8, y0 + 3.5 * k, 'n = 6 rows', 'm', 'end')
+    s += txt(x0 + 3.5 * k, y0 + n * k + 18, 'n + 1 = 7 columns', 'm')
+    s += txt(x0 + 1.6 * k, y0 + 5.6 * k, '1+2+…+6', 'lbl la') + txt(x0 + 5.4 * k, y0 + 0.65 * k, '6+5+…+1', 'm')
+    x = 330
+    s += txt(x, 60, 'Two copies of the staircase', 't', 'start') + txt(x, 80, '1 + 2 + … + 6 fill a 6 × 7 rectangle:', 't', 'start')
+    s += txt(x, 112, '2S = 6 × 7 = 42, so S = 21', 't h', 'start')
+    s += txt(x, 146, 'In general 2S = n(a₁ + aₙ):', 'm', 'start') + txt(x, 164, 'n terms times the first plus the last.', 'm', 'start')
+    s += txt(x, 188, 'Gauss: 1 + … + 100 = 50 × 101 = 5050', 'm', 'start')
+    return s
+
+
+def _d19_pizza():
+    x0, y0, W, H = 40, 14, 300, 220; s = ''; x, y, w, h = x0, y0, W, H; v = 0.5
+    for k in range(8):
+        if k % 2 == 0:
+            s += rect(x, y, w / 2, h, 'a' if k % 4 == 0 else 'ar'); lab = (x + w / 4, y + h / 2); w /= 2; x += w
+        else:
+            s += rect(x, y, w, h / 2, 'a' if k % 4 == 1 else 'ar') if False else rect(x, y, w, h / 2, 'ar' if k % 4 == 1 else 'a'); lab = (x + w / 2, y + h / 4); h /= 2; y += h
+        if k < 5: s += txt(lab[0], lab[1] + 5, f'1/{2 ** (k + 1)}', 't h' if k < 3 else 'm')
+    s += rect(x0, y0, W, H, 'frame')
+    s += txt(380, 50, 'Each piece is half of what is left.', 't', 'start')
+    s += txt(380, 80, 'partial sums:', 'm', 'start')
+    for i, (N, S) in enumerate([(1, '0.5'), (2, '0.75'), (3, '0.875'), (4, '0.9375'), (10, '0.99902')]):
+        s += txt(380, 100 + 18 * i, f'S{"₁₂₃₄"[i] if i < 4 else "₁₀"} = {S}', 't', 'start')
+    s += txt(380, 206, 'The pieces never overflow the', 'm', 'start') + txt(380, 222, 'square: the sum converges to 1.', 'm', 'start')
+    return s
+
+
+def _hs(N, p):
+    return sum(1 / k ** p for k in range(1, int(N) + 1))
+
+
+F['d1-9'] = [raw(_d19_gauss(), 640, 220, 'Gauss’s trick as a picture: the staircase 1 + 2 + … + 6 and a copy turned upside down fit together into a 6 × 7 rectangle, so the sum is half of 42.'),
+             raw(_d19_pizza(), 640, 245, 'The pizza series ½ + ¼ + ⅛ + … drawn as pieces of a unit square. However many pieces you add, they stay inside the square, and the gap left over halves at every step.'),
+             plot([(lambda N: _hs(N, 1), 'harmonic: 1 + ½ + ⅓ + …', 'w', 24), (lambda N: _hs(N, 2), '1 + ¼ + ⅑ + …', 'a', 12)],
+                  'Partial sums of two series whose terms both shrink to zero. The harmonic sum keeps creeping upward without limit (about ln N); the sum of 1/n² levels off at π²/6 ≈ 1.645.',
+                  (1, 40), (0, 4.6), 'number of terms N', 'partial sum', hlines=[(math.pi ** 2 / 6, 'π²/6 ≈ 1.645')], pts=[(40, _hs(40, 1), 'w')], notes=[(39.5, 3.75, 'still growing', 'end')]),
+             plot([(math.sin, 'sin x', 'i', -3.9), (lambda x: x, 'x', 'm', 1.6), (lambda x: x - x ** 3 / 6, 'x − x³/6', 'w', 2.9), (lambda x: x - x ** 3 / 6 + x ** 5 / 120, '+ x⁵/120', 'a', 3.95)],
+                  'Taylor polynomials of sin x. Each extra term hugs the curve over a wider range; near 0 even the first term, sin x ≈ x, is excellent. At x = 0.5 three terms give 0.479427 against the true 0.4794255.',
+                  (-4.5, 4.5), (-2, 2), 'x', 'y', pts=[(0.5, math.sin(0.5), 'a')], vlines=[math.pi, -math.pi])]
+
+# ---- d1-10
+def _d110_squeeze():
+    sx, sy = eqmap(60, 250, 220); x = 0.75; s = ''
+    s += arc(60, 250, 220, 0, 90, 'ln') + ln(40, 250, 300, 250, 'ln') + ln(60, 270, 60, 20, 'ln')
+    C, S, T = (sx(math.cos(x)), sy(math.sin(x))), (sx(1), sy(0)), (sx(1), sy(math.tan(x)))
+    s += poly([(60, 250), S, T], 'ar') + poly([(60, 250), S, T], 'frame')
+    s += '<path d="M60,250 L' + f'{S[0]:.1f},{S[1]:.1f} ' + ' '.join(f'L{sx(math.cos(t * x / 30)):.1f},{sy(math.sin(t * x / 30)):.1f}' for t in range(31)) + ' Z" class="a"/>'
+    s += poly([(60, 250), S, C], 'b')
+    s += ln(60, 250, *T, 'ln') + ln(*S, *T, 'al') + ln(C[0], C[1], C[0], 250, 'dash')
+    s += arc(60, 250, 40, 0, math.degrees(x), 'ln') + txt(106, 238, 'x', 'm', 'start')
+    s += txt(S[0] + 8, (S[1] + T[1]) / 2, 'tan x', 'lbl la', 'start') + txt(C[0] - 6, 200, 'sin x', 'm', 'end')
+    s += txt(S[0], 266, '1', 'm')
+    xx = 360
+    s += rect(xx, 50, 14, 14, 'b') + txt(xx + 22, 62, 'small triangle: ½ sin x', 't', 'start')
+    s += rect(xx, 80, 14, 14, 'a') + txt(xx + 22, 92, 'sector: ½ x', 't', 'start')
+    s += rect(xx, 110, 14, 14, 'ar') + txt(xx + 22, 122, 'big triangle: ½ tan x', 't', 'start')
+    s += txt(xx, 160, 'nested, so sin x ≤ x ≤ tan x', 't h', 'start') + txt(xx, 184, 'and cos x ≤ (sin x)/x ≤ 1', 't', 'start')
+    return s
+
+
+def _d110_breaks():
+    s = ''
+    for i, (title, sub) in enumerate([('hole', '(x² − 4)/(x − 2) at x = 2'), ('jump', '|x|/x at x = 0'), ('blow-up', '1/x at x = 0')]):
+        cx = 110 + i * 210; sx, sy = eqmap(cx, 110, 30)
+        s += ln(sx(-3), sy(0), sx(3), sy(0), 'gr') + ln(sx(0), sy(-3), sx(0), sy(3), 'gr')
+        if i == 0:
+            sx, sy = eqmap(cx - 60, 170, 30)
+            s += ln(sx(-1), sy(1), sx(3.6), sy(5.6), 'al') + hole(sx(2), sy(4))
+            s += txt(sx(2) + 8, sy(4) + 14, '(2, 4) missing', 'm', 'start')
+        elif i == 1:
+            s += ln(sx(-3), sy(-1), sx(0), sy(-1), 'al') + ln(sx(0), sy(1), sx(3), sy(1), 'al')
+            s += hole(sx(0), sy(-1)) + hole(sx(0), sy(1))
+            s += txt(sx(1.5), sy(1) - 8, '+1', 'm') + txt(sx(-1.5), sy(-1) + 16, '−1', 'm')
+        else:
+            s += pl([(sx(t), sy(1 / t)) for t in [0.34 + k * 0.03 for k in range(90)]]) + pl([(sx(-t), sy(-1 / t)) for t in [0.34 + k * 0.03 for k in range(90)]])
+        s += txt(cx, 225, title, 't h') + txt(cx, 242, sub, 'm')
+    return s
+
+
+def hole(x, y, r=4.5):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" class="b"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" class="al"/>'
+
+
+_m = _map((-10, 10), (-0.4, 1.2))
+F['d1-10'] = [over(plot([(lambda x: math.sin(x) / x if x != 0 else None, '', 'a')],
+                        'y = (sin x)/x is undefined at x = 0 (it is 0/0), yet the curve on both sides heads straight for 1. That target value is the limit: lim (sin x)/x = 1 as x → 0.',
+                        (-10, 10), (-0.4, 1.2), 'x (radians)', '(sin x)/x', hlines=[(1, 'limit 1')], notes=[(0.5, 1.07, 'hole at x = 0', 'start')]),
+                   hole(_m[0](0), _m[1](1))),
+              raw(_d110_squeeze(), 640, 275, 'The squeeze: for a small angle x the small triangle, the sector and the big triangle are nested, so their areas give sin x ≤ x ≤ tan x. Dividing traps (sin x)/x between cos x and 1.'),
+              raw(_d110_breaks(), 640, 250, 'The three ways continuity can fail: a hole (the limit exists but the point is missing), a jump (the one-sided limits disagree) and a blow-up (the function runs off to infinity).'),
+              plot([(lambda x: x ** 3 + x - 1, 'f(x) = x³ + x − 1', 'a', 0.25)],
+                   'Bisection on x³ + x − 1 (worked example 3). f(0) < 0 < f(1), so a root lies between. Each midpoint test keeps the half where the sign changes: [0.5, 1], then [0.5, 0.75], then [0.625, 0.75], closing in on 0.6823.',
+                   (0, 1), (-1.1, 1.1), 'x', 'f(x)', pts=[(0, -1, 'w'), (1, 1, 'a'), (0.5, -0.375, 'w'), (0.75, 0.172, 'a'), (0.625, -0.131, 'w'), (0.6823, 0, 'a')],
+                   notes=[(0.52, -0.52, 'f(0.5) = −0.375', 'start'), (0.65, -0.25, 'f(0.625) = −0.131', 'start'), (0.73, 0.32, 'f(0.75) = +0.172', 'end'), (0.69, 0.08, 'root ≈ 0.6823', 'end')])]
+
+# ---- d1-11
+F['d1-11'] = [over(plot([(lambda t: 5 * t * t, '', 'a'), (lambda t: 20 + 25 * (t - 2), '', 'w'), (lambda t: 20 + 22.5 * (t - 2), '', 'm'), (lambda t: 20 + 20 * (t - 2), '', 'i')],
+                        'The stone’s fall s = 5t². Secant lines from t = 2 to t = 2 + h have slopes 25 (h = 1) and 22.5 (h = 0.5); as h shrinks they swing toward the tangent, whose slope 20 m/s is the speed at t = 2.',
+                        (0, 3.3), (0, 55), 'time t (s)', 'distance fallen s (m)', pts=[(2, 20, 'a'), (3, 45, 'w'), (2.5, 31.25, 'm')],
+                        notes=[(1.95, 24, '(2, 20)', 'end')]),
+                   txt(70, 36, 's = 5t²', 'lbl la', 'start') + txt(70, 54, 'secant h = 1: slope 25', 'lbl lw', 'start') + txt(70, 72, 'secant h = 0.5: slope 22.5', 'lbl lm', 'start') + txt(70, 90, 'dashed tangent: slope 20', 'lbl li', 'start')),
+              raw(rect(60, 40, 260, 160, 'b') + rect(320, 40, 40, 160, 'a') + rect(60, 200, 260, 30, 'a') + rect(320, 200, 40, 30, 'ar') +
+                  txt(190, 125, 'f · g', 't h') + txt(340, 125, 'g·Δf', 'm') + txt(190, 220, 'f·Δg', 'm') + txt(340, 220, 'tiny', 'm') +
+                  txt(190, 30, 'f', 't h') + txt(340, 30, 'Δf', 'm') + txt(50, 125, 'g', 't h', 'end') + txt(50, 220, 'Δg', 'm', 'end') +
+                  txt(390, 90, 'growth in area =', 't', 'start') + txt(390, 112, 'g·Δf + f·Δg + Δf·Δg', 't h', 'start') +
+                  txt(390, 146, 'divide by Δx and shrink:', 'm', 'start') + txt(390, 166, 'the corner (small × small) vanishes,', 'm', 'start') + txt(390, 190, '(fg)′ = f′g + fg′', 't h', 'start'),
+                  640, 245, 'The product rule as a growing rectangle with sides f and g. Its area grows by two strips, g·Δf and f·Δg, plus a corner Δf·Δg so small it drops out in the limit.'),
+              over(plot([(lambda x: x * x - 2, 'y = x² − 2', 'a', 1.75)],
+                        'Newton’s method for √2: from x₀ = 1 follow the tangent down to the axis to get x₁ = 1.5, then x₂ ≈ 1.41667, already close to √2 = 1.41421.',
+                        (0.8, 2.1), (-1.3, 2.5), 'x', 'f(x) = x² − 2', pts=[(1, -1, 'w'), (1.5, 0.25, 'w'), (1.5, 0, 'm'), (1.41667, 0, 'm')],
+                        notes=[(1.0, -1.18, 'x₀ = 1', 'middle'), (1.52, -0.18, 'x₁ = 1.5', 'start'), (1.40, 0.12, 'x₂', 'end')]),
+                   (lambda sx, sy: ln(sx(0.8), sy(-1 + 2 * (0.8 - 1)), sx(1.6), sy(-1 + 2 * 0.6), 'w') + ln(sx(1.5), sy(0), sx(1.5), sy(0.25), 'dash') +
+                    ln(sx(1.3), sy(0.25 + 3 * (1.3 - 1.5)), sx(1.7), sy(0.25 + 3 * 0.2), 'w'))(*_map((0.8, 2.1), (-1.3, 2.5)))),
+              plot([(lambda x: x * (30 - 2 * x) ** 2, 'V(x) = x(30 − 2x)²', 'a', 9.5)],
+                   'The open box (worked example 2). Volume is zero at both ends, x = 0 and x = 15, and peaks where V′ = 0: x = 5 cm gives 2000 cm³.',
+                   (0, 15), (0, 2300), 'corner cut x (cm)', 'volume V (cm³)', pts=[(5, 2000, 'a', 'max: x = 5, V = 2000'), (4, 1936, 'm'), (6, 1944, 'm')], vlines=[5],
+                   yticks=[0, 500, 1000, 1500, 2000])]
 # END
