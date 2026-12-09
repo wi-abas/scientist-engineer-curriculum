@@ -26,6 +26,7 @@ cut -d, -f2,5 data.csv | sort | uniq -c | sort -rn | head
 ''') + r'''
 <h3>Pipes and redirection: the Unix philosophy</h3>
 <p>Small tools that do one thing, connected by pipes <code>|</code> that feed one program's output into the next. <code>&gt;</code> writes output to a file, <code>&gt;&gt;</code> appends, <code>2&gt;</code> redirects errors, <code>&lt;</code> reads input from a file. The last line above counts the most common values in column 2 of a CSV in one line, on files too big to open in a spreadsheet.</p>
+<!--fig-->
 <h3>Permissions</h3>
 <p><code>ls -l</code> shows <code>-rwxr-x---</code>: read/write/execute for owner, group, others. <code>chmod +x script.sh</code> makes a script executable; <code>sudo</code> runs a command as administrator (use sparingly).</p>
 <h3>Processes and remote work</h3>

@@ -24,6 +24,7 @@ $$1011_2=1\cdot8+0\cdot4+1\cdot2+1\cdot1=11.$$
 $$11111011_2=-128+64+32+16+8+0+2+1=-5.$$
 <p>The quick recipe to negate: <b>invert every bit and add 1</b>. For 5 = 00000101: invert to 11111010, add 1 to get 11111011. Why does this work? Inverting $x$ gives $11111111-x$, which is $-1-x$ under our rule, and adding 1 gives $-x$.</p>
 <p>The payoff: <b>the same adding circuit works for negative numbers</b>. $5+(-5)$: 00000101 + 11111011 = 1 00000000, and the ninth bit falls off the end, leaving 0. No special hardware is needed for subtraction. An 8-bit signed number covers $-128$ to $127$.</p>
+<!--fig-->
 
 <h3>4. Overflow</h3>
 <p>What is $127+1$ in 8-bit signed arithmetic? 01111111 + 1 = 10000000, which under two's complement is $-128$. The counter rolls over. This is <b>overflow</b>, and the hardware usually does not complain. It has caused real disasters. The Ariane 5 rocket (1996) self-destructed 37 seconds after launch when a 64-bit floating-point velocity was converted to a 16-bit integer that could not hold it. Many systems that store time as seconds since 1970 in a signed 32-bit integer will overflow in January 2038.</p>
@@ -33,6 +34,7 @@ $$11111011_2=-128+64+32+16+8+0+2+1=-5.$$
 <p>To store very large and very small numbers, computers use the binary version of scientific notation. Just as $6.02\times10^{23}$ is a few significant digits times a power of ten, a floating-point number is stored as</p>
 $$\pm\,1.\text{(fraction bits)}\times2^{\text{exponent}}.$$
 <p>The IEEE 754 standard <b>float64</b> ("double") uses 1 sign bit, 11 exponent bits and 52 fraction bits. 52 bits of fraction give about $52\times\log_{10}2\approx16$ significant decimal digits; the exponent reaches about $10^{\pm308}$. <b>float32</b> has about 7 digits; float16 and bfloat16 about 3, which is enough for many neural-network calculations and uses a quarter of the memory.</p>
+<!--fig-->
 <p><b>Why $0.1+0.2\ne0.3$.</b> In base 10, $\frac13=0.3333\ldots$ never ends, because 3 does not divide a power of 10. In base 2, only fractions whose denominator is a power of 2 terminate. $\frac1{10}$ has a factor of 5 in its denominator, so in binary it is $0.000110011001100\ldots$ repeating forever. The computer stores the nearest 52-bit approximation. The tiny errors in 0.1 and 0.2 do not cancel, so their sum lands on a slightly different float from the one nearest 0.3. The lesson: <b>never test floats for exact equality</b>; check whether they are close (<code>math.isclose</code>, <code>np.allclose</code>).</p>
 <p>Special values handle the edge cases: $+\infty$ and $-\infty$ (from overflow or dividing by zero), <b>NaN</b> ("not a number", e.g. $0/0$), and $-0$. NaN is not equal to anything, even itself, so <code>x != x</code> is a classic NaN test.</p>
 

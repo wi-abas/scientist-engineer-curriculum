@@ -15,6 +15,7 @@ add('d6-3', 'Core', r'''
 <h3>2. Processes: a program in motion</h3>
 <p>A program is a file on disk. A <b>process</b> is a program while it runs, together with everything the OS tracks about it: its memory (code, data, stack), the contents of its CPU registers including the program counter, its open files, its user and permissions, and a process ID (PID). The OS keeps this record in a structure called the process control block.</p>
 <p>A process moves between states. It is <b>running</b> when it has a CPU core, <b>ready</b> when it could run but is waiting for a core, and <b>blocked</b> when it is waiting for something slow, such as data from disk or a network packet. Most of the 400 processes on your laptop are blocked: waiting for a keypress, a timer, or a message. Only a handful are ready at any moment.</p>
+<!--fig-->
 
 <h3>3. Sharing the CPU: time slices and context switches</h3>
 <p>How do 8 cores serve dozens of ready processes? By taking turns, very fast. The hardware has a <b>timer</b> that interrupts the CPU every few milliseconds. An interrupt, like a trap, forces a jump into the kernel. The kernel's <b>scheduler</b> then decides whether the current process has had its turn. If so, it performs a <b>context switch</b>: save the current process's registers and program counter into its control block, load another process's saved registers, and return to user mode. The second process resumes exactly where it stopped, unaware it was ever paused.</p>
@@ -31,6 +32,7 @@ add('d6-3', 'Core', r'''
 <li><b>More memory than RAM:</b> a page not used recently can be written out to disk (<b>swap</b>) and its entry marked "not present". If the process touches it again, a <b>page fault</b> traps to the kernel, which reads it back in. This is invisible to the program, but a disk read takes about 1000 times longer than RAM.</li>
 <li><b>Sharing:</b> one copy of a shared library can be mapped into many processes; a file can be mapped into memory and read as an array.</li>
 </ul>
+<!--fig-->
 <p>If the programs running need more memory than there is RAM, the machine spends its time swapping pages in and out: <b>thrashing</b>. Everything slows to a crawl. When an analysis on a big dataset suddenly becomes 100× slower, running out of RAM is the first thing to check.</p>
 
 <h3>6. Creating processes: fork and exec</h3>

@@ -16,6 +16,7 @@ let t = s;                      // ownership moves to t
 // println!("{}", s);           // compile error: value moved
 ''') + r'''
 <p>Why forbid using <code>s</code> after the move? If both <code>s</code> and <code>t</code> owned the string, both would free it at the end of the scope: a double free. If neither did, it would leak. With exactly one owner at a time, the compiler knows precisely where to insert the single free: at the end of <code>t</code>'s scope. No runtime bookkeeping is needed. (Small fixed-size values such as integers are simply copied instead of moved, since copying them is cheap and they own no heap memory.)</p>
+<!--fig-->
 
 <h3>2. Borrowing: lending without giving away</h3>
 <p>Moving everything would be impractical: calling a function to count GC bases would take the sequence away from you. So Rust lets you <b>borrow</b>: create a <b>reference</b>, written <code>&amp;t</code>, that lets someone use the value without owning it. The compiler's <b>borrow checker</b> enforces one rule. At any moment, a value may have <em>either</em> any number of shared references <code>&amp;T</code> (read-only), <em>or</em> exactly one mutable reference <code>&amp;mut T</code> (read-write), never both.</p>
@@ -36,6 +37,7 @@ v.push(4);               // needs a mutable borrow of v: ERROR
 println!("{first}");     // shared borrow still in use here
 ''') + r'''
 <p><code>push</code> might reallocate the vector, which is exactly what would leave <code>first</code> dangling. In borrow-checker terms, <code>push</code> needs <code>&amp;mut v</code> while the shared borrow <code>first</code> is still alive (it is used on the next line). Shared and mutable at once: rejected. Move the <code>println!</code> above the <code>push</code> and it compiles, because the shared borrow has ended. The same rule makes <b>data races</b> impossible in safe Rust: two threads can't both hold a mutable reference to the same data, so the lost-update counter bug can't compile either.</p>
+<!--fig-->
 
 <h3>4. No null: Option and Result</h3>
 <p>Many languages let any reference be <code>null</code>, and forgetting to check causes the most common crash in Java and C#. Rust has no null. A value that might be absent has type <code>Option&lt;T&gt;</code>, which is either <code>Some(x)</code> or <code>None</code>, and the compiler won't let you use the <code>x</code> without handling the <code>None</code> case. Likewise, operations that can fail return <code>Result&lt;T, E&gt;</code>, either <code>Ok(value)</code> or <code>Err(error)</code>. Errors are ordinary values, not exceptions that fly past your code.</p>

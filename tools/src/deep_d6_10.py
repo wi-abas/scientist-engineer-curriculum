@@ -17,6 +17,7 @@ add('d6-10', 'Core', r'''
 
 <h3>3. Growing arrays: why append is "amortised $O(1)$"</h3>
 <p>A Python list is a <b>dynamic array</b>: an array with spare room at the end. Appending usually just fills the next empty slot, $O(1)$. When it's full, the list allocates a new block about twice as big and copies everything across, which costs $O(n)$ for that one append. Is appending therefore slow? Add up the copying over $n$ appends starting from size 1: copies happen at sizes $1,2,4,\dots,n/2$, moving $1+2+4+\cdots+\frac n2&lt;n$ items in total. So $n$ appends cost less than $n$ (the writes) plus $n$ (the copies): under $2n$ operations, an average of under 2 per append. The rare expensive step is paid for by the many cheap ones. This is <b>amortised</b> $O(1)$. It works only because the array <em>doubles</em>; growing by a fixed 10 slots each time would make the total copying grow like $n^2$.</p>
+<!--fig-->
 
 <h3>4. Linked lists, stacks and queues</h3>
 <p>A <b>linked list</b> stores each item in its own small block with a pointer to the next. Inserting or deleting next to a node you already hold just rewires two pointers, $O(1)$, with no shifting. But reaching item $i$ means following $i$ pointers, $O(n)$, and scattered nodes cause cache misses. In practice arrays win most of the time.</p>
@@ -26,6 +27,7 @@ add('d6-10', 'Core', r'''
 <h3>5. Hash tables: jumping straight to the answer</h3>
 <p>How can a set test membership in $O(1)$? The idea: compute <em>where</em> an item should be stored from the item itself. A <b>hash function</b> turns a key (a string, a number, a tuple) into a large integer, scrambling it so that similar keys give very different numbers. Take that integer modulo the table size $m$ to get a slot index. To insert "TP53", compute its slot and put it there. To look it up later, compute the same slot and look in that one place. No searching.</p>
 <p>Two different keys sometimes land in the same slot: a <b>collision</b>. One fix (<em>chaining</em>) is to keep a short list in each slot; another (<em>open addressing</em>, used by Python) is to try other slots in a fixed sequence. Either way, a lookup costs about the number of items sharing a slot. With $n$ items in $m$ slots, the <b>load factor</b> is $\alpha=\frac nm$, and a good hash spreads items evenly, so a slot holds about $\alpha$ items on average. Keep $\alpha$ below a constant (Python resizes at about $\frac23$ full, doubling the table and re-inserting everything, amortised just like a dynamic array), and lookups, inserts and deletes are $O(1)$ on average.</p>
+<!--fig-->
 <p>Two consequences. First, hash tables have <b>no order</b>: items sit wherever their hashes send them, so "give me the smallest key" or "all keys between 10 and 20" means scanning everything. Second, <b>keys must not change</b>. If you could mutate a key after inserting it, its hash would change and you'd look in the wrong slot forever. That is why a tuple can be a dict key and a list cannot. In the worst case (all keys colliding) a hash table degrades to $O(n)$; good hash functions make this vanishingly unlikely for normal data.</p>
 
 <h3>6. Binary search trees: keeping things sorted</h3>
@@ -35,6 +37,7 @@ add('d6-10', 'Core', r'''
 <h3>7. Heaps: always knowing the smallest</h3>
 <p>Many tasks only ever need the <em>smallest</em> (or largest) item: the next event in a simulation, the closest unvisited node in Dijkstra's algorithm. A full sort is overkill. A <b>binary heap</b> keeps a weaker order: every parent is no larger than its children. The minimum is therefore at the root, readable in $O(1)$.</p>
 <p>Heaps are stored in a plain array with no pointers: the children of position $i$ are at $2i+1$ and $2i+2$. To <b>insert</b>, put the item at the end and "sift up": swap it with its parent while it is smaller. To <b>remove the minimum</b>, move the last item to the root and "sift down": swap it with its smaller child while it is larger. The tree has height $\log_2n$, so both are $O(\log n)$. Python's <code>heapq</code> module implements this on a list. A heap is the standard <b>priority queue</b>.</p>
+<!--fig-->
 
 <h3>8. Other structures worth knowing</h3>
 <ul>

@@ -45,6 +45,7 @@ loop:
 <tr><td>SSD</td><td>TBs</td><td>~50–100 µs</td></tr>
 <tr><td>Network round trip (same region)</td><td></td><td>~0.5 ms</td></tr></table>
 <p>Small memories are fast because they are physically close and simple to search; big memories are cheap per byte but far away. You cannot have both in one device, so you build a hierarchy.</p>
+<!--fig-->
 
 <h3>5. Why caches work: locality</h3>
 <p>A <b>cache</b> keeps copies of recently used memory. It only helps if programs reuse data, and they do, in two ways:</p>
@@ -54,10 +55,12 @@ loop:
 </ul>
 <p>To exploit spatial locality, memory is never fetched one number at a time. It is fetched in <b>cache lines</b> of 64 bytes, which is eight 8-byte numbers. The first access to a line is slow (a miss); the next seven are almost free (hits). Hardware <b>prefetchers</b> also notice when you walk through memory in order and fetch the next lines before you ask.</p>
 <p>Now the opening puzzle is solved. In C, NumPy and most languages, a 2D grid is stored <b>row by row</b>: one row's numbers sit next to each other in memory. Summing along rows uses all eight numbers in each cache line and lets the prefetcher run ahead. Summing down columns jumps a whole row (80,000 bytes) between consecutive accesses, so each access lands in a different cache line and uses one number from it. Nearly every access is a miss. The same reasoning explains why NumPy arrays (contiguous numbers) beat Python lists (pointers to objects scattered across memory), and why a linked list is slow to traverse even though it does the same $O(n)$ work as an array.</p>
+<!--fig-->
 
 <h3>6. Doing several things at once: pipelining</h3>
 <p>Think of laundry: washing takes 30 minutes, drying 30, folding 30. Doing four loads one after another takes 6 hours. But while load 1 is drying, load 2 can be washing. Once the pipeline is full, a load finishes every 30 minutes, and four loads take 3 hours.</p>
 <p>CPUs do the same. Fetch, decode, execute and write-back are separate pieces of hardware, so while one instruction executes, the next is being decoded and the one after is being fetched. A 5-stage pipeline can finish one instruction per cycle even though each takes 5 cycles from start to finish. Modern chips have 15–20 stages and several pipelines side by side, completing 3–6 instructions per cycle.</p>
+<!--fig-->
 <p>Pipelines have a weakness: <b>branches</b>. At an <code>if</code> or a loop end, the CPU does not know which instruction comes next until the condition is computed, many stages later. Rather than stall, it <b>predicts</b> the outcome based on history (a loop that went round 999 times will probably go round again) and starts working on the guess. If the guess is right, nothing is lost. If wrong, it throws away the partly done work: a penalty of about 15–20 cycles. Predictors are right over 95% of the time on typical code, but data-dependent branches on random data can defeat them.</p>
 <p>Two more tricks: <b>out-of-order execution</b> lets the CPU run later instructions that do not depend on a slow memory load while it waits; and <b>SIMD</b> (single instruction, multiple data) instructions apply one operation to a vector of 4, 8 or 16 numbers at once. NumPy's speed comes largely from SIMD and from avoiding cache misses.</p>
 

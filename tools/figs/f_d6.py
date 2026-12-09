@@ -59,3 +59,504 @@ F['d6-27'] = flow([('Raw data', 'never edit it'), ('Scripts', 'versioned in Git'
                   'A reproducible scientific-computing workflow: anyone can rerun the whole chain and get the same results.')
 F['d6-28'] = flow([('Fork + branch', ''), ('Commit changes', 'small, focused'), ('Open pull request', 'explain why'), ('Review + CI', 'comments, tests'), ('Merge', '')],
                   'The open-source contribution loop. Reviews catch bugs, spread knowledge and keep the code consistent.')
+
+
+# ================================================================ extra figures (build-up rewrite)
+def X(k, *figs):
+    """Append figures to lesson k (they go at its <!--fig--> markers, in order)."""
+    v = F.get(k, [])
+    F[k] = (v if isinstance(v, list) else [v]) + list(figs)
+
+
+def R(x, y, w, h, c='b', rx=4, st=''):
+    s = f' style="{st}"' if st else ''
+    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" class="{c}"{s}/>'
+
+
+def T(x, y, s, c='t', a='middle'):
+    return f'<text x="{x:.1f}" y="{y:.1f}" class="{c}" text-anchor="{a}">{esc(s)}</text>'
+
+
+_AR = {'': '', 'm': ' marker-end="ARROW"', 'a': ' marker-end="AARROW"'}
+
+
+def Ln(x1, y1, x2, y2, c='ln', arr=''):
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" class="{c}"{_AR[arr]}/>'
+
+
+def Pl(pts, c='ln', arr=''):
+    return '<polyline points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts) + f'" class="{c}" style="fill:none"{_AR[arr]}/>'
+
+
+def Bx(x, y, w, h, s, c='b', tc='t h', sub=None):
+    o = R(x, y, w, h, c) + T(x + w / 2, y + h / 2 + (4.5 if not sub else -3), s, tc)
+    if sub: o += T(x + w / 2, y + h / 2 + 12, sub, 'm')
+    return o
+
+
+INK = 'stroke:var(--ink);stroke-width:2'
+
+
+# ---- d6-1: memory hierarchy (existing), cache lines, pipeline
+def _d6_1_cache():
+    s = ''; cw = 18; x0 = 150
+    s += T(320, 14, 'A 4 × 16 grid of 8-byte numbers stored row by row; each thick box is one 64-byte cache line', 'm')
+    for r in range(4):
+        y = 28 + r * 26
+        s += T(x0 - 10, y + 16, f'row {r}', 'm', 'end')
+        for c in range(16):
+            s += R(x0 + c * cw, y, cw, 22, 'a' if r == 0 else 'b', 0)
+        for k in range(2):
+            s += R(x0 + k * 8 * cw, y, 8 * cw, 22, 'ln', 0, 'stroke-width:2.6')
+        s += f'<circle cx="{x0 + 9:.1f}" cy="{y + 11:.1f}" r="5" class="wf"/>'
+    s += Ln(x0 + 4, 142, x0 + 16 * cw - 4, 142, 'al', 'a') + T(x0 + 8 * cw, 160, 'along a row (blue): 1 miss, then 7 hits in each line', 't')
+    xr = x0 + 16 * cw + 14
+    s += T(xr, 44, 'down a column (red):', 't', 'start') + T(xr, 62, 'each step jumps a whole', 'm', 'start')
+    s += T(xr, 77, 'row, landing in a new', 'm', 'start') + T(xr, 92, 'cache line: every access', 'm', 'start') + T(xr, 107, 'is a miss', 'm', 'start')
+    return raw(s, 640, 170, 'Why row order beats column order. Walking along a row uses all 8 numbers in each 64-byte cache line; walking down a column touches a different line every time.')
+
+
+def _d6_1_pipe():
+    st = ['F', 'D', 'E', 'M', 'W']
+    s = ''; cw = 52; x0 = 120; y0 = 34; rh = 28
+    s += T(x0 - 10, y0 - 12, 'cycle', 'm', 'end')
+    for c in range(9):
+        s += T(x0 + c * cw + cw / 2, y0 - 12, f'{c + 1}', 'm')
+    for i in range(5):
+        y = y0 + i * rh
+        s += T(x0 - 10, y + 18, f'instruction {i + 1}', 't', 'end')
+        for k in range(5):
+            s += Bx(x0 + (i + k) * cw + 2, y + 2, cw - 4, rh - 4, st[k], 'a' if k == 4 else 'b')
+    yb = y0 + 5 * rh + 10
+    s += Ln(x0 + 4 * cw + 4, yb, x0 + 9 * cw - 4, yb, 'al')
+    s += T(x0 + 6.5 * cw, yb + 18, 'pipeline full: one instruction finishes every cycle', 't')
+    s += T(320, yb + 40, 'F fetch · D decode · E execute · M memory access · W write back', 'm')
+    return raw(s, 640, yb + 50, 'A 5-stage pipeline. Each instruction still takes 5 cycles, but a new one starts every cycle, so 5 instructions finish in 9 cycles instead of 25.')
+
+
+X('d6-1', _d6_1_cache(), _d6_1_pipe())
+
+
+# ---- d6-2: place value + hex, two's complement wheel, float64 layout
+def _d6_2_place():
+    bits = '11001000'; s = ''; bw = 58; x0 = 320 - 4 * bw
+    for i, b in enumerate(bits):
+        x = x0 + i * bw; w = 2 ** (7 - i)
+        s += T(x + bw / 2, 18, str(w), 'm')
+        s += Bx(x + 3, 26, bw - 6, 36, b, 'a' if b == '1' else 'b')
+    s += T(x0 - 12, 18, 'place value', 'm', 'end') + T(x0 - 12, 49, 'bit', 'm', 'end')
+    s += T(320, 86, '128 + 64 + 8 = 200', 't h')
+    for k, (lab, v) in enumerate([('1100 = 12 = C', 'C'), ('1000 = 8', '8')]):
+        x = x0 + k * 4 * bw
+        s += Pl([(x + 4, 100), (x + 4, 108), (x + 4 * bw - 4, 108), (x + 4 * bw - 4, 100)])
+        s += Ln(x + 2 * bw, 108, x + 2 * bw, 122)
+        s += T(x + 2 * bw, 138, lab, 'm')
+        s += Bx(x + 2 * bw - 22, 146, 44, 30, v, 'a')
+    s += T(320, 200, 'so 200 = 11001000₂ = 0xC8', 't h')
+    return raw(s, 640, 210, 'Binary is place value with powers of 2. Each group of four bits is one hex digit, so 11001000 splits into C and 8.')
+
+
+def _d6_2_wheel():
+    cx, cy, r = 250, 170, 118; s = ''
+    s += f'<circle cx="{cx}" cy="{cy}" r="{r}" class="ln" style="fill:none"/>'
+    for k in range(16):
+        a = 2 * math.pi * k / 16
+        x, y = cx + r * math.sin(a), cy - r * math.cos(a)
+        v = k if k < 8 else k - 16
+        s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" class="{"wf" if k in (7, 8) else "af" if v < 0 else "mf"}"/>'
+        xo, yo = cx + (r + 30) * math.sin(a), cy - (r + 30) * math.cos(a) + 4
+        s += T(xo, yo, format(k, '04b'), 'm')
+        xi, yi = cx + (r - 24) * math.sin(a), cy - (r - 24) * math.cos(a) + 5
+        s += T(xi, yi, str(v).replace('-', '−'), 't h')
+    # overflow arc between 0111 and 1000 (bottom)
+    a0, a1 = 2 * math.pi * 7.15 / 16, 2 * math.pi * 7.85 / 16
+    pts = [(cx + (r + 8) * math.sin(a0 + (a1 - a0) * t / 10), cy - (r + 8) * math.cos(a0 + (a1 - a0) * t / 10)) for t in range(11)]
+    s += Pl(pts, 'w', 'm')
+    s += T(cx, cy - 8, '4-bit patterns', 'm') + T(cx, cy + 10, '(outside) and', 'm') + T(cx, cy + 28, 'signed value (inside)', 'm')
+    xr = 450
+    s += T(xr, 70, 'Counting up from 0 goes', 't', 'start') + T(xr, 88, 'clockwise. Past 7 (0111)', 't', 'start')
+    s += T(xr, 106, 'the next pattern, 1000,', 't', 'start') + T(xr, 124, 'means −8: overflow.', 't', 'start')
+    s += T(xr, 162, 'Top bit 1 ⇒ negative.', 't', 'start') + T(xr, 180, 'Weights: −8, 4, 2, 1', 'm', 'start')
+    s += T(xr, 198, '1011 = −8 + 2 + 1 = −5', 'm', 'start')
+    s += T(xr, 236, 'Going down from 0000', 't', 'start') + T(xr, 254, 'rolls over to 1111 = −1,', 't', 'start') + T(xr, 272, 'like an odometer.', 't', 'start')
+    return raw(s, 640, 330, "Two's complement on a 4-bit wheel (8 bits work the same way with 256 positions). Adding 1 always moves one step clockwise, so one adder handles positive and negative numbers alike, and overflow is the jump from the largest positive value to the most negative.")
+
+
+def _d6_2_float():
+    s = ''; x0 = 20; W = 600; u = W / 64
+    parts = [(1, 'sign', '1 bit', 'w'), (11, 'exponent', '11 bits: range 10⁻³⁰⁸ to 10³⁰⁸', 'a'), (52, 'fraction', '52 bits: ≈ 16 significant digits', 'b')]
+    x = x0
+    for n, lab, sub, c in parts:
+        w = n * u
+        s += R(x, 30, w, 40, 'a' if c == 'a' else 'b', 2, 'stroke-width:2' if c == 'w' else '')
+        if n > 1:
+            s += T(x + w / 2, 55, lab, 't h')
+        if n > 1: s += T(x + w / 2, 90, sub, 'm')
+        x += w
+    s += Pl([(x0 + u / 2, 28), (x0 + u / 2, 16), (x0 + 14, 16)]) + T(x0 + 18, 20, 'sign: 1 bit (+ or −)', 'm', 'start')
+    s += T(x0, 120, 'value = ± 1.fraction × 2^(exponent − 1023)', 't h', 'start')
+    s += T(x0, 142, '0.1 in binary = 0.000110011001100…  (repeats forever, so the 52 fraction bits hold only the nearest approximation)', 'm', 'start')
+    return raw(s, 640, 152, 'The 64 bits of a float64 (IEEE 754 double). The fraction sets the precision, the exponent sets the range.')
+
+
+X('d6-2', _d6_2_place(), _d6_2_wheel(), _d6_2_float())
+
+
+# ---- d6-3: user/kernel boundary (replaces flow), process states, page translation
+def _d6_3_modes():
+    s = ''
+    s += R(10, 8, 620, 92, 'b', 8) + T(22, 26, 'USER MODE', 'm', 'start')
+    for i, n in enumerate(['your Python script', 'web browser', 'music player']):
+        s += Bx(60 + i * 190, 36, 160, 44, n, 'a')
+    s += R(10, 128, 620, 76, 'b', 8) + T(22, 146, 'KERNEL MODE', 'm', 'start')
+    s += Bx(40, 152, 470, 40, 'kernel: scheduler · memory · file system · drivers')
+    s += R(10, 232, 620, 46, 'b', 8) + T(22, 250, 'HARDWARE', 'm', 'start')
+    s += T(320, 262, 'CPU cores · RAM · disk · network card', 't')
+    s += Ln(140, 82, 140, 148, 'al', 'a') + T(150, 112, 'system call: open, read, write', 't', 'start') + T(150, 126, '(the only door; the kernel checks permission)', 'm', 'start')
+    s += Ln(275, 194, 275, 228, 'ln', 'm')
+    s += Pl([(540, 82), (540, 226)], 'w') + T(548, 150, 'direct access', 'm', 'start') + T(548, 166, 'is forbidden:', 'm', 'start') + T(548, 182, 'it traps ✗', 'm', 'start')
+    return raw(s, 640, 286, 'User programs cannot touch the hardware. Every request goes through a system call, which switches the CPU into kernel mode at a fixed, checked entry point.')
+
+
+def _d6_3_states():
+    s = ''; H = 34; W = 112
+    P = {'New': (10, 30), 'Ready': (170, 30), 'Running': (360, 30), 'Terminated': (520, 30), 'Blocked': (265, 170)}
+    for k, (x, y) in P.items():
+        s += Bx(x, y, W if k != 'Terminated' else 112, H, k, 'a' if k == 'Running' else 'b')
+    c = lambda k: (P[k][0] + W / 2, P[k][1] + H / 2)
+    s += Ln(10 + W + 2, 47, 168, 47, 'ln', 'm')
+    s += Ln(170 + W + 2, 40, 358, 40, 'al', 'a') + T(328, 30, 'scheduled', 'm')
+    s += Ln(358, 56, 170 + W + 2, 56, 'ln', 'm') + T(328, 74, 'time slice up', 'm')
+    s += Ln(360 + W + 2, 47, 518, 47, 'ln', 'm') + T(496, 38, 'exit', 'm')
+    s += Ln(400, 66, 345, 168, 'w', 'm') + T(392, 130, 'waits for disk,', 'm', 'start') + T(392, 144, 'network, a key', 'm', 'start')
+    s += Ln(282, 168, 230, 66, 'ln', 'm') + T(232, 130, 'data arrives', 'm', 'end')
+    s += T(320, 228, 'Most of a laptop’s ~400 processes sit in Blocked; only a few are Ready at any moment.', 'm')
+    return raw(s, 640, 238, 'The life of a process. The scheduler moves it between Ready and Running every few milliseconds; asking for slow I/O sends it to Blocked so the core can run someone else.')
+
+
+def _d6_3_pages():
+    s = ''; y0 = 58
+    s += T(20, 18, 'virtual address 0x3A7F', 't h', 'start')
+    s += Bx(20, y0, 60, 40, '3', 'a', sub='page') + Bx(80, y0, 120, 40, 'A7F', sub='offset (12 bits)')
+    x = 270; s += T(x + 70, 18, 'page table (this process)', 't h')
+    for i, f in enumerate(['5', '2', '7', '9', '—']):
+        y = y0 + i * 26
+        s += Bx(x, y, 60, 24, str(i), 'a' if i == 3 else 'b', 't') + Bx(x + 70, y, 70, 24, f, 'a' if i == 3 else 'b', 't')
+    s += T(x + 30, y0 + 146, 'virtual page', 'm') + T(x + 105, y0 + 146, 'frame', 'm')
+    s += Pl([(50, y0 + 40), (50, y0 + 90), (266, y0 + 90)], 'al', 'a')
+    s += T(540, 18, 'physical address 0x9A7F', 't h')
+    s += Bx(460, y0, 60, 40, '9', 'a', sub='frame') + Bx(520, y0, 100, 40, 'A7F', sub='offset')
+    s += Pl([(412, y0 + 90), (434, y0 + 90), (434, y0 + 20), (456, y0 + 20)], 'al', 'a')
+    s += Pl([(140, y0), (140, 30), (570, 30), (570, y0 - 2)], 'dash', 'm')
+    s += T(355, 48, 'offset copied unchanged', 'm')
+    s += T(460, 120, 'An unmapped page (—)', 'm', 'start') + T(460, 135, 'gives a segmentation', 'm', 'start') + T(460, 150, 'fault or a page fault.', 'm', 'start')
+    return raw(s, 640, y0 + 156, 'Address translation with 4 KiB pages (worked example 1). The MMU looks up the page number in the process’s page table and keeps the offset, so 0x3A7F becomes 0x9A7F.')
+
+
+F['d6-3'] = [_d6_3_modes(), _d6_3_states(), _d6_3_pages()]
+
+
+# ---- d6-4: directory tree (new first figure), pipeline moved to its section
+def _d6_4_tree():
+    s = ''
+    N = {'/': (330, 14), 'home': (210, 74), 'usr': (330, 74), 'tmp': (450, 74), 'ana': (210, 134),
+         'projects': (140, 194), 'data': (290, 194), 'rnaseq': (140, 254), 'results': (90, 314), 'raw.csv': (200, 314)}
+    E = [('/', 'home'), ('/', 'usr'), ('/', 'tmp'), ('home', 'ana'), ('ana', 'projects'), ('ana', 'data'), ('projects', 'rnaseq'), ('rnaseq', 'results'), ('rnaseq', 'raw.csv')]
+    for a, b in E:
+        s += Ln(N[a][0], N[a][1] + 26, N[b][0], N[b][1], 'ln')
+    for k, (x, y) in N.items():
+        s += Bx(x - 42, y, 84, 26, k, 'a' if k in ('rnaseq',) else 'b', 't h' if k == '/' else 't')
+    s += T(258, 151, '= ~ (your home)', 'm', 'start')
+    s += T(92, 264, 'you are', 'm', 'end') + T(92, 278, 'here (pwd)', 'm', 'end')
+    xr = 400
+    s += T(xr, 170, 'absolute path, from the root:', 'm', 'start') + T(xr, 188, '/home/ana/data', 't h', 'start')
+    s += T(xr, 222, 'relative path, from rnaseq:', 'm', 'start') + T(xr, 240, '../../data', 't h', 'start')
+    s += T(xr, 256, '.. = up one level, . = here', 'm', 'start')
+    s += Pl([(168, 252), (168, 223), (232, 166), (286, 192)], 'al', 'a').replace('style="fill:none"', 'style="fill:none;stroke-dasharray:5 4"')
+    s += T(178, 240, '..', 't h', 'start') + T(206, 196, '..', 't h', 'start')
+    return raw(s, 640, 346, 'The Linux file system is one tree rooted at /. A path names a route through it: absolute paths start at /, relative ones start where you are.')
+
+
+F['d6-4'] = [_d6_4_tree(),
+             flow([('cut -f2,5', 'keep columns 2 and 5 of data.csv'), ('sort', 'equal values become neighbours'), ('uniq -c', 'count each run'), ('sort -rn', 'biggest count first'), ('head', 'top 10')],
+                  'The one-line pipeline from the lesson. Each | joins one program’s standard output to the next one’s standard input, so five small tools make a frequency table of a file too big for a spreadsheet.', vertical=False)]
+
+
+# ---- d6-5: packets over routers (replaces stack), encapsulation, handshake timeline, latency vs bandwidth
+def _d6_5_packets():
+    s = ''
+    N = {'R1': (170, 60), 'R2': (300, 40), 'R3': (300, 140), 'R4': (430, 60), 'R5': (430, 150), 'R6': (200, 160)}
+    E = [('R1', 'R2'), ('R1', 'R3'), ('R1', 'R6'), ('R6', 'R3'), ('R2', 'R4'), ('R3', 'R4'), ('R3', 'R5'), ('R4', 'R5'), ('R2', 'R3')]
+    s += Bx(10, 80, 90, 40, 'laptop', 'a', sub='Brussels') + Bx(540, 80, 90, 40, 'server', 'a', sub='California')
+    s += Ln(100, 92, 152, 66, 'ln') + Ln(448, 70, 540, 94, 'ln') + Ln(448, 146, 540, 108, 'ln')
+    for a, b in E:
+        s += Ln(*N[a], *N[b], 'ln')
+    # two routes
+    s += Pl([(112, 84), (170, 48), (300, 28), (430, 48), (528, 84)], 'al', 'a')
+    s += Pl([(112, 112), (176, 76), (300, 156), (430, 166), (528, 116)], 'w', 'm')
+    for k, (x, y) in N.items():
+        s += f'<circle cx="{x}" cy="{y}" r="15" class="b"/>' + T(x, y + 4, k, 'm')
+    for i, (x, y, c) in enumerate([(235, 32, 'a'), (365, 32, 'a'), (240, 113, 'w')]):
+        s += R(x - 10, y - 9, 20, 16, c if c == 'a' else 'b', 2) + T(x, y + 3, str([1, 3, 2][i]), 'm')
+    s += T(320, 205, 'packets of ≤ 1500 bytes, each labelled with the destination address; routers pick the next hop', 'm')
+    s += T(320, 222, 'independently, so packets can take different paths and arrive out of order', 'm')
+    return raw(s, 640, 230, 'A message cut into packets. Each router makes one local decision about where to send each packet; if a link fails, later packets simply go another way.')
+
+
+def _d6_5_encap():
+    s = ''; y = 12
+    rows = [('Application', [('HTTP request: GET /data.csv', 'a', 220)]),
+            ('Transport', [('TCP header', 'b', 90), ('HTTP request', 'a', 220)]),
+            ('Network', [('IP header', 'b', 80), ('TCP hdr', 'b', 64), ('HTTP request', 'a', 220)]),
+            ('Link', [('Ethernet hdr', 'b', 96), ('IP hdr', 'b', 54), ('TCP hdr', 'b', 64), ('HTTP request', 'a', 220), ('trailer', 'b', 56)])]
+    for i, (lay, parts) in enumerate(rows):
+        yy = y + i * 46
+        s += T(100, yy + 21, lay, 't h', 'end')
+        x = 574 - sum(w for _, c, w in parts) + (56 if lay == 'Link' else 0)
+        for lab, c, w in parts:
+            s += Bx(x, yy, w, 32, lab, c, 't')
+            x += w
+    s += T(320, y + 4 * 46 + 12, 'Sending: each layer adds its own header going down. Receiving: unwrap in reverse, going up.', 'm')
+    return raw(s, 640, y + 4 * 46 + 20, 'Envelopes inside envelopes. The HTTP request is the same bytes all the way down; each layer adds only the header it needs for its own job (ports and sequence numbers for TCP, addresses for IP, the next hop for Ethernet).')
+
+
+def _d6_5_hand():
+    s = ''; xc, xs = 150, 490; y0 = 40; dy = 26
+    s += T(xc, 20, 'your laptop', 't h') + T(xs, 20, 'server :443', 't h')
+    s += Ln(xc, 28, xc, 330, 'ln') + Ln(xs, 28, xs, 330, 'ln')
+    msgs = [('SYN', 1, 'b'), ('SYN-ACK', -1, 'b'), ('ACK', 1, 'b'), ('TLS hello', 1, 'w'), ('TLS keys, certificate', -1, 'w'), ('GET /data.csv', 1, 'a'), ('200 OK + data', -1, 'a')]
+    y = y0
+    for i, (m, d, c) in enumerate(msgs):
+        y1 = y + dy * 1.0
+        a, b = (xc, xs) if d == 1 else (xs, xc)
+        cls = {'b': 'ln', 'w': 'w', 'a': 'al'}[c]
+        s += Ln(a, y, b - 6 * d, y1, cls, 'a' if c == 'a' else 'm')
+        s += T((xc + xs) / 2, (y + y1) / 2 - 4, m, 'm')
+        y = y1 + (14 if i in (2, 4) else 4)
+    # RTT braces
+    s += Pl([(xc - 14, y0), (xc - 22, y0), (xc - 22, y0 + 2 * dy + 4), (xc - 14, y0 + 2 * dy + 4)]) + T(xc - 28, y0 + dy + 6, 'TCP: 1 RTT', 'm', 'end')
+    y2 = y0 + 3 * dy + 18
+    s += Pl([(xc - 14, y2), (xc - 22, y2), (xc - 22, y2 + 2 * dy + 4), (xc - 14, y2 + 2 * dy + 4)]) + T(xc - 28, y2 + dy + 6, 'TLS: ≈ 1 RTT', 'm', 'end')
+    y3 = y2 + 2 * dy + 18
+    s += Pl([(xc - 14, y3), (xc - 22, y3), (xc - 22, y3 + 2 * dy + 4), (xc - 14, y3 + 2 * dy + 4)]) + T(xc - 28, y3 + dy + 6, 'request: 1 RTT', 'm', 'end')
+    s += T(xs + 14, 300, 'time ↓', 'm', 'start')
+    s += T(xs + 14, 110, 'With RTT = 100 ms:', 'm', 'start') + T(xs + 14, 126, '≈ 300 ms before', 'm', 'start') + T(xs + 14, 142, 'the data arrives', 'm', 'start')
+    return raw(s, 640, 336, 'A new HTTPS request costs about three round trips: the TCP handshake, the TLS setup and the request itself. Reusing the connection skips the first two.')
+
+
+def _d6_5_lat():
+    rtt = 0.1; bw = 1e8
+    f = lambda lb: rtt + 10 ** lb * 8 / bw
+    return plot([(f, '', 'a'), (lambda lb: rtt, '', 'i'), (lambda lb: 10 ** lb * 8 / bw, '', 'm')],
+                'Time to move one message over a link with RTT 100 ms and 100 Mbit/s (log scales). Small messages pay only latency (flat part); beyond about 1 MB the bandwidth term takes over and time grows in proportion to size.',
+                (2, 10), (0.01, 1000), 'message size B', 'time (s)', logy=True,
+                xticks=[(3, '1 KB'), (6, '1 MB'), (9, '1 GB'), (10, '10 GB')], yticks=[0.01, 0.1, 1, 10, 100],
+                pts=[(math.log10(2000), f(math.log10(2000)), 'a', '2 KB API reply: 0.1 s'), (math.log10(1.25e6), f(math.log10(1.25e6)), 'w')],
+                notes=[(2.2, 300, 'blue: T ≈ RTT + B / bandwidth'), (2.2, 110, 'grey: B / bandwidth alone'), (2.2, 40, 'dashed: RTT alone'), (6.2, 0.04, 'crossover ≈ 1.25 MB (B / bandwidth = RTT)')])
+
+
+F['d6-5'] = [_d6_5_packets(), _d6_5_encap(), _d6_5_hand(), _d6_5_lat()]
+
+
+# ---- d6-6: names vs objects, the call stack for fact(3)
+def _d6_6_names():
+    s = ''
+    for i, (nm, y) in enumerate([('a', 40), ('b', 100)]):
+        s += Bx(40, y - 16, 50, 32, nm, 'b')
+        s += Ln(92, y, 250, 70 + (i * 2 - 1) * 8, 'al', 'a')
+    s += R(254, 44, 190, 52, 'a', 8)
+    for k, v in enumerate(['1', '2', '3']):
+        s += Bx(268 + k * 56, 54, 48, 32, v, 'b' if k < 2 else 'b')
+    s += T(349, 116, 'one list object in memory', 'm')
+    s += T(270 + 2 * 56 + 24, 36, 'appended via b', 'm')
+    s += Ln(270 + 2 * 56 + 24, 40, 270 + 2 * 56 + 24, 52, 'ln', 'm')
+    s += T(65, 140, 'names', 'm')
+    s += T(470, 56, 'b = a copies the arrow,', 't', 'start') + T(470, 74, 'not the list. Use', 't', 'start') + T(470, 92, 'b = a.copy() for a', 't', 'start') + T(470, 110, 'separate list.', 't', 'start')
+    return raw(s, 640, 150, 'Two names, one object. After b = a, both names refer to the same list, so b.append(3) is visible through a as well.')
+
+
+def _d6_6_stack():
+    s = ''; cw = 104; x0 = 14; fh = 30; base = 142
+    snaps = [[('fact(3)', 'n = 3')], [('fact(3)', 'n = 3'), ('fact(2)', 'n = 2')], [('fact(3)', 'n = 3'), ('fact(2)', 'n = 2'), ('fact(1)', 'returns 1')],
+             [('fact(3)', 'n = 3'), ('fact(2)', 'returns 2 × 1 = 2')], [('fact(3)', 'returns 3 × 2 = 6')]]
+    labs = ['call fact(3)', 'calls fact(2)', 'base case', 'fact(1) popped', 'fact(2) popped']
+    for i, sn in enumerate(snaps):
+        x = x0 + i * (cw + 20)
+        s += Ln(x, base, x + cw, base, 'ln')
+        for j, (f, note) in enumerate(sn):
+            y = base - (j + 1) * (fh + 6)
+            top = j == len(sn) - 1
+            s += R(x, y, cw, fh, 'a' if top else 'b', 4) + T(x + cw / 2, y + 13, f, 't h') + T(x + cw / 2, y + 26, note, 'm')
+        s += T(x + cw / 2, base + 18, labs[i], 'm')
+        if i < 4:
+            s += Ln(x + cw + 3, base - 50, x + cw + 17, base - 50, 'ln', 'm')
+    s += T(x0, 16, 'the call stack over time (top frame = the one running)', 'm', 'start')
+    return raw(s, 640, base + 28, 'Recursion on the call stack. Each call gets its own frame with its own n; frames pile up until the base case, then return one by one, each multiplying by its own n.')
+
+
+X('d6-6', _d6_6_names(), _d6_6_stack())
+
+
+# ---- d6-7: list of pointers vs NumPy array
+def _d6_7_layout():
+    s = ''
+    s += T(10, 16, 'Python list [0.37, 1.5, 2.0, 0.81]', 't h', 'start')
+    objs = [(330, 18), (480, 52), (220, 78), (420, 116)]
+    vals = ['0.37', '1.5', '2.0', '0.81']
+    for k, (x, y) in enumerate(objs):
+        cy = 40 + k * 30
+        s += Bx(20, cy - 13, 44, 26, '•', 'b')
+        s += Ln(64, cy, x - 2, y + 20, 'ln', 'm')
+        s += R(x, y, 112, 40, 'b', 4) + T(x + 6, y + 15, 'type: float', 'm', 'start') + T(x + 6, y + 31, f'refcount · {vals[k]}', 'm', 'start')
+    s += T(20, 170, 'pointers (8 bytes each) to full objects scattered around memory (≈ 24 bytes each)', 'm', 'start')
+    y = 214
+    s += T(10, y - 10, 'NumPy array of float64', 't h', 'start')
+    for k, v in enumerate(vals + ['…', '…']):
+        s += Bx(20 + k * 64, y, 64, 30, v, 'a', 't')
+    s += T(420, y + 12, 'raw 8-byte numbers, side by side,', 'm', 'start') + T(420, y + 27, 'all the same type: compiled code', 'm', 'start') + T(420, y + 42, 'loops with no checks, using SIMD', 'm', 'start')
+    return raw(s, 640, y + 52, 'Why a NumPy dot product is about 100 times faster than a Python loop. A list holds pointers to full Python objects that must be fetched and type-checked one by one; an array holds plain numbers contiguously, ideal for caches and vector instructions.')
+
+
+X('d6-7', _d6_7_layout())
+
+
+# ---- d6-8: sequential vs parallel awaits
+def _d6_8_await():
+    s = ''; x0 = 150; sc = 150  # px per second
+    for t in range(0, 4):
+        x = x0 + t * sc
+        s += Ln(x, 20, x, 236, 'gr') + T(x, 252, f'{t} s', 'm')
+    s += T(x0 - 10, 14, 'for … await (one at a time)', 't h', 'end').replace('text-anchor="end"', 'text-anchor="start"').replace(f'x="{x0 - 10:.1f}"', 'x="10.0"')
+    for i in range(10):
+        y = 24 + i * 9
+        s += R(x0 + i * 0.3 * sc, y, 0.3 * sc - 2, 7, 'wf', 1)
+    s += T(x0 + 3 * sc - 4, 64, '3 s in total', 't h', 'end')
+    s += T(10, 136, 'Promise.all (all at once)', 't h', 'start')
+    for i in range(10):
+        y = 146 + i * 9
+        s += R(x0, y, 0.3 * sc, 7, 'af', 1)
+    s += T(x0 + 0.3 * sc + 8, 196, '≈ 0.3 s: wait only for the slowest', 't h', 'start')
+    for i, l in enumerate(['10 requests,', '300 ms each']):
+        s += T(10, 60 + i * 16, l, 'm', 'start')
+    return raw(s, 640, 258, 'Example 1 as a timeline. Awaiting inside a loop runs the 10 requests end to end; starting them all and awaiting Promise.all lets them overlap, because the waiting happens in the network, not on the JavaScript thread.')
+
+
+X('d6-8', _d6_8_await())
+
+
+# ---- d6-9: move semantics; why push invalidates a borrow
+def _d6_9_move():
+    s = ''
+    for k, (title, sa, ta) in enumerate([('let s = String::from("ACGT");', True, None), ('let t = s;   (move)', False, True)]):
+        x = 10 + k * 320
+        s += T(x, 16, title, 't h', 'start')
+        s += T(x + 4, 40, 'stack', 'm', 'start') + T(x + 170, 40, 'heap', 'm', 'start')
+        s += Bx(x, 50, 70, 30, 's', 'a' if sa else 'b', 't h' if sa else 'm')
+        if ta: s += Bx(x, 96, 70, 30, 't', 'a')
+        s += R(x + 170, 64, 120, 34, 'b', 4)
+        for i, c in enumerate('ACGT'):
+            s += T(x + 185 + i * 28, 86, c, 't h')
+        if sa:
+            s += Ln(x + 72, 65, x + 166, 78, 'al', 'a')
+        else:
+            s += Ln(x + 72, 111, x + 166, 86, 'al', 'a')
+            s += T(x + 35, 146, 's is no longer usable', 'm')
+    s += T(320, 176, 'One owner at a time, so the compiler knows exactly where to free: when t goes out of scope.', 'm')
+    return raw(s, 640, 186, 'A move hands ownership of the heap string from s to t. The bytes are not copied, and using s afterwards is a compile error, which rules out a double free.')
+
+
+def _d6_9_dangle():
+    s = ''
+    s += T(10, 16, 'before v.push(4)', 't h', 'start')
+    s += Bx(10, 40, 60, 28, 'v', 'b') + Bx(10, 84, 60, 28, 'first', 'a', 't')
+    for i, c in enumerate('123'):
+        s += Bx(150 + i * 36, 52, 36, 28, c, 'b', 't')
+    s += Ln(72, 54, 146, 64, 'ln', 'm') + Ln(72, 98, 166, 82, 'al', 'a')
+    s += T(250, 112, 'buffer full (capacity 3)', 'm')
+    s += T(340, 16, 'after a push that reallocates', 't h', 'start')
+    s += Bx(340, 40, 60, 28, 'v', 'b') + Bx(340, 84, 60, 28, 'first', 'a', 't')
+    for i, c in enumerate('123'):
+        s += R(430 + i * 36, 102, 36, 28, 'b', 4, 'stroke-dasharray:4 3') + T(448 + i * 36, 121, c, 'm')
+    s += T(484, 146, 'old buffer freed', 'm')
+    for i, c in enumerate('1234'):
+        s += Bx(470 + i * 36, 34, 36, 28, c, 'b', 't')
+    s += Ln(402, 54, 466, 48, 'ln', 'm') + Ln(402, 98, 444, 108, 'w', 'm')
+    s += T(392, 134, 'dangling', 'm', 'end')
+    s += T(320, 176, 'Rust rejects v.push(4) while the shared borrow first is still in use: shared and mutable at once.', 'm')
+    return raw(s, 640, 186, 'The bug the borrow checker prevents. Pushing can move the vector to a bigger buffer and free the old one, leaving a reference into freed memory.')
+
+
+X('d6-9', _d6_9_move(), _d6_9_dangle())
+
+
+# ---- d6-10: array address arithmetic (replaces cost grid), amortised append, hash table, heap
+def _d6_10_array():
+    s = ''; x0 = 70; w = 64
+    s += T(x0, 18, 'an array of 8-byte numbers starting at address A = 1000', 'm', 'start')
+    for i in range(7):
+        x = x0 + i * w
+        s += Bx(x, 30, w, 34, f'item {i}', 'a' if i == 4 else 'b', 't')
+        s += T(x, 82, str(1000 + 8 * i), 'm')
+    s += T(x0 + 7 * w + 6, 52, '…', 't h', 'start')
+    s += T(x0 - 22, 82, 'address', 'm', 'end')
+    s += Pl([(x0 + 4 * w + w / 2, 96), (x0 + 4 * w + w / 2, 66)], 'al', 'a')
+    s += T(x0 + 4 * w + w / 2, 116, 'item 4 is at A + 4 × 8 = 1032: one multiply and one add, however long the array', 't')
+    return raw(s, 640, 126, 'Why indexing an array is O(1). Items of equal size sit side by side, so the address of item i is computed directly as A + i·s.')
+
+
+def _d6_10_amort():
+    def cost(n):
+        n = int(n)
+        k = 1; c = 0
+        while k < n: c += k; k *= 2
+        return n + c
+    return plot([(lambda n: cost(n) / int(n), '', 'a')],
+                'Average work per append (writes plus copies, divided by n) for a list that doubles when full. It jumps after each copy and then falls back, staying between 2 and 3 for ever: a constant, which is what amortised O(1) means.',
+                (1, 130), (0, 4), 'number of appends n', 'operations per append', hlines=[(2, ''), (3, '')],
+                pts=[(2 ** k, cost(2 ** k) / 2 ** k, 'a') for k in range(1, 8)] + [(2 ** k + 1, cost(2 ** k + 1) / (2 ** k + 1), 'w') for k in range(2, 7)],
+                notes=[(45, 1.2, 'blue dots: n = 2, 4, …, 128, just before a copy (under 2)'), (45, 0.85, 'red dots: just after a copy (approaching 3)')])
+
+
+def _d6_10_hash():
+    s = ''; xs = 330; sh = 26
+    keys = [('"BRCA1"', 0), ('"TP53"', 3), ('"EGFR"', 3), ('"MYC"', 6)]
+    for i in range(8):
+        y = 14 + i * sh
+        s += Bx(xs, y, 40, sh - 2, str(i), 'b', 'm')
+    for k, (key, slot) in enumerate(keys):
+        y = 26 + k * 52
+        s += Bx(10, y - 14, 80, 28, key, 'a' if k == 2 else 'b', 't')
+        s += T(150, y + 4, f'hash mod 8 = {slot}', 'm')
+        s += Ln(92, y, 102, y, 'ln')
+        s += Ln(200, y, xs - 4, 14 + slot * sh + 12, 'w' if k == 2 else 'ln', 'm')
+    # slot contents
+    s += Bx(xs + 60, 14 + 3 * sh, 80, sh - 2, '"TP53"', 'b', 't') + Ln(xs + 140, 14 + 3 * sh + 12, xs + 156, 14 + 3 * sh + 12, 'ln', 'm') + Bx(xs + 158, 14 + 3 * sh, 80, sh - 2, '"EGFR"', 'a', 't')
+    s += Bx(xs + 60, 14 + 6 * sh, 80, sh - 2, '"MYC"', 'b', 't') + Bx(xs + 60, 14 + 0 * sh, 80, sh - 2, '"BRCA1"', 'b', 't')
+    for slot in (0, 3, 6):
+        s += Ln(xs + 40, 14 + slot * sh + 12, xs + 58, 14 + slot * sh + 12, 'ln')
+    s += T(xs + 160, 14 + 3 * sh - 6, 'collision: chained', 'm', 'start')
+    s += T(xs + 20, 232, 'table of m = 8 slots, load factor α = 4/8', 'm')
+    return raw(s, 640, 240, 'A hash table. The key itself decides its slot, so a lookup goes straight to one place. Two keys sharing a slot (a collision) cost one extra comparison; keeping the table under about two-thirds full keeps such chains short.')
+
+
+def _d6_10_heap():
+    s = ''; vals = [1, 3, 2, 7, 4, 5, 9]
+    P = [(200, 26), (110, 86), (290, 86), (65, 146), (155, 146), (245, 146), (335, 146)]
+    for i in range(1, 7):
+        p = (i - 1) // 2
+        s += Ln(*P[p], *P[i], 'ln')
+    for i, (x, y) in enumerate(P):
+        s += f'<circle cx="{x}" cy="{y}" r="17" class="{"a" if i == 0 else "b"}"/>' + T(x, y + 5, str(vals[i]), 't h')
+        s += T(x + 21, y - 10, f'[{i}]', 'm', 'start')
+    s += T(200, 186, 'every parent ≤ its children; minimum at the root', 'm')
+    x0 = 420; w = 30
+    s += T(x0, 24, 'the same heap as a plain array', 'm', 'start')
+    for i, v in enumerate(vals):
+        s += Bx(x0 + i * w, 52, w, 30, str(v), 'a' if i == 0 else 'b', 't') + T(x0 + i * w + w / 2, 46, str(i), 'm')
+    s += f'<path d="M {x0 + 1.5 * w},84 C {x0 + 1.5 * w},118 {x0 + 3.5 * w},118 {x0 + 3.5 * w},86" class="al" style="fill:none" marker-end="AARROW"/>'
+    s += f'<path d="M {x0 + 1.5 * w},84 C {x0 + 1.5 * w},132 {x0 + 4.5 * w},132 {x0 + 4.5 * w},86" class="al" style="fill:none" marker-end="AARROW"/>'
+    s += T(x0, 152, 'children of position i are at', 'm', 'start') + T(x0, 168, '2i + 1 and 2i + 2 (here 1 → 3, 4)', 'm', 'start')
+    return raw(s, 640, 196, 'A binary min-heap drawn as a tree and stored as an array. Its height is log₂ n, so sifting a new or replaced item up or down takes O(log n) swaps.')
+
+
+F['d6-10'] = [_d6_10_array(), _d6_10_amort(), _d6_10_hash(), _d6_10_heap()]
