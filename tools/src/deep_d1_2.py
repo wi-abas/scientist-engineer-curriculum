@@ -15,6 +15,7 @@ add('d1-2', 'Foundation', r'''
 <p><b>Why elimination works.</b> If $A=B$ and $C=D$ then adding the equations gives $A+C=B+D$, which is also true (balance again). So you can add or subtract equations, or multiples of them, to cancel one unknown:</p>
 $$\begin{cases}2x+3y=12\\ x-y=1\end{cases}\quad\xrightarrow{\;3\times\text{second}\;}\quad\begin{cases}2x+3y=12\\ 3x-3y=3\end{cases}\quad\xrightarrow{\text{add}}\quad5x=15.$$
 <p>So $x=3$, and from $x-y=1$ we get $y=2$. Check in the first: $6+6=12$ ✓.</p>
+<!--fig-->
 <p>Lines usually cross once. If they are parallel (same slope, different position) there is no solution; if they are the same line there are infinitely many. In the algebra, the first case shows up as a contradiction like $0=5$ and the second as $0=0$. This picture, scaled to thousands of unknowns, is linear algebra.</p>
 
 <h3>3. Inequalities and the flip</h3>
@@ -45,6 +46,7 @@ $$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.$$
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: when does the ball land?</b><p>A ball is thrown upward: $h(t)=-4.9t^2+14.7t+2$ metres. When does it hit the ground?</p>
 <p>Set $h=0$ with $a=-4.9,\ b=14.7,\ c=2$. The discriminant is $14.7^2-4(-4.9)(2)=216.09+39.2=255.29$, and $\sqrt{255.29}\approx15.98$. Then $t=\frac{-14.7\pm15.98}{-9.8}$, giving $t\approx3.13$ s or $t\approx-0.13$ s. The negative root is a moment before the throw, so we discard it. The ball lands after about 3.13 s.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: completing the square to find a maximum</b><p>A farmer has 40 m of fence for a rectangular pen against a long wall (no fence needed on the wall side). What dimensions give the biggest area?</p>
 <p>Let the two sides perpendicular to the wall be $x$ each; the side parallel to it is $40-2x$. Area $A=x(40-2x)=-2x^2+40x$. Complete the square: $A=-2(x^2-20x)=-2\big[(x-10)^2-100\big]=200-2(x-10)^2$. The square is never negative, so $A$ is biggest when $x=10$, giving $A=200$ m². The pen is 10 m by 20 m.</p></div>

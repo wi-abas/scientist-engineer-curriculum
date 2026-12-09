@@ -28,6 +28,7 @@ add('d1-7', 'Foundation', r'''
 <tr><td>365</td><td>2.7146</td></tr><tr><td>1,000,000</td><td>2.718280</td></tr>
 </table>
 <p>More frequent payments help, but with diminishing returns. The values creep up to a limit, and that limit is called $e\approx2.71828$. It is the amount you end up with if interest is added <em>continuously</em>, every instant.</p>
+<!--fig-->
 <p>Now see why this is the natural way to describe growth. Say a quantity $N$ grows at a rate proportional to its own size: in a tiny time $\Delta t$ it increases by $kN\,\Delta t$. That is the same as multiplying by $(1+k\,\Delta t)$ each tiny step. Over time $t$ there are $n=\frac t{\Delta t}$ steps:</p>
 $$N(t)=N_0\left(1+\frac{kt}{n}\right)^n\;\longrightarrow\;N_0\,e^{kt}\quad\text{as }n\to\infty.$$
 <p>(Taking $\Delta t$ smaller and smaller is exactly the continuous compounding limit with total rate $kt$.) So $N(t)=N_0e^{kt}$ is <b>the</b> description of anything growing (or, with $k&lt;0$, decaying) at a rate proportional to its current size: bacteria, a drug in the blood, a capacitor discharging, uranium decaying. In the derivatives lesson you will see $e^x$ characterised as the function equal to its own rate of change.</p>
@@ -57,12 +58,14 @@ $$\log_b(mn)=\log_bm+\log_bn,\qquad\log_b\frac mn=\log_bm-\log_bn,\qquad\log_b(m
 
 <h3>7. Log scales: straightening curves</h3>
 <p>If $y=a\,b^x$ then $\log y=\log a+x\log b$. That is a straight line in $x$, with slope $\log b$. So on a <b>semi-log plot</b> (log scale on the $y$-axis), exponential growth becomes a straight line, and the slope is the growth rate. If instead $y=a\,x^k$ (a <b>power law</b>), then $\log y=\log a+k\log x$: a straight line on a <b>log-log plot</b> with slope $k$. Scientists plot data both ways and see which gives a straight line; that tells them whether the relationship is exponential or a power law, and the slope gives the parameter.</p>
+<!--fig-->
 
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: radiocarbon dating</b><p>Carbon-14 has a half-life of 5730 years. A bone retains 30% of its original carbon-14. How old is it?</p>
 <p>First find the decay rate from the half-life: $\frac12=e^{-k(5730)}$, so $k=\frac{\ln2}{5730}\approx1.21\times10^{-4}$ per year.</p>
 <p>Then solve $0.30=e^{-kt}$: $t=\frac{-\ln0.30}{k}=\frac{1.204}{1.21\times10^{-4}}\approx9950$ years.</p>
 <p><b>Sanity check:</b> after one half-life 50% remains and after two, 25%. We have 30%, a little more than 25%, so the age should be a little under $2\times5730=11{,}460$. 9950 fits.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: finding the growth law from two data points</b><p>A bacterial culture has 500 cells at $t=2$ h and 4000 cells at $t=5$ h. Find $N(t)=N_0e^{kt}$ and the doubling time.</p>
 <p>Divide the two equations to eliminate $N_0$: $\frac{4000}{500}=\frac{N_0e^{5k}}{N_0e^{2k}}=e^{3k}$. So $8=e^{3k}$ and $k=\frac{\ln8}{3}=\frac{3\ln2}{3}=\ln2\approx0.693$ per hour.</p>

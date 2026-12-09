@@ -22,6 +22,7 @@ $$\sin\theta=\frac{\text{opposite}}{\text{hypotenuse}},\qquad \cos\theta=\frac{\
 <tr><td>$\cos$</td><td>$1$</td><td>$\frac{\sqrt3}2$</td><td>$\frac{\sqrt2}2$</td><td>$\frac12$</td><td>$0$</td></tr>
 </table>
 <p>You do not need to memorise this: sketch the two triangles and read it off. The pattern ($\sqrt0/2,\sqrt1/2,\sqrt2/2,\sqrt3/2,\sqrt4/2$ for sine) is a handy check.</p>
+<!--fig-->
 
 <h3>3. Radians: measuring angles by arc length</h3>
 <p>Degrees are an accident of history (360 is convenient to divide). A more natural measure uses the circle itself. Stand at the centre of a circle of radius $r$ and look at an arc of length $s$ on the edge. The <b>angle in radians</b> is $\theta=\frac sr$, the arc divided by the radius. One radian is the angle whose arc is exactly one radius long. The full circle has arc $2\pi r$, so a full turn is $2\pi$ radians, and</p>
@@ -47,6 +48,7 @@ $$PQ^2=(\cos a-\cos b)^2+(\sin a-\sin b)^2=\underbrace{(\cos^2a+\sin^2a)}_{1}+\u
 <p><b>By the law of cosines</b> in triangle $OPQ$ with two sides of length 1 and angle $a-b$ between them: $PQ^2=1+1-2\cos(a-b)$.</p>
 <p>Equate the two: $2-2\cos(a-b)=2-2(\cos a\cos b+\sin a\sin b)$. Hence</p>
 $$\cos(a-b)=\cos a\cos b+\sin a\sin b.$$
+<!--fig-->
 <p>Everything else follows by substitution. Replace $b$ with $-b$ and use $\cos(-b)=\cos b$, $\sin(-b)=-\sin b$:</p>
 $$\cos(a+b)=\cos a\cos b-\sin a\sin b.$$
 <p>For sine, use the fact that a sine is a shifted cosine: $\sin x=\cos(\tfrac\pi2-x)$. Then</p>
@@ -69,6 +71,7 @@ $$y=A\sin(\omega t+\phi)+D.$$
 <div class="ex"><b>Example 1: two measurements, no tape</b><p>You can't get close to the base of a tower. From one spot the top is at $30^\circ$ elevation. You walk 40 m towards it and it is at $45^\circ$. How tall is it?</p>
 <p>Let $h$ be the height and $d$ the new distance from the base. At $45^\circ$: $\tan45^\circ=1=\frac hd$, so $d=h$. At the first spot the distance was $d+40=h+40$: $\tan30^\circ=\frac1{\sqrt3}=\frac h{h+40}$.</p>
 <p>Cross-multiply: $h+40=\sqrt3\,h$, so $h(\sqrt3-1)=40$ and $h=\frac{40}{\sqrt3-1}=20(\sqrt3+1)\approx54.6$ m.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: combining two forces</b><p>Forces of 30 N and 40 N pull on one point, with $60^\circ$ between them. Find the resultant.</p>
 <p>Draw the forces head to tail. The triangle's sides are 30, 40 and the resultant $R$. The angle <em>inside</em> the triangle between the 30 and 40 sides is $180^\circ-60^\circ=120^\circ$ (the exterior angle is $60^\circ$). Law of cosines:</p>

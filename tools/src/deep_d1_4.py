@@ -38,6 +38,7 @@ $$(x-h)^2+(y-k)^2=r^2.$$
 <li><b>Ellipse:</b> points whose distances to two foci add to a constant. In standard position $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$. Planetary orbits are ellipses with the Sun at one focus.</li>
 <li><b>Hyperbola:</b> points whose distances to two foci differ by a constant: $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$. Used in some navigation systems (a ship measures the difference in arrival time of two signals) and in the paths of unbound comets.</li>
 </ul>
+<!--fig-->
 
 <h3>6. Intersections</h3>
 <p>Where two curves meet, both equations hold at once, so solve them simultaneously. For a line and a circle, substitute the line into the circle: you get a quadratic, whose discriminant tells you how many points: two (a secant), one (a tangent) or none.</p>
@@ -49,6 +50,7 @@ $$(x-h)^2+(y-k)^2=r^2.$$
 
 <div class="ex"><b>Example 2: where a line meets a circle</b><p>Where does $y=x+1$ meet $x^2+y^2=13$?</p>
 <p>Substitute: $x^2+(x+1)^2=13\Rightarrow2x^2+2x-12=0\Rightarrow x^2+x-6=0\Rightarrow(x+3)(x-2)=0$. So $x=2$ or $-3$. The points are $(2,3)$ and $(-3,-2)$. Check: $4+9=13$ ✓ and $9+4=13$ ✓.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 3: a perpendicular and a distance</b><p>Find the line through $(2,-1)$ perpendicular to $y=4x+7$, and the distance from the origin to it.</p>
 <p>Slope $-\frac14$. Point-slope: $y+1=-\frac14(x-2)$, so $4y+4=-x+2$, i.e. $x+4y=-2$. Distance from $(0,0)$: $\frac{|0+0-(-2)|}{\sqrt{1+16}}=\frac2{\sqrt{17}}\approx0.485$.</p></div>
