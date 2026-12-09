@@ -13,6 +13,7 @@ add('d4-15', 'Core', r'''
 <h3>2. DNA methylation and how it is copied</h3>
 <p>The best understood mark is a methyl group (–CH₃) attached to cytosine, mainly where C is followed by G (a <b>CpG</b> site). Enzymes called DNA methyltransferases (DNMTs) add it. Methylated promoters are usually silent: the methyl groups block some transcription factors and attract proteins that compact chromatin.</p>
 <p>How does a pattern of methylation survive DNA replication? The answer lies in a neat piece of symmetry. The sequence CG read on one strand pairs with GC on the other, which read 5′→3′ is also CG. So a CpG site has a cytosine on each strand, and both are normally methylated. When DNA is copied, each new double helix has one old strand (methylated) and one new strand (not yet): the site is <b>hemimethylated</b>. A maintenance enzyme, DNMT1, recognises exactly this half-marked state and methylates the new strand to match. Sites that were unmethylated on both strands stay unmethylated. The pattern is copied just as base pairing copies the sequence. The copying is good but not perfect, roughly 95–99% per site per division, so neighbouring sites and other marks help reinforce it. Other enzymes, the TETs, remove methylation, making the mark reversible.</p>
+<!--fig-->
 <p>Methylation does several important jobs: it keeps the many copies of "jumping genes" (transposons) in the genome silent; it underlies <b>genomic imprinting</b>, in which some genes are expressed only from the copy inherited from one particular parent; and it helps keep one X chromosome switched off in female mammals.</p>
 
 <h3>3. Histone marks: writers, readers and erasers</h3>
@@ -45,6 +46,7 @@ add('d4-15', 'Core', r'''
 
 <div class="ex"><b>Example 2: how fast does a mark decay without help?</b><p>If DNMT1 restored methylation at a site with 97% accuracy per division, and nothing else reinforced it, what fraction of cells would still carry the mark after 50 divisions?</p>
 <p>$0.97^{50}\approx0.22$. Only about a fifth. Real patterns are far more stable than this, which shows that feedback matters: methylation at neighbouring sites, histone marks and reader proteins re-recruit the enzymes, restoring sites that were missed. Stability comes from the network of marks, not from any single copying step.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 3: a drug that opens chromatin</b><p>An HDAC inhibitor is added to cancer cells. What happens to histone acetylation, to chromatin and to silenced genes?</p>
 <p>Deacetylases can no longer remove acetyl groups, while acetyl writers keep adding them, so acetylation rises. Chromatin opens and some silenced genes, including tumour suppressors, are switched back on. The effect is broad rather than gene-specific, which is why such drugs have many side effects.</p></div>

@@ -36,6 +36,7 @@ $$\Pi=300\text{ mol/m}^3\times8.314\times310\text{ K}\approx7.7\times10^5\text{ 
 <p>Cells move ions and polar molecules across with two kinds of membrane protein. When they let things flow downhill, down the concentration gradient, no energy is needed: this is <b>facilitated diffusion</b>.</p>
 <p><b>Channels</b> are pores. When open, ions stream through at up to $10^7$–$10^8$ per second per channel. They are usually <b>gated</b>: they open in response to a voltage change, a binding molecule, or stretch. They are also highly selective. The potassium channel passes K⁺ about 10 000 times more readily than Na⁺, even though Na⁺ is smaller. The trick is in its narrow <b>selectivity filter</b>, lined with oxygen atoms spaced to fit a K⁺ ion exactly. A K⁺ ion entering sheds its water shell, but the filter's oxygens replace the water just as well, so it pays no energy cost. A Na⁺ ion is too small to touch all the oxygens at once, so it would lose its water shell without a good replacement: for Na⁺ the filter is an energy hill.</p>
 <p><b>Carriers</b> (transporters) work differently: they bind the molecule on one side, change shape, and release it on the other, like a revolving door. The glucose transporters (GLUT) in most of your cells work this way. Each carrier handles only hundreds to thousands of molecules per second, and because there are a fixed number of carriers, the uptake rate levels off at high concentration (it <b>saturates</b>), following the same curve as an enzyme.</p>
+<!--fig-->
 
 <h3>6. Ions feel voltage too: the Nernst equation</h3>
 <p>For an uncharged molecule, "downhill" just means toward lower concentration. For an ion, there is a second push: the voltage across the membrane. Most cells are negative inside by about 70 mV. A positive ion is pulled inward by this voltage even if its concentration is higher inside.</p>
@@ -46,6 +47,7 @@ $$E=\frac{RT}{zF}\ln\frac{c_{\text{out}}}{c_{\text{in}}}.$$
 <p>At 37 °C, $\frac{RT}F=26.7$ mV, and converting to base-10 logs multiplies by 2.303, so for $z=+1$, $E=61.5\log_{10}\frac{c_{\text{out}}}{c_{\text{in}}}$ mV. Each tenfold concentration ratio is worth about 61.5 mV.</p>
 <p>Typical values: K⁺ is 140 mM inside and 5 mM outside, giving $E_K=61.5\log\frac{5}{140}\approx-89$ mV. Na⁺ is 12 mM inside and 145 mM outside, giving $E_{Na}\approx+67$ mV. At rest, the membrane has many open K⁺ "leak" channels and few open Na⁺ channels, so the voltage sits near $E_K$, at about −70 mV, pulled a little toward $E_{Na}$. The <b>Goldman equation</b> makes this precise by weighting each ion by its permeability. Change the permeabilities, by opening Na⁺ channels for instance, and the voltage swings toward $E_{Na}$: that is how a nerve impulse starts.</p>
 <p>Surprisingly few ions are needed to set this voltage. The membrane acts as a capacitor of about 1 µF per cm². Charging it to 70 mV takes $Q=CV=7\times10^{-8}$ C/cm², or $Q/F\approx7\times10^{-13}$ mol of ions per cm². For a typical cell, that is about one in every 60 000 of its potassium ions. The voltage changes quickly, but the concentrations barely move.</p>
+<!--fig-->
 
 <h3>7. Active transport: pumping uphill</h3>
 <p>Leaks and diffusion run gradients down. To build and keep them, cells must push ions uphill, which requires energy.</p>
@@ -66,6 +68,7 @@ $$E=\frac{RT}{zF}\ln\frac{c_{\text{out}}}{c_{\text{in}}}.$$
 
 <div class="ex"><b>Example 3: can one ATP pay for the pump?</b><p>Using the same conditions (K⁺ 140 mM inside, 5 mM outside), does one ATP, worth about 50 kJ/mol in the cell, provide enough energy for one cycle of the Na⁺/K⁺ pump?</p>
 <p>Moving Na⁺ out is the reverse of Example 2: +13.2 kJ/mol each, so $3\times13.2=39.6$ kJ/mol. Moving K⁺ in: $\Delta G=RT\ln\frac{140}{5}+F(-0.070)=2.58\times3.33-6.75=8.6-6.8=+1.8$ kJ/mol each, so 3.7 for two. (K⁺ is close to equilibrium: the voltage nearly balances its concentration gradient.) Total about 43 kJ/mol, less than 50. One ATP is enough, with a little to spare, which is why the pump moves exactly 3 Na⁺ and 2 K⁺ rather than more.</p></div>
+<!--fig-->
 
 <h2>Common mistakes</h2>
 <div class="callout warn">

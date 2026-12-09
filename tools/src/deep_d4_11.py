@@ -23,6 +23,7 @@ $$\theta=\frac{[\text{A}]}{K_d+[\text{A}]}.$$
 <p>Cells often need sharper switches. If $n$ factor molecules must bind together, helping each other (<b>cooperative binding</b>), the response becomes</p>
 $$\theta=\frac{[\text{A}]^n}{K^n+[\text{A}]^n},$$
 <p>the <b>Hill equation</b>. For $n=4$, going from 10% to 90% needs only a 3-fold rise in [A] (because $81^{1/4}=3$). Cooperativity turns a dimmer into a switch. That is how a smooth gradient of a signalling molecule across an embryo can produce sharp borders between body regions: cells on one side of a threshold switch a gene fully on, those on the other side leave it fully off.</p>
+<!--fig-->
 
 <h3>5. Master regulators and cell identity</h3>
 <p>Some factors sit at the top of a cascade and switch on whole programmes. Adding <b>MyoD</b> to skin cells in culture turns many of them into muscle-like cells. <b>Pax6</b> is needed for eye development across animals; switched on in the wrong place in a fruit fly, it can produce extra eye tissue on legs or wings. Yamanaka's four factors (Oct4, Sox2, Klf4 and c-Myc) reset adult cells to an embryonic-like state, creating induced pluripotent stem cells (Nobel Prize 2012). These reprogrammed cells are now used to grow patient-specific neurons and heart cells for research.</p>
@@ -35,6 +36,7 @@ $$\theta=\frac{[\text{A}]^n}{K^n+[\text{A}]^n},$$
 <li><b>Positive feedback</b>: a factor activates its own gene. Once its level passes a threshold, it keeps itself on even after the original signal disappears. This creates a <b>bistable switch</b>, with two stable states, on and off, and is how cells make lasting, all-or-none decisions such as committing to become muscle. Two factors that repress each other make the same kind of switch.</li>
 <li><b>Feed-forward loops</b>: A activates B, and both are needed to activate C. A brief pulse of A fades before B builds up, so C ignores short noisy signals and responds only to sustained ones: a filter.</li>
 </ul>
+<!--fig-->
 
 <h3>7. After transcription</h3>
 <p><b>MicroRNAs</b>, short RNAs about 22 nucleotides long, pair with matching sequences in the 3′ untranslated region of target mRNAs and reduce their translation and stability; one microRNA can tune hundreds of targets. Translation itself can be controlled: when iron is scarce, a protein binds a hairpin in the mRNA for ferritin (an iron-storage protein) and blocks its translation, so the cell does not lock away iron it needs. Finally, protein activity is controlled by modifications such as phosphorylation and by targeted destruction.</p>

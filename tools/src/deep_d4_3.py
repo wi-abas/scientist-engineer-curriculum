@@ -14,7 +14,9 @@ add('d4-3', 'Foundation', r'''
 <p>A cell takes in food and oxygen and gets rid of waste through its surface, but its needs scale with its volume. For a sphere of radius $r$, surface area is $4\pi r^2$ and volume is $\frac43\pi r^3$, so</p>
 $$\frac{\text{surface}}{\text{volume}}=\frac3r.$$
 <p>Double the radius and each unit of volume has half as much surface serving it. Grow ten times bigger and supply per unit volume falls tenfold. Big cells starve.</p>
+<!--fig-->
 <p>Distance inside the cell matters too. Molecules spread by diffusion, a random walk, and the typical time to wander a distance $x$ grows with the <em>square</em> of the distance: $t\approx\frac{x^2}{2D}$, where $D$ is the diffusion coefficient, about $10^{-9}$ m²/s for a small molecule in water. Over 10 µm: $\frac{(10^{-5})^2}{2\times10^{-9}}=0.05$ s, fast enough. Over 1 mm: about 500 s, eight minutes. Over 1 cm: about 14 hours. That square law is why cells are microscopic, and why large organisms need lungs, guts and blood vessels: they bring the outside to within a few cell widths of every cell. It also explains the eukaryote's solutions: an internal membrane system adds surface, and the cytoskeleton carries cargo actively rather than waiting for diffusion.</p>
+<!--fig-->
 
 <h3>3. Why compartments help</h3>
 <p>A eukaryotic cell is like a factory with separate rooms. Compartments let incompatible chemistry run side by side: lysosomes keep powerful digestive enzymes at pH 4.5–5, which would harm the rest of the cell at its pH of 7.2; and those enzymes barely work at pH 7.2, so a leaky lysosome does little damage. Compartments also concentrate the parts of a process in one place, and their membranes give a large surface for membrane-bound enzymes, such as the folded inner membrane of mitochondria.</p>
