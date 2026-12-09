@@ -54,3 +54,35 @@ F['d10-24'] = flow([('Candidate space', 'millions of compositions'), ('Fast scre
                    'Computational materials discovery narrows a huge search space step by step, spending expensive computation only on the most promising candidates.')
 F['d10-25'] = flow([('Emissions scenario', 'energy use, policy'), ('Carbon cycle', 'how much stays in the air'), ('Radiative forcing', 'extra energy trapped'), ('Climate response', 'temperature, rainfall'), ('Impacts', 'and feedbacks into the energy system')],
                    'The chain an integrated climate–energy model follows. Each link has its own uncertainty, which models report as ranges.')
+
+# ---- d10-12 metabolic engineering
+F['d10-12'] = [
+    raw('''
+<rect x="30" y="30" width="150" height="150" rx="6" class="b"/>
+<text x="105" y="22" class="m" text-anchor="middle">reactions (columns)</text>
+<text x="18" y="105" class="m" text-anchor="middle" transform="rotate(-90,18,105)">metabolites (rows)</text>
+<text x="105" y="100" class="t h" text-anchor="middle">S</text>
+<text x="105" y="120" class="m" text-anchor="middle">stoichiometry</text>
+<text x="200" y="110" class="t h" text-anchor="middle">&#215;</text>
+<rect x="220" y="30" width="34" height="150" rx="6" class="b"/>
+<text x="237" y="22" class="m" text-anchor="middle">v</text>
+<text x="237" y="110" class="t h" text-anchor="middle">v</text>
+<text x="275" y="110" class="t h" text-anchor="middle">=</text>
+<rect x="295" y="30" width="34" height="150" rx="6" class="a"/>
+<text x="312" y="110" class="t h" text-anchor="middle">0</text>
+<text x="180" y="208" class="m" text-anchor="middle">nothing piles up inside the cell</text>
+<line x1="360" y1="105" x2="400" y2="105" class="al" marker-end="AARROW"/>
+<polygon points="440,40 580,60 600,150 470,185 430,120" class="ar"/>
+<polygon points="440,40 580,60 600,150 470,185 430,120" class="ln" fill="none"/>
+<text x="515" y="30" class="m" text-anchor="middle">all flux patterns that balance</text>
+<circle cx="580" cy="62" r="5" class="af"/>
+<text x="572" y="86" class="t" text-anchor="end">most growth</text>
+<text x="572" y="102" class="m" text-anchor="end">the LP picks this corner</text>
+<text x="515" y="205" class="m" text-anchor="middle">a few thousand unknowns, solved in seconds</text>
+''', 640, 225,
+        'Flux balance analysis. Steady state turns the stoichiometry into Sv = 0, which leaves a whole space of possible flux patterns; a linear program picks the one corner that maximises growth. No rate constants are needed, which is why it scales to a whole genome.'),
+    bars([('oxygen supply, kLa = 200 h⁻¹', 1.4, 'the tank can deliver this'),
+          ('cells at 10 g/L demand', 3.2, '2.3× more than supply')],
+         'Why a strain that thrives in a flask starves in a 100 m³ tank. Oxygen is barely soluble (about 7 mg/L), so supply is capped at kLa × C* = 1.4 g per litre per hour, while a dense culture respiring at 10 mmol O₂ per gram per hour demands 3.2. The culture goes oxygen-limited and makes by-products instead.',
+         unit=' g/(L·h)', hl=(1,)),
+]
