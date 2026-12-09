@@ -26,6 +26,7 @@ $$L_{10}=\left(\frac{C}{P}\right)^3\ \text{million revolutions (ball bearings)},
 
 <h3>6. Mechanisms and degrees of freedom</h3>
 <p>A mechanism is a set of rigid links joined so that they move in a controlled way. How many inputs does it need? Each free link in a plane has 3 degrees of freedom (two translations and a rotation). A pin or sliding joint removes 2 of them; a joint that allows both rolling and sliding removes 1. Counting gives <b>Grübler's formula</b>: $F=3(n-1)-2j_1-j_2$, with $n$ links including the fixed ground. The <b>four-bar linkage</b> (four links, four pins) has $F=3\times3-2\times4=1$: one motor drives the whole thing, which is why it appears in windscreen wipers, bicycle suspensions and knee prostheses. Grashof's condition says whether a link can rotate fully: the shortest plus the longest link must be no more than the sum of the other two. Other classics: the slider–crank (engines and pumps), cams (a shaped disc that programs a follower's motion), ratchets and Geneva drives (intermittent motion).</p>
+<!--fig-->
 
 <h3>7. Precision</h3>
 <p>Real elements have <b>backlash</b> (play between gear teeth or in a screw nut), compliance, friction with stick–slip, and thermal growth. A robot arm with 0.1° of backlash at the shoulder misplaces its tool by 1.7 mm at 1 m reach. Remedies: preloaded bearings and nuts, anti-backlash gears, harmonic (strain-wave) drives with zero backlash and ratios of 100:1 (standard in robot joints), and exact-constraint design that fixes each degree of freedom once and only once.</p>
@@ -40,6 +41,7 @@ $$L_{10}=\left(\frac{C}{P}\right)^3\ \text{million revolutions (ball bearings)},
 <div class="ex"><b>Example 3: bearing life</b>
 <p>A ball bearing with $C=10$ kN carries 1 kN at 1500 rpm. $L_{10}$ in hours? And at 2 kN?</p>
 <p>$(10/1)^3=1000$ million revolutions; at 1500 rpm that is $10^9/(1500\times60)=11{,}100$ hours. At 2 kN: $5^3=125$ million revolutions, about 1390 hours, eight times less.</p></div>
+<!--fig-->
 
 <h2>Common mistakes</h2>
 <div class="callout warn"><ul>

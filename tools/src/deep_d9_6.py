@@ -38,9 +38,11 @@ $$M=\int\frac{E}{\rho}y^2\,dA=\frac{E}{\rho}I,\qquad I=\int y^2\,dA.$$
 <div class="ex"><b>Example 2: the plank on edge and flat</b>
 <p>A 50 × 200 mm timber joist ($E=10$ GPa) spans 4 m, simply supported, with 5 kN at mid-span. Compare stress and deflection on edge and flat.</p>
 <p>$M=FL/4=5000\times4/4=5000$ N·m $=5\times10^6$ N·mm. On edge: $I=50\times200^3/12=33.3\times10^6$ mm⁴, $c=100$ mm, $\sigma=\frac{5\times10^6\times100}{33.3\times10^6}=15$ MPa; $\delta=\frac{5000\times4000^3}{48\times10{,}000\times33.3\times10^6}=20$ mm. Flat: $I=200\times50^3/12=2.08\times10^6$ mm⁴, $c=25$ mm, $\sigma=60$ MPa (four times more) and $\delta=320$ mm (sixteen times more). Standing on the flat plank, you would feel it.</p></div>
+<!--fig-->
 <div class="ex"><b>Example 3: solid or hollow shaft?</b>
 <p>A 40 mm solid steel shaft carries 500 N·m. Compare with a tube of 40 mm outside and 30 mm inside diameter.</p>
 <p>Solid: $J=\pi\times40^4/32=251{,}000$ mm⁴; $\tau=\frac{500{,}000\times20}{251{,}000}=39.8$ MPa. Tube: $J=\pi(40^4-30^4)/32=172{,}000$ mm⁴; $\tau=58.2$ MPa. The tube uses $\frac{40^2-30^2}{40^2}=44\%$ of the material yet keeps 68% of the torsional stiffness. Per kilogram, it is the better shaft.</p></div>
+<!--fig-->
 
 <h2>Common mistakes</h2>
 <div class="callout warn"><ul>

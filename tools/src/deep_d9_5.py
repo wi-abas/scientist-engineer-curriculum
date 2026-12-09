@@ -42,9 +42,11 @@ add('d9-5', 'Core', r'''
 <p>A uniform ladder of weight $W$ and length $L$ rests at angle $\theta$ to the floor against a smooth wall. Floor friction coefficient $\mu$. Find the smallest safe angle.</p>
 <p>Forces: weight $W$ at the middle; the smooth wall pushes horizontally with $N_w$; the floor pushes up with $N_f$ and sideways with friction $F$. Vertical balance: $N_f=W$. Horizontal: $F=N_w$. Moments about the foot (eliminating $N_f$ and $F$): the wall force acts at height $L\sin\theta$, the weight at horizontal distance $\frac L2\cos\theta$, so $N_wL\sin\theta=W\frac L2\cos\theta$, giving $N_w=\frac{W}{2\tan\theta}$.</p>
 <p>No slip requires $F\le\mu N_f$: $\frac{W}{2\tan\theta}\le\mu W$, so $\tan\theta\ge\frac1{2\mu}$. With $\mu=0.4$: $\tan\theta\ge1.25$, $\theta\ge51^\circ$. Note the ladder's length and weight cancel; only friction sets the angle.</p></div>
+<!--fig-->
 <div class="ex"><b>Example 2: a triangular roof truss</b>
 <p>An equilateral triangle truss (sides at 60°) is pinned at one lower corner, on a roller at the other, and carries 10 kN at the apex. Member forces?</p>
 <p>By symmetry each support carries 5 kN. Apex joint: the two sloping members each push with force $F$ along their lines; vertical balance $2F\sin60^\circ=10$, so $F=5.77$ kN in compression. Left support joint: the sloping member pushes down and outward; its horizontal component $5.77\cos60^\circ=2.89$ kN must be resisted by the bottom tie, which is in tension 2.89 kN. Check vertical: $5.77\sin60^\circ=5.0$ kN, matching the reaction. Counting: $m=3$, $r=3$, $j=3$, so $m+r=6=2j$: determinate.</p></div>
+<!--fig-->
 <div class="ex"><b>Example 3: rolling versus sliding down a slope</b>
 <p>A solid cylinder ($I=\frac12mr^2$) rolls without slipping down a ramp, dropping 1 m. Speed at the bottom? Compare with a frictionless sliding block.</p>
 <p>Work–energy: $mgh=\frac12mv^2+\frac12I\omega^2$ with $\omega=v/r$, so $mgh=\frac12mv^2+\frac14mv^2=\frac34mv^2$ and $v=\sqrt{4gh/3}=\sqrt{13.1}=3.62$ m/s. The sliding block gets $\sqrt{2gh}=4.43$ m/s. The cylinder is slower because a third of its energy goes into spinning. Mass and radius cancel, so any solid cylinder ties with any other.</p></div>

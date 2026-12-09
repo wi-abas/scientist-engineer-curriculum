@@ -15,6 +15,7 @@ $$\frac{P_1}{\rho g}+\frac{v_1^2}{2g}+z_1+h_{pump}=\frac{P_2}{\rho g}+\frac{v_2^
 <h3>2. Laminar and turbulent flow</h3>
 <p>Whether flow is smooth or chaotic depends on the <b>Reynolds number</b> $Re=\frac{\rho vD}{\mu}$, the ratio of inertia (which tends to amplify disturbances) to viscosity $\mu$ (which damps them). In pipes, below about 2300 the flow is <b>laminar</b>: smooth layers sliding past each other. Above about 4000 it is <b>turbulent</b>, full of eddies. Water at 1 m/s in a 20 mm pipe has $Re=20{,}000$: almost all everyday pipe flow is turbulent, while blood in capillaries and flow in microchannels are laminar.</p>
 <p>In laminar flow, a force balance on a cylinder of fluid in a pipe gives a parabolic velocity profile and the <b>Hagen–Poiseuille</b> law, $\Delta P=\frac{8\mu L}{\pi r^4}Q$. Pressure drop is proportional to flow, like Ohm's law, and inversely proportional to $r^4$: two powers because the area is $\pi r^2$, and two more because the typical velocity itself scales as $r^2$. (The pressure force on a core of fluid grows with its area, $r^2$, while the viscous drag holding it back grows with its surface, $r$, times the velocity gradient, about $v/r$; balancing them gives $v\propto r^2$.) Halving the radius multiplies resistance by 16, which is why a slightly narrowed artery matters so much.</p>
+<!--fig-->
 
 <h3>3. Friction losses in real pipes</h3>
 <p>The general formula is <b>Darcy–Weisbach</b>:</p>
@@ -40,6 +41,7 @@ $$h_f=f\,\frac LD\,\frac{v^2}{2g},$$
 <div class="ex"><b>Example 2: slowing a circulation pump</b>
 <p>A closed-loop pump gives 20 L/s at 25 m head drawing 7 kW at 1450 rpm. What happens at 1160 rpm?</p>
 <p>Speed ratio 0.8: flow 16 L/s, head $25\times0.64=16$ m, power $7\times0.512=3.6$ kW. A 20% cut in flow halves the energy bill. Throttling a valve instead would keep the pump near full power.</p></div>
+<!--fig-->
 <div class="ex"><b>Example 3: a microfluidic channel</b>
 <p>Water ($\mu=10^{-3}$ Pa·s) flows at 1 µL/min through a 2 cm channel of radius 50 µm. Pressure needed and Reynolds number?</p>
 <p>$R=\frac{8\times10^{-3}\times0.02}{\pi(5\times10^{-5})^4}=8.2\times10^{12}$ Pa·s/m³. $Q=1.67\times10^{-11}$ m³/s, so $\Delta P=136$ Pa, a tiny pressure. Mean speed $Q/A=2.1$ mm/s and $Re=\frac{1000\times0.0021\times10^{-4}}{10^{-3}}=0.21$: deeply laminar.</p></div>
