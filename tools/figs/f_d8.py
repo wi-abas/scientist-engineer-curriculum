@@ -54,8 +54,6 @@ for _ in range(260):
 F['d8-8'] = plot([], 'A volcano plot. Each dot is a gene: x is the fold change between conditions, y is how significant it is. Genes in the top corners (big change and small p-value) are the interesting hits.',
                  (-4, 4), (0, 14), 'log₂ fold change', '−log₁₀ p-value',
                  pts=[(x, y, 'w' if (abs(x) > 1 and y > 2) else 'm') for x, y in _v], vlines=[(-1, ''), (1, '')], hlines=[(2, 'p = 0.01')])
-F['d8-9'] = flow([('Dissociate tissue', 'single cells'), ('Barcode', 'droplets tag each cell\'s RNA'), ('Sequence', ''), ('Count matrix', 'cells × genes, mostly zeros'), ('Analyse', 'QC → normalise → cluster → annotate')],
-                 'Single-cell RNA-seq measures expression in thousands of individual cells, revealing cell types and states that bulk data averages away.')
 F['d8-10'] = compare([('Remove bad cells', ['Too few genes: empty droplets', 'Too many: doublets', 'High mitochondrial %: dying cells']), ('Normalise', ['Scale each cell to the same total', 'Log-transform', 'Pick highly variable genes']), ('Correct', ['Regress out unwanted variation', 'Integrate batches (Harmony, scVI)'])],
                      'Single-cell quality control and normalisation. Thresholds depend on the tissue, so always look at the distributions before filtering.')
 random.seed(5)
@@ -339,5 +337,84 @@ _d8_7_var = plot([(lambda lm: 1 / 10 ** lm + 0.04, 'total CV² = 1/μ + φ', 'a'
                  xticks=[(1, '10'), (2, '100'), (3, '1,000'), (4, '10,000'), (5, '100,000')], hlines=[0.04], notes=[(1.05, 0.032, 'biological floor φ = 0.04'), (3, 0.05, 'μ = 1,000: 0.041', 'middle'), (4, 0.05, '10× deeper: 0.0401', 'middle')],
                  pts=[(3, 0.041, 'a'), (4, 0.0401, 'w')])
 F['d8-7'] = [F['d8-7'], _d8_7_tpm(), _d8_7_em, _d8_7_var]
+
+
+# ---- d8-8 differential expression
+def _d8_8_lfc():
+    o = ''; x0, x1 = 60, 600
+    fx = lambda f: x0 + (x1 - x0) * f / 4
+    lx = lambda l: x0 + (x1 - x0) * (l + 2) / 4
+    o += L_(x0, 40, x1, 40, 'ln') + T(x0 - 8, 44, 'fold change', 'm', 'end') + T(x0, 24, '', 'm')
+    o += L_(x0, 130, x1, 130, 'ln') + T(x0 - 8, 134, 'log₂ FC', 'm', 'end')
+    for f, l, lab in [(0.25, -2, '¼'), (0.5, -1, '½'), (1, 0, '1'), (2, 1, '2'), (4, 2, '4')]:
+        c = 'w' if f < 1 else ('a' if f > 1 else 'm')
+        o += f'<circle cx="{fx(f):.1f}" cy="40" r="4.5" class="{c}f"/>' + T(fx(f), 28, lab, 't h', 'middle')
+        o += f'<circle cx="{lx(l):.1f}" cy="130" r="4.5" class="{c}f"/>' + T(lx(l), 152, (f'{l:+d}' if l else '0').replace('-', '−'), 't h', 'middle')
+        o += L_(fx(f), 46, lx(l), 124, 'gr')
+    o += T(fx(2.75), 78, '½ and ¼ crowd between 0 and 1,', 'm', 'start') + T(fx(2.75), 92, 'while 2 and 4 spread out', 'm', 'start')
+    o += T(lx(0), 176, 'on the log scale, up and down changes of the same size are equally far from 0', 'm', 'middle')
+    return raw(o, 640, 184, 'Why fold changes are reported on a log₂ scale. On the ratio scale a halving (0.5) sits much closer to "no change" than a doubling (2); after taking log₂ they become −1 and +1, symmetric around 0.')
+
+
+_d8_8_nb = plot([(lambda lm: math.log10(10 ** lm + 0.1 * 10 ** (2 * lm)), '', 'a'), (lambda lm: lm, '', 'm')],
+                'Variance of a gene\'s count against its mean, both on log scales, with dispersion α = 0.1. Poisson counting noise grows like μ; biological variation adds αμ², which dominates above about 10 reads. At μ = 100 the variance is 1,100 instead of 100.',
+                (0, 4), (0, 7), 'mean count μ', 'variance', xticks=[(0, '1'), (1, '10'), (2, '100'), (3, '1,000'), (4, '10,000')],
+                yticks=[0, 1, 2, 3, 4, 5, 6, 7], pts=[(2, math.log10(1100), 'a', 'μ = 100: variance 1,100'), (2, 2, 'm', 'Poisson: 100')], notes=[(1.75, 5.4, 'negative binomial: μ + αμ²'), (3.2, 2.7, 'Poisson: variance = μ')])
+for _k in range(8):
+    _d8_8_nb = _d8_8_nb.replace(f'class="m" text-anchor="end">{_k}</text>', f'class="m" text-anchor="end">10{"⁰¹²³⁴⁵⁶⁷"[_k]}</text>')
+
+_bh = [0.001, 0.008, 0.012, 0.03, 0.04]
+_d8_8_bh = plot([(lambda k: 0.005 * k, '', 'a'), (lambda k: 0.005, '', 'i')],
+                'Benjamini–Hochberg for the ten example p-values (q = 0.05, m = 10). Sorted p-values are compared with a threshold that rises with rank. The largest rank still under the line is 3, so three genes are reported; Bonferroni\'s flat cut at 0.005 (dashed) keeps only one. Ranks 6–10 (p ≥ 0.2) are off the top of the chart.',
+                (0, 10.5), (0, 0.06), 'rank k of sorted p-value', 'p-value', H=280, xticks=list(range(1, 11)),
+                pts=[(k + 1, p, 'a' if k < 3 else 'w') for k, p in enumerate(_bh)],
+                notes=[(6.3, 0.047, 'BH line k·q/m = 0.005k'), (10.3, 0.0075, 'Bonferroni 0.05/10', 'end'), (3.25, 0.0105, '3 genes pass'), (4.25, 0.031, '0.03 > 0.020: fails')])
+_volcano = F['d8-8']
+F['d8-8'] = [_d8_8_lfc(), _d8_8_nb, _d8_8_bh, _volcano]
+
+
+# ---- d8-9 single-cell RNA-seq
+def _d8_9_bead():
+    o = '<circle cx="62" cy="88" r="44" class="a"/>' + T(62, 84, 'gel bead', 't h', 'middle') + T(62, 100, '(one per cell)', 'm', 'middle')
+    umis = ['ACGTTAGC…', 'GGTACCAT…', 'TTCAGGAC…']
+    for i, y in enumerate((44, 82, 120)):
+        o += L_(100, 88 + (y - 88) * 0.4 + 6, 116, y + 12, 'ln')
+        o += f'<rect x="118" y="{y}" width="150" height="24" rx="3" class="a"/>' + T(193, y + 16, 'AACGTCTG…', 't', 'middle', MONO)
+        o += f'<rect x="270" y="{y}" width="110" height="24" rx="3" class="b"/>' + T(325, y + 16, umis[i], 't', 'middle', MONO)
+        o += f'<rect x="382" y="{y}" width="70" height="24" rx="3" class="b"/>' + T(417, y + 16, 'TTTTT', 't', 'middle', MONO)
+        o += f'<path d="M454,{y + 12} q10,-8 20,0 t20,0 t20,0 t20,0" class="w"/>' + T(540, y + 16, 'mRNA (AAAA tail)', 'm')
+    o += T(193, 30, 'cell barcode, 16 nt', 't h', 'middle') + T(325, 30, 'UMI, 12 nt', 't h', 'middle') + T(417, 30, 'poly-T', 't h', 'middle')
+    o += T(193, 162, 'same on every primer', 'm', 'middle') + T(193, 176, 'of this bead → which cell', 'm', 'middle')
+    o += T(325, 162, 'different on each primer', 'm', 'middle') + T(325, 176, '→ which molecule', 'm', 'middle')
+    o += T(417, 162, 'grabs the', 'm', 'middle') + T(417, 176, 'mRNA tail', 'm', 'middle')
+    # collapse panel
+    y0 = 200
+    o += T(20, y0 + 14, 'After PCR and sequencing, reads with the same barcode + UMI + gene are copies of one molecule:', 'm')
+    rows = [('AACGTCTG', 'ACGTTAGC', 'gene X'), ('AACGTCTG', 'ACGTTAGC', 'gene X'), ('AACGTCTG', 'ACGTTAGC', 'gene X'), ('AACGTCTG', 'GGTACCAT', 'gene X')]
+    for i, (b, u, g) in enumerate(rows):
+        y = y0 + 28 + i * 20
+        o += T(30, y + 12, f'read {i + 1}:  {b} · {u} · {g}', 't', 'start', MONO)
+    o += '<path d="M372,' + str(y0 + 30) + ' h10 v54 h-10" class="al"/>' + T(392, y0 + 61, '3 reads, 1 UMI → 1 molecule', 'm')
+    o += '<path d="M372,' + str(y0 + 90) + ' h10 v12 h-10" class="al"/>' + T(392, y0 + 100, '1 read → 1 molecule', 'm')
+    o += T(392, y0 + 128, 'gene X in this cell: 2 UMIs', 't h')
+    return raw(o, 640, y0 + 140, 'Molecular bookkeeping in droplet scRNA-seq. Each primer carries the bead\'s cell barcode, its own random UMI and a poly-T tail that captures mRNA. Sorting reads by barcode assigns them to cells; counting distinct UMIs, not reads, undoes uneven PCR amplification.')
+
+
+def _d8_9_load():
+    pc = lambda l: 1 - math.exp(-l)
+    dbl = lambda l: (1 - math.exp(-l) - l * math.exp(-l)) / (1 - math.exp(-l))
+    return plot([(lambda l: 100 * pc(l), '', 'a'), (lambda l: 100 * dbl(l), '', 'w')],
+                'Poisson loading of cells into droplets. Raising the mean number of cells per droplet λ raises throughput, but the share of cell-containing droplets that hold two or more cells grows almost in step, at about λ/2.',
+                (0, 0.4), (0, 35), 'mean cells per droplet, λ', 'percent', H=280,
+                pts=[(0.05, 100 * pc(0.05), 'a'), (0.1, 100 * pc(0.1), 'a', '9.5%'), (0.2, 100 * pc(0.2), 'a', '18%'),
+                     (0.05, 100 * dbl(0.05), 'w'), (0.1, 100 * dbl(0.1), 'w', '4.9%'), (0.2, 100 * dbl(0.2), 'w', '9.7%')],
+                xticks=[0, 0.05, 0.1, 0.2, 0.3, 0.4], notes=[(0.02, 28, 'droplets holding ≥ 1 cell'), (0.25, 8, 'of those, doublets (≈ λ/2)')])
+
+
+_d8_9_zero = plot([(lambda n: 0.9 ** n, 'capture 10%', 'a', 22), (lambda n: 0.85 ** n, 'capture 15%', 'm', 9)],
+                  'Probability that an expressed gene reads zero in one cell, (1 − capture rate)^copies. A gene with 5 copies is missed 59% of the time at 10% capture; even 3 copies at 15% gives a zero in 61% of cells. Only around 50 copies make detection near certain.',
+                  (0, 60), (0, 1), 'mRNA copies of the gene in the cell', 'probability of a zero count', H=280,
+                  pts=[(5, 0.9 ** 5, 'a', '5 copies: 0.59'), (3, 0.85 ** 3, 'm'), (50, 0.9 ** 50, 'a', '50 copies: 0.005')])
+F['d8-9'] = [_d8_9_bead(), _d8_9_load(), _d8_9_zero]
 
 # ==== END
