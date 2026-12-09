@@ -44,8 +44,6 @@ F['d8-4'] = grid(['sequence 1', 'match?', 'sequence 2'], [str(i) for i in range(
                  hl={(1, 2)})
 F['d8-5'] = flow([('Sequence reads', 'millions of short fragments'), ('Find overlaps', 'k-mers, de Bruijn or overlap graph'), ('Contigs', 'continuous stretches'), ('Scaffolds', 'order contigs using long reads or pairs'), ('Annotate', 'find genes, repeats, functions')],
                  'Genome assembly and annotation. Repeats longer than the reads are the main obstacle, which is why long-read sequencing changed the field.')
-F['d8-6'] = bars([('Human', 3100), ('Mouse', 2700), ('Zebrafish', 1400), ('Fruit fly', 140), ('Yeast', 12), ('E. coli', 4.6)],
-                 'Genome sizes in megabases. Size tracks gene count only loosely; much of large genomes is repeats and regulatory DNA. Comparative genomics finds the conserved parts, which are usually functional.', unit=' Mb')
 F['d8-7'] = flow([('FASTQ reads', ''), ('Quality control', 'FastQC, trim adapters'), ('Align or pseudo-align', 'STAR, Salmon'), ('Count per gene', 'count matrix'), ('Normalise', 'library size, composition'), ('Analyse', 'differential expression, clustering')],
                  'The bulk RNA-seq pipeline from raw reads to biology.')
 random.seed(11)
@@ -263,5 +261,83 @@ def _d8_5_rep():
 
 
 F['d8-5'] = [_d8_5_tiling(), _d8_5_cov, _d8_5_dbg(), _d8_5_rep()]
+
+
+# ---- d8-6 genomics and comparative genomics
+def _loginterp(pts):
+    def f(x):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if x0 <= x <= x1:
+                return 10 ** (math.log10(y0) + (math.log10(y1) - math.log10(y0)) * (x - x0) / (x1 - x0))
+        return None
+    return f
+
+
+_cost = [(2001, 9.5e7), (2004, 2.0e7), (2007, 8.9e6), (2008, 1.0e6), (2009, 7e4), (2011, 1.0e4), (2014, 4e3), (2015, 1.4e3), (2019, 900), (2024, 300)]
+_d8_6_cost = plot([(_loginterp(_cost), '', 'a'), (lambda y: 9.5e7 * 2 ** (-(y - 2001) / 2), '', 'm')],
+                  'Approximate cost of sequencing one human genome, in US dollars on a log scale. Until 2007 it fell about as fast as computing got cheaper; when short-read machines arrived it dropped by a factor of about 10,000 in a few years, to a few hundred dollars today.',
+                  (2001, 2024), (100, 1e9), 'year', 'cost per genome (US dollars)', logy=True, yticks=[100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9],
+                  xticks=[(y, str(y)) for y in (2001, 2005, 2010, 2015, 2020, 2024)], pts=[(c[0], c[1], 'a') for c in _cost],
+                  notes=[(2012.5, 3e6, 'halving every 2 years (computer chips)'), (2015.3, 3800, 'cost per human genome')])
+
+
+def _d8_6_tree():
+    o = ''
+    o += '<path d="M40,140 H160" class="ln"/><path d="M160,140 V60 H520" class="ln"/><path d="M160,140 V200 H330" class="ln"/>'
+    o += '<path d="M330,200 V165 H520" class="ln"/><path d="M330,200 V235 H520" class="ln"/>'
+    o += '<circle cx="160" cy="140" r="7" class="af"/>' + T(150, 128, 'speciation', 'm', 'end') + T(150, 158, 'human–mouse split', 'm', 'end')
+    o += '<rect x="323" y="193" width="14" height="14" class="wf"/>' + T(325, 186, 'duplication', 'm', 'end') + T(325, 224, 'in an early primate', 'm', 'end')
+    o += T(36, 144, 'A', 't h', 'end')
+    o = o.replace('H520', 'H460')
+    o += T(468, 64, 'mouse A', 't h') + T(468, 169, 'human A1', 't h') + T(468, 239, 'human A2', 't h')
+    o +='<path d="M552,60 H562 V165 H552" class="al"/>' + T(570, 116, 'orthologs', 'm')
+    o += '<path d="M552,172 H562 V235 H552" class="w"/>' + T(570, 207, 'paralogs', 'm')
+    return raw(o, 640, 250, 'A gene tree for example 2. The split at a speciation node (circle) makes orthologs: mouse A and each human copy. The split at the duplication node (square) makes paralogs: human A1 and A2. Orthologs tend to keep the ancestral job; paralogs are free to diverge.')
+
+
+_pois = lambda k, m: math.exp(-m) * m ** k / math.factorial(k)
+_d8_6_pois = plot([(lambda x: _pois(round(x), 30) if x >= -0.5 else None, '', 'm')],
+                  'If a 100-letter stretch evolved neutrally, the number of differences would be Poisson with mean 30 (grey). Observing only 5 lies far out in the left tail: P(5 or fewer) ≈ 2 × 10⁻⁸, so mutations there were being removed by purifying selection.',
+                  (0, 55), (0, 0.08), 'differences in 100 letters (human vs mouse)', 'probability', notes=[(3, 0.009, 'P(5 or fewer) ≈ 2 × 10⁻⁸')],
+                  pts=[(k, _pois(k, 30), 'm') for k in range(10, 51, 2)] + [(5, 0.0, 'w', 'observed: 5')], vlines=[(30, 'neutral expectation 30')])
+F['d8-6'] = [_d8_6_cost, _d8_6_tree(), _d8_6_pois]
+
+
+# ---- d8-7 RNA-seq
+def _barpanel(x0, y0, w, h, title, items, mx, fmt, hl=None):
+    """Small vertical bar chart. items: (label, value)."""
+    o = T(x0 + w / 2, y0 - 30, title, 't h', 'middle')
+    n = len(items); bw = w / n * 0.6
+    o += L_(x0, y0 + h, x0 + w, y0 + h, 'ln')
+    for i, (lab, v) in enumerate(items):
+        cx = x0 + w / n * (i + 0.5); bh = h * v / mx
+        o += f'<rect x="{cx - bw / 2:.1f}" y="{y0 + h - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="2" class="{"barw" if lab == hl else "bar"}"/>'
+        o += T(cx, y0 + h - bh - 5, fmt(v), 'm', 'middle') + T(cx, y0 + h + 16, lab, 't h', 'middle')
+    return o
+
+
+def _d8_7_tpm():
+    o = _barpanel(20, 50, 180, 120, 'raw reads', [('A', 1000), ('B', 2000), ('C', 1000)], 2000, lambda v: f'{v:,}', hl='B')
+    o += T(222, 100, '÷ length', 'm', 'middle') + T(222, 114, '(1, 5, 2 kb)', 'm', 'middle') + L_(200, 122, 244, 122, 'ln', 'ARROW')
+    o += _barpanel(250, 50, 170, 120, 'reads per kilobase', [('A', 1000), ('B', 400), ('C', 500)], 1000, lambda v: f'{v:,}', hl='A')
+    o += T(442, 100, 'scale to', 'm', 'middle') + T(442, 114, '10⁶ total', 'm', 'middle') + L_(422, 122, 462, 122, 'ln', 'ARROW')
+    o += _barpanel(468, 50, 170, 120, 'TPM', [('A', 526), ('B', 211), ('C', 263)], 526, lambda v: f'{v}k', hl='A')
+    return raw(o, 640, 195, 'TPM in two steps for the three-gene example. B has the most reads only because it is five times longer; dividing by length shows A has the most molecules, and rescaling to a million makes the values shares of the transcriptome.')
+
+
+_th = [0.5]
+for _ in range(7): _th.append((60 + 40 * _th[-1]) / 120)
+_d8_7_em = plot([(lambda x: 0.75, '', 'i')],
+                'EM for the shared reads. Starting from equal abundance (θ = 0.5), each round splits the 40 shared reads in proportion to the current estimate and recomputes θ = (60 + 40θ)/120. The estimate climbs 0.5 → 0.667 → 0.722 → 0.741 … and settles at the self-consistent value 0.75: T1 gets 90 reads, T2 gets 30.',
+                (0, 7), (0.45, 0.8), 'EM iteration', 'estimated share of T1, θ', H=260,
+                pts=[(i, t, 'a', f'{t:.3f}') for i, t in enumerate(_th) if i < 4] + [(i, t, 'a') for i, t in enumerate(_th) if i >= 4],
+                notes=[(6.9, 0.765, 'fixed point θ = 0.75', 'end')])
+
+_d8_7_var = plot([(lambda lm: 1 / 10 ** lm + 0.04, 'total CV² = 1/μ + φ', 'a', 1.75), (lambda lm: 1 / 10 ** lm, 'technical (Poisson) part 1/μ', 'm', 2.3)],
+                 'Squared coefficient of variation of a gene\'s count against its mean read count μ, with biological CV 20% (φ = 0.04). Deeper sequencing moves you right along the curve, but past a few hundred reads the total sits on the biological floor, which only more replicates can average down.',
+                 (1, 5), (0, 0.15), 'mean reads per gene, μ (log scale)', 'squared CV of the count',
+                 xticks=[(1, '10'), (2, '100'), (3, '1,000'), (4, '10,000'), (5, '100,000')], hlines=[0.04], notes=[(1.05, 0.032, 'biological floor φ = 0.04'), (3, 0.05, 'μ = 1,000: 0.041', 'middle'), (4, 0.05, '10× deeper: 0.0401', 'middle')],
+                 pts=[(3, 0.041, 'a'), (4, 0.0401, 'w')])
+F['d8-7'] = [F['d8-7'], _d8_7_tpm(), _d8_7_em, _d8_7_var]
 
 # ==== END
