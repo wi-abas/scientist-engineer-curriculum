@@ -54,8 +54,6 @@ for _ in range(260):
 F['d8-8'] = plot([], 'A volcano plot. Each dot is a gene: x is the fold change between conditions, y is how significant it is. Genes in the top corners (big change and small p-value) are the interesting hits.',
                  (-4, 4), (0, 14), 'log₂ fold change', '−log₁₀ p-value',
                  pts=[(x, y, 'w' if (abs(x) > 1 and y > 2) else 'm') for x, y in _v], vlines=[(-1, ''), (1, '')], hlines=[(2, 'p = 0.01')])
-F['d8-10'] = compare([('Remove bad cells', ['Too few genes: empty droplets', 'Too many: doublets', 'High mitochondrial %: dying cells']), ('Normalise', ['Scale each cell to the same total', 'Log-transform', 'Pick highly variable genes']), ('Correct', ['Regress out unwanted variation', 'Integrate batches (Harmony, scVI)'])],
-                     'Single-cell quality control and normalisation. Thresholds depend on the tissue, so always look at the distributions before filtering.')
 random.seed(5)
 _cl = [(cx + random.gauss(0, 0.6), cy + random.gauss(0, 0.6), c) for cx, cy, c in [(2, 7, 'a'), (7, 7.5, 'w'), (5, 2.5, 'm')] for _ in range(40)]
 F['d8-11'] = plot([], 'Cells in a 2-D embedding (UMAP), coloured by cluster. Each cluster is then named by its marker genes, e.g. high CD3E → T cells. Clusters are a hypothesis about cell types, not proof.',
@@ -416,5 +414,49 @@ _d8_9_zero = plot([(lambda n: 0.9 ** n, 'capture 10%', 'a', 22), (lambda n: 0.85
                   (0, 60), (0, 1), 'mRNA copies of the gene in the cell', 'probability of a zero count', H=280,
                   pts=[(5, 0.9 ** 5, 'a', '5 copies: 0.59'), (3, 0.85 ** 3, 'm'), (50, 0.9 ** 50, 'a', '50 copies: 0.005')])
 F['d8-9'] = [_d8_9_bead(), _d8_9_load(), _d8_9_zero]
+
+
+# ---- d8-10 single-cell QC
+def _d8_10_qc():
+    r = random.Random(3); P = []
+    P += [(r.gauss(3.45, 0.18), max(0.5, r.gauss(5, 1.8)), 'a') for _ in range(110)]   # healthy
+    P += [(r.gauss(2.85, 0.15), r.uniform(20, 48), 'w') for _ in range(22)]          # damaged
+    P += [(r.uniform(1.2, 2.3), r.uniform(0, 18), 'm') for _ in range(30)]           # empty
+    P += [(r.gauss(4.05, 0.07), max(0.5, r.gauss(5, 1.5)), 'm') for _ in range(10)]   # doublets
+    return plot([], 'Each barcode placed by its total UMIs and mitochondrial share (illustrative). Healthy cells (blue) form the main cloud; damaged cells (red) have lost cytoplasmic mRNA, so fewer UMIs and a high mitochondrial share; empty droplets sit far left; suspected doublets sit at the high-count edge.',
+                (1, 4.5), (0, 50), 'total UMIs per barcode (log scale)', 'mitochondrial UMIs (%)', H=300,
+                xticks=[(1, '10'), (2, '100'), (3, '1,000'), (4, '10,000')], pts=[(x, y, c) for x, y, c in P],
+                hlines=[(15, 'mito cut-off')], vlines=[(2.5, '')],
+                notes=[(1.75, 24, 'empty droplets', 'middle'), (2.85, 49, 'damaged cells', 'middle'), (3.1, 12, 'healthy cells', 'middle'), (4.12, 12, 'doublets?', 'middle')])
+
+
+def _d8_10_mad():
+    vals = [2, 3, 3, 4, 5, 5, 6, 30, 45]; x0, x1 = 40, 610; sx = lambda v: x0 + (x1 - x0) * v / 60
+    o = L_(x0, 70, x1, 70, 'ln')
+    for t in range(0, 61, 10):
+        o += L_(sx(t), 70, sx(t), 76, 'ln') + T(sx(t), 90, str(t), 'm', 'middle')
+    o += T((x0 + x1) / 2, 108, 'mitochondrial UMIs (%)', 'm', 'middle')
+    seen = {}
+    for v in vals:
+        k = seen.get(v, 0); seen[v] = k + 1
+        o += f'<circle cx="{sx(v):.1f}" cy="{62 - k * 10}" r="4.5" class="{"wf" if v > 13.9 else "af"}"/>'
+    o += f'<line x1="{sx(13.9):.1f}" y1="14" x2="{sx(13.9):.1f}" y2="70" class="al"/>' + T(sx(13.9) + 5, 22, 'median + 3 MAD = 13.9', 'm') + T(sx(13.9) + 5, 36, 'removes 30 and 45', 'm')
+    o += f'<line x1="{sx(57):.1f}" y1="14" x2="{sx(57):.1f}" y2="70" class="w"/>' + T(sx(57) - 5, 22, 'mean + 3 SD ≈ 57', 'm', 'end') + T(sx(57) - 5, 36, 'removes nothing', 'm', 'end')
+    o += T(sx(5), 112 + 14, '', 'm')
+    return raw(o, 640, 116, 'The nine example cells. The two outliers inflate the standard deviation so much that a mean-based cut-off sits above them; the median and MAD ignore them, so the robust cut-off at 13.9% catches both.')
+
+
+def _knee(lr):
+    r = 10 ** lr
+    return 3.8 - 0.25 * lr / 4 - 2.3 / (1 + (8000 / r) ** 5) - 0.2 * max(0, lr - 4.5)
+
+
+_d8_10_knee = plot([(_knee, '', 'a')],
+                   'Barcodes ranked by total UMIs, both axes on log scales (illustrative). Real cells form the plateau of a few thousand UMIs; at the knee the curve drops by about a hundredfold to droplets holding only ambient RNA. EmptyDrops tests the borderline barcodes near the knee rather than cutting at a fixed count.',
+                   (0, 5.5), (0.5, 4.5), 'barcode rank', 'total UMIs', H=280,
+                   xticks=[(0, '1'), (1, '10'), (2, '100'), (3, '1,000'), (4, '10,000'), (5, '100,000')], yticks=[1, 2, 3, 4],
+                   vlines=[(math.log10(8000), 'knee ≈ 8,000 cells')], notes=[(1.2, 3.3, 'real cells: thousands of UMIs'), (4.15, 1.75, 'empty droplets: tens')])
+_d8_10_knee = _d8_10_knee.replace('text-anchor="end">1</text>', 'text-anchor="end">10</text>').replace('text-anchor="end">2</text>', 'text-anchor="end">100</text>').replace('text-anchor="end">3</text>', 'text-anchor="end">1,000</text>').replace('text-anchor="end">4</text>', 'text-anchor="end">10,000</text>')
+F['d8-10'] = [_d8_10_qc(), _d8_10_mad(), _d8_10_knee]
 
 # ==== END
