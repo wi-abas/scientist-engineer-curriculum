@@ -506,3 +506,77 @@ add('d2-14',
          (1, 6), (0, 1.1), 'frequency', 'output / input amplitude', xticks=[(1, '10 Hz'), (2, '100 Hz'), (3, '1 kHz'), (4, '10 kHz'), (5, '100 kHz'), (6, '1 MHz')],
          pts=[(math.log10(1591.5), 0.707, 'w', 'f_c = 1.59 kHz: 0.71')], vlines=[math.log10(1591.5)]),
     _ex1())
+
+# ---- d2-15 magnetism and induction
+def _cyclo():
+    s = ''
+    cx, cy, r = 300, 140, 95
+    for i in range(11):
+        for j in range(5):
+            if math.hypot(40 + i * 56 - cx, 26 + j * 56 - cy) > r + 16: s += T(40 + i * 56, 30 + j * 56, '×', 'm')
+    s += f'<circle cx="{cx}" cy="{cy}" r="{r}" class="al"/>'
+    s += f'<circle cx="{cx}" cy="{cy - r}" r="7" class="wf"/>' + T(cx + 12, cy - r - 8, 'proton', 'm', 'start')
+    s += L(cx - 6, cy - r, cx - 70, cy - r, 'w', 'ARROW') + T(cx - 74, cy - r - 8, 'v', 't h', 'end')
+    s += L(cx, cy - r + 8, cx, cy - r + 58, 'al', 'AARROW') + T(cx + 8, cy - r + 44, 'F = qv × B', 't', 'start')
+    s += L(cx, cy, cx + r * 0.707, cy + r * 0.707, 'dash') + T(cx + 34, cy + 44, 'r = mv/qB', 't', 'start')
+    s += f'<circle cx="{cx}" cy="{cy}" r="3" class="mf"/>'
+    s += T(560, 268, 'B into the page (×)', 'm')
+    return raw(s, 640, 280, 'A proton in a uniform field pointing into the page. The magnetic force is always at right angles to the velocity, so it bends the path into a circle without changing the speed. For Example 2 (10⁶ m/s, 0.5 T) the radius is 2.1 cm and one lap takes 0.13 µs, whatever the speed.')
+
+add('d2-15', _cyclo(),
+    plot([(lambda t: 62.8 * math.sin(2 * math.pi * 50 * t / 1000), 'EMF', 'a', 25), (lambda t: 62.8 * math.cos(2 * math.pi * 50 * t / 1000), 'flux through coil (scaled)', 'i', 10)],
+         'The generator of Example 1 (100 turns, 0.01 m², 0.2 T, 50 Hz). The flux through the coil varies as cos ωt; the EMF is minus its rate of change, so it peaks (62.8 V) when the flux passes through zero, where it changes fastest, and is zero when the flux is at its maximum.',
+         (0, 40), (-80, 85), 'time (ms)', 'EMF (V)', pts=[(5, 62.8, 'a', 'peak NBAω = 62.8 V')]))
+
+# ---- d2-16 Maxwell's equations
+def _maxpanels():
+    s = ''
+    def head(x, t1, t2):
+        return T(x, 18, t1, 't h') + T(x, 34, t2, 'm')
+    # 1 Gauss E
+    x = 80; s += head(x, 'Gauss (E)', 'lines start on charges')
+    s += f'<circle cx="{x}" cy="120" r="12" class="a"/>' + T(x, 125, '+', 't h')
+    for k in range(8):
+        a = k * math.pi / 4; s += L(x + 16 * math.cos(a), 120 + 16 * math.sin(a), x + 58 * math.cos(a), 120 + 58 * math.sin(a), 'al', 'AARROW')
+    # 2 Gauss B
+    x = 240; s += head(x, 'Gauss (B)', 'lines always close')
+    s += f'<rect x="{x - 30}" y="112" width="60" height="16" class="b"/>' + T(x - 20, 124, 'N', 'm') + T(x + 20, 124, 'S', 'm')
+    for h in (30, 52):
+        s += f'<path d="M{x - 30},120 C{x - 30 - h},{120 - h * 1.6} {x + 30 + h},{120 - h * 1.6} {x + 30},120" class="al" fill="none"/>'
+        s += f'<path d="M{x - 30},120 C{x - 30 - h},{120 + h * 1.6} {x + 30 + h},{120 + h * 1.6} {x + 30},120" class="al" fill="none"/>'
+    # 3 Faraday
+    x = 400; s += head(x, 'Faraday', 'changing B → swirling E')
+    s += L(x, 175, x, 70, 'w', 'ARROW') + T(x + 8, 76, 'dB/dt', 'm', 'start')
+    s += f'<ellipse cx="{x}" cy="125" rx="50" ry="16" class="al"/>' + L(x + 8, 141, x - 8, 141, 'al', 'AARROW') + T(x + 54, 112, 'E', 't h', 'start')
+    # 4 Ampere-Maxwell
+    x = 560; s += head(x, 'Ampère–Maxwell', 'current or dE/dt → swirling B')
+    s += L(x, 175, x, 70, 'w', 'ARROW') + T(x + 8, 76, 'I or dE/dt', 'm', 'start')
+    s += f'<ellipse cx="{x}" cy="125" rx="50" ry="16" class="al"/>' + L(x - 8, 141, x + 8, 141, 'al', 'AARROW') + T(x + 54, 112, 'B', 't h', 'start')
+    return raw(s, 640, 200, "Maxwell's four equations as pictures. Electric field lines begin and end on charges; magnetic field lines never end; a changing magnetic field is circled by an electric field, and a current or a changing electric field is circled by a magnetic field. The last two feeding each other is what makes light.")
+
+def _dispcur():
+    s = L(20, 130, 250, 130, 'ln') + L(390, 130, 620, 130, 'ln')
+    s += '<rect x="250" y="60" width="10" height="140" class="b"/><rect x="380" y="60" width="10" height="140" class="b"/>'
+    for y in (80, 105, 130, 155, 180): s += L(264, y, 376, y, 'al', 'AARROW')
+    s += T(320, 50, 'E growing as charge piles up', 'm')
+    s += L(60, 122, 110, 122, 'w', 'ARROW') + T(85, 112, 'I', 't h')
+    s += '<ellipse cx="170" cy="130" rx="14" ry="48" class="id"/>' + T(150, 196, 'loop', 'm', 'end')
+    s += '<line x1="170" y1="82" x2="170" y2="178" class="w"/>' + T(160, 60, 'flat surface:', 'm', 'end') + T(160, 74, 'current I crosses', 'm', 'end')
+    s += '<path d="M170,82 C330,40 360,90 330,130 C360,170 330,220 170,178" class="ln" style="stroke-dasharray:6 4"/>'
+    s += T(330, 236, 'bag between the plates: no current crosses,', 'm') + T(330, 250, 'but the changing E flux counts as a current ε₀ dΦ_E/dt = I', 'm')
+    return raw(s, 640, 262, 'Why Maxwell needed the displacement current. A loop round the wire bounds two surfaces: a flat one the current pierces, and a bag passing between the capacitor plates that no current crosses. Ampère\'s law must give the same answer for both, so the growing electric field between the plates must count as a current.')
+
+def _emwave():
+    x0, x1, y0 = 40, 600, 130
+    s = L(x0, y0, x1 + 20, y0, 'ln', 'ARROW') + T(x1 + 10, 66, 'direction of travel →', 'm', 'end')
+    E = [(x0 + t, y0 - 70 * math.sin(2 * math.pi * t / 280)) for t in range(0, x1 - x0 + 1, 4)]
+    B = [(x0 + t + 0.45 * 40 * math.sin(2 * math.pi * t / 280), y0 + 0.45 * 40 * math.sin(2 * math.pi * t / 280) * 0.9) for t in range(0, x1 - x0 + 1, 4)]
+    s += poly(E, 'al') + poly(B, 'w')
+    for t in range(0, x1 - x0 + 1, 35):
+        s += L(x0 + t, y0, x0 + t, y0 - 70 * math.sin(2 * math.pi * t / 280), 'gr')
+    s += T(x0 + 70, 46, 'E (vertical)', 't h') + T(x0 + 210, 176, 'B (horizontal, drawn in perspective)', 'm', 'start')
+    s += T(x0 + 420, 30, 'one wavelength λ', 'm') + L(x0 + 350, 38, x0 + 490, 38, 'ln', 'ARROW') + L(x0 + 490, 38, x0 + 350, 38, 'ln', 'ARROW')
+    return raw(s, 640, 200, 'An electromagnetic wave. The electric and magnetic fields oscillate in step, at right angles to each other and to the direction of travel, with E = cB. Each changing field regenerates the other, so the wave needs no medium and moves at c = 1/√(μ₀ε₀).')
+
+F['d2-16'] = _maxpanels()
+add('d2-16', _dispcur(), _emwave())
