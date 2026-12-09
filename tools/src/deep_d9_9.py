@@ -26,6 +26,7 @@ $$\eta_{max}=\frac{W}{Q_H}=1-\frac{T_C}{T_H}.$$
 <h3>4. Refrigerators and heat pumps: running the engine backward</h3>
 <p>Put work in and you can move heat from cold to hot. In the vapour-compression cycle, a compressor squeezes refrigerant vapour, heating it above room temperature; in the condenser coil it gives off heat and liquefies; an expansion valve drops its pressure so it becomes very cold; in the evaporator coil it absorbs heat from the space being cooled and boils; then back to the compressor. The same machine is a fridge if you care about the cold side and a <b>heat pump</b> if you care about the hot side.</p>
 <p>Performance is the <b>coefficient of performance</b>: useful heat moved divided by work input. The entropy argument run backward gives the ideal limit for heating, $COP_{H}=\frac{T_H}{T_H-T_C}$. For 21 °C indoors and 0 °C outdoors, $294/21=14$. Real heat pumps achieve 3–4 because of the extra temperature differences needed to drive heat through the coils. That is still 3–4 kW of heat per kW of electricity, because most of the heat is not made from electricity but pumped in from outdoor air. The formula also shows why heat pumps struggle in severe cold: as $T_H-T_C$ widens, COP falls.</p>
+<!--fig-->
 
 <h3>5. Moist air</h3>
 <p>Air holds water vapour, up to a saturation amount that rises steeply with temperature. <b>Relative humidity</b> is how close it is to that limit. Cool air enough and it reaches saturation at its <b>dew point</b>, and water condenses. Air conditioners exploit this: their cold coil is below the dew point, so they dry the air as well as cooling it. The study of moist air, <b>psychrometrics</b>, governs HVAC design, cleanrooms, cooling towers (which cool water mostly by evaporating a little of it) and stable lab conditions.</p>
@@ -40,6 +41,7 @@ $$\eta_{max}=\frac{W}{Q_H}=1-\frac{T_C}{T_H}.$$
 <div class="ex"><b>Example 2: a power plant's waste heat</b>
 <p>A 1000 MW (electrical) plant is 40% efficient. How much heat must the cooling system reject, and how much cooling water is needed if it may warm by 10 K?</p>
 <p>Heat input $1000/0.4=2500$ MW; rejected $2500-1000=1500$ MW. Water flow $\dot m=\frac{1500\times10^6}{4186\times10}=35{,}800$ kg/s, about 36 tonnes per second, a small river. This is why power stations sit beside rivers, lakes or the sea.</p></div>
+<!--fig-->
 <div class="ex"><b>Example 3: will the chip overheat?</b>
 <p>A 65 W processor has junction-to-case 0.3 K/W, thermal paste 0.2 K/W and heat sink to air 0.5 K/W, in a 35 °C enclosure. Maximum junction temperature is 100 °C.</p>
 <p>Total $R=1.0$ K/W, so $\Delta T=65$ K and $T_j=100$ °C: exactly at the limit, with no margin. A heat sink of 0.3 K/W would give $T_j=35+65\times0.8=87$ °C.</p></div>

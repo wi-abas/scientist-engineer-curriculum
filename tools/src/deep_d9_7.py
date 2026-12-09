@@ -40,9 +40,11 @@ $$K=Y\sigma\sqrt{\pi a},$$
 <div class="ex"><b>Example 2: Goodman check on a spring</b>
 <p>A steel part has $S_u=600$ MPa and a corrected endurance limit $S_e=200$ MPa. It sees a mean stress of 150 MPa and an alternating amplitude of 100 MPa. Safety factor?</p>
 <p>$\frac{100}{200}+\frac{150}{600}=0.5+0.25=0.75=\frac1n$, so $n=1.33$. Without the mean stress it would have been 2; the steady tension cost a third of the margin.</p></div>
+<!--fig-->
 <div class="ex"><b>Example 3: how many cycles until failure?</b>
 <p>A centre crack ($Y=1$) grows from 1 mm to a critical 10 mm under $\Delta\sigma=100$ MPa, with $C=10^{-11}$ and $m=3$ (units of m/cycle and MPa√m). Life?</p>
 <p>$\frac{da}{dN}=C(\Delta\sigma)^3\pi^{1.5}a^{1.5}$. Separating and integrating: $N=\frac{2\left(a_0^{-1/2}-a_f^{-1/2}\right)}{C\Delta\sigma^3\pi^{1.5}}$. With $a_0^{-1/2}=31.6$ and $a_f^{-1/2}=10$: numerator $43.2$; denominator $10^{-11}\times10^6\times5.57=5.57\times10^{-5}$. $N\approx7.8\times10^5$ cycles. Growing from 1 to just 2 mm takes $2(31.6-22.4)/5.57\times10^{-5}\approx3.3\times10^5$ cycles, over 40% of the life. Finding cracks early pays.</p></div>
+<!--fig-->
 
 <h2>Common mistakes</h2>
 <div class="callout warn"><ul>

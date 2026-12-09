@@ -38,6 +38,7 @@ add('d9-12', 'Core', r'''
 <div class="ex"><b>Example 1: ranking materials for a stiff tie and a stiff beam</b>
 <p>Data ($E$ in GPa, $\rho$ in Mg/m³): steel 210, 7.8; aluminium 70, 2.7; quasi-isotropic CFRP 70, 1.6; spruce along the grain 10, 0.45.</p>
 <p>Tie index $E/\rho$: steel 26.9, aluminium 25.9, CFRP 43.8, spruce 22.2. For ties, steel and aluminium are almost equal and CFRP wins. Beam index $E^{1/2}/\rho$: steel 1.86, aluminium 3.10, CFRP 5.23, spruce 7.03. For beams, the ranking changes completely: the light materials win, and humble spruce beats carbon fibre. That is why early aircraft spars were spruce and why aluminium replaced steel in aircraft.</p></div>
+<!--fig-->
 <div class="ex"><b>Example 2: how much lighter?</b>
 <p>A steel beam weighs 10 kg. What would an aluminium beam of equal stiffness and length weigh (square section, free size)?</p>
 <p>Mass scales as $\rho/E^{1/2}$, i.e. inversely with the index: $10\times\frac{1.86}{3.10}=6.0$ kg. It would be thicker: $b\propto E^{-1/4}$ for fixed stiffness, so $b_{Al}/b_{steel}=3^{1/4}=1.32$.</p></div>
