@@ -459,4 +459,40 @@ _d8_10_knee = plot([(_knee, '', 'a')],
 _d8_10_knee = _d8_10_knee.replace('text-anchor="end">1</text>', 'text-anchor="end">10</text>').replace('text-anchor="end">2</text>', 'text-anchor="end">100</text>').replace('text-anchor="end">3</text>', 'text-anchor="end">1,000</text>').replace('text-anchor="end">4</text>', 'text-anchor="end">10,000</text>')
 F['d8-10'] = [_d8_10_qc(), _d8_10_mad(), _d8_10_knee]
 
+
+# ---- d8-11 clustering and annotation
+def _d8_11_mod():
+    N = {'a': (60, 40), 'b': (60, 160), 'c': (150, 100), 'd': (270, 100), 'e': (360, 40), 'f': (360, 160)}
+    E = ['ab', 'ac', 'bc', 'de', 'df', 'ef']
+    o = f'<rect x="28" y="14" width="150" height="172" rx="14" class="a" style="fill-opacity:.35"/><rect x="242" y="14" width="150" height="172" rx="14" class="a" style="fill-opacity:.35"/>'
+    for u, v in E:
+        o += L_(*N[u], *N[v], 'al')
+    o += L_(*N['c'], *N['d'], 'w') + T(210, 92, 'bridge', 'm', 'middle')
+    for k, (x, y) in N.items():
+        deg = 3 if k in 'cd' else 2
+        o += f'<circle cx="{x}" cy="{y}" r="15" class="b"/>' + T(x, y + 4.5, str(deg), 't h', 'middle')
+    o += T(103, 204, 'community 1: 3 edges, degrees sum 7', 'm', 'middle') + T(317, 204, 'community 2: same', 'm', 'middle')
+    X = 420
+    o += T(X, 40, 'm = 7 edges', 't h')
+    o += T(X, 66, 'two triangles:', 't') + T(X, 84, 'Q = 2 × (3/7 − (7/14)²) = 0.357', 'm')
+    o += T(X, 110, 'everything together:', 't') + T(X, 128, 'Q = 7/7 − (14/14)² = 0', 'm')
+    o += T(X, 154, 'one node split off:', 't') + T(X, 172, 'Q ≈ 0.19', 'm')
+    return raw(o, 640, 214, 'Modularity for two triangles joined by a bridge (numbers on the nodes are degrees). Splitting at the bridge puts 6 of the 7 edges inside communities, well above the 50% chance level given the degrees, so it scores highest.')
+
+
+def _d8_11_rank():
+    vals = [(1, 'o'), (2, 'o'), (3, 'o'), (5, 'A'), (6, 'o'), (7, 'A'), (8, 'A')]
+    x0, x1 = 60, 600; sx = lambda v: x0 + (x1 - x0) * (v - 0) / 9
+    o = L_(x0, 70, x1, 70, 'ln') + T(x0 - 10, 74, 'value', 'm', 'end') + T(x0 - 10, 110, 'rank', 'm', 'end')
+    for r, (v, g) in enumerate(vals, 1):
+        c = 'af' if g == 'A' else 'mf'
+        o += f'<circle cx="{sx(v):.1f}" cy="70" r="8" class="{c}"/>' + T(sx(v), 50, str(v), 't h', 'middle')
+        o += f'<rect x="{sx(v) - 13:.1f}" y="94" width="26" height="24" rx="4" class="{"a" if g == "A" else "b"}"/>' + T(sx(v), 111, str(r), 't h', 'middle')
+    o += f'<circle cx="80" cy="150" r="6" class="af"/>' + T(92, 154, 'cluster A (5, 7, 8)', 'm') + f'<circle cx="250" cy="150" r="6" class="mf"/>' + T(262, 154, 'other cells (1, 2, 3, 6)', 'm')
+    o += T(x0, 184, 'A rank sum 4 + 6 + 7 = 17;  U = 17 − 6 = 11 of a possible 3 × 4 = 12;  AUC = 0.92', 't')
+    return raw(o, 640, 196, 'The Wilcoxon rank-sum test by hand. Only the order matters: A loses one of its twelve pairwise comparisons (5 < 6), so a random A cell out-expresses a random other cell 92% of the time.')
+
+
+F['d8-11'] = [F['d8-11'], _d8_11_mod(), _d8_11_rank()]
+
 # ==== END
