@@ -27,6 +27,7 @@ add('d4-2', 'Foundation', r'''
 </ol>
 <p>If all four hold, the conclusion is forced: variants that help survival and reproduction leave more copies of themselves, so they become more common in each generation. That is <b>natural selection</b>. Nothing needs to want or plan anything. The environment acts like a filter on variation that arose for other reasons, chiefly random copying errors in DNA (<b>mutation</b>).</p>
 <p><b>Small advantages add up fast.</b> Suppose a variant leaves 1% more offspring per generation than the usual type. After $n$ generations, the ratio of variant to usual type has grown by $1.01^n$. To grow 100-fold needs $1.01^n=100$, so $n=\frac{\ln100}{\ln1.01}\approx463$ generations. For bacteria dividing every 20 minutes, that is under a week. For humans, at 25 years a generation, about 12 000 years. Selection is slow for us and very fast for microbes, which is why antibiotic resistance and viral variants appear within our lifetimes.</p>
+<!--fig-->
 <p>Selection is not the only force. <b>Genetic drift</b> is random change in variant frequencies, strongest in small populations, where chance alone can lose or fix a variant. <b>Migration</b> (gene flow) moves variants between populations, and <b>sexual selection</b> favours traits that win mates, like a peacock's tail. Two points are often misunderstood: evolution acts on <em>populations</em> (an individual does not evolve during its life), and it has no foresight (it cannot prepare a species for a future problem).</p>
 
 <h3>5. The evidence</h3>
@@ -38,6 +39,7 @@ add('d4-2', 'Foundation', r'''
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: how fast resistance takes over</b><p>An infection holds $10^{10}$ bacteria; 1 in $10^8$ carries a resistance mutation. An antibiotic kills every susceptible cell but not the resistant ones, which divide every 30 minutes. How long until the infection is back to $10^{10}$ cells, all resistant?</p>
 <p>Survivors: $10^{10}\times10^{-8}=100$ cells. To reach $10^{10}$ they must multiply by $10^8$, which takes $\log_2(10^8)\approx26.6$ doublings, or about 13 hours. Four of Darwin's facts in one day: variation (the rare mutants), heredity (their offspring are resistant), competition (the drug), unequal survival. This is why doctors combine drugs: the chance of one cell already carrying resistance to two drugs at once is about $10^{-8}\times10^{-8}=10^{-16}$, and no infection has that many cells.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: a molecular clock</b><p>Human and chimpanzee DNA differ at about 1.2% of positions, and fossils suggest the lineages split about 6.5 million years ago. Estimate the mutation-fixation rate per position per year.</p>
 <p>Changes accumulated along both lineages since the split, so the total time is $2\times6.5\times10^6=1.3\times10^7$ years. Rate $\approx\frac{0.012}{1.3\times10^7}\approx9\times10^{-10}$ per position per year. With this rate, a sequence difference between two other species can be turned into an estimate of when they split. Real clocks are calibrated more carefully, because rates differ between genes and lineages.</p></div>

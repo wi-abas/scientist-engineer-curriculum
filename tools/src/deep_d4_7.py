@@ -23,6 +23,7 @@ $$6\,\text{CO}_2+6\,\text{H}_2\text{O}\xrightarrow{\text{light}}\text{C}_6\text{
 <li><b>Photosystem I</b> absorbs a second photon and lifts the electron high enough to reduce NADP⁺ to NADPH.</li>
 </ol>
 <p>Drawn on a redox scale, the path goes up, down, then up again, like a letter Z lying on its side: the <b>Z-scheme</b>. The count: each electron needs two photons (one at each photosystem). Making one O₂ moves four electrons, so it takes 8 photons.</p>
+<!--fig-->
 
 <h3>4. Making ATP: the same turbine as mitochondria</h3>
 <p>Water splitting releases protons inside the thylakoid, and the electron chain pumps more in. The thylakoid interior becomes acidic, about pH 5 against 8 in the stroma: a 1000-fold difference in proton concentration. Protons flow back out through <b>ATP synthase</b>, the same rotary motor found in mitochondria, making ATP in the stroma where the Calvin cycle needs it. This is chemiosmosis again, an example of evolution reusing a good design.</p>
@@ -30,6 +31,7 @@ $$6\,\text{CO}_2+6\,\text{H}_2\text{O}\xrightarrow{\text{light}}\text{C}_6\text{
 <h3>5. The Calvin cycle: building sugar from CO₂</h3>
 <p>In the stroma, the enzyme <b>RuBisCO</b> attaches a CO₂ to a 5-carbon sugar called RuBP. The resulting 6-carbon compound immediately splits into two 3-carbon molecules. Using ATP and NADPH, these are reduced to a 3-carbon sugar, glyceraldehyde-3-phosphate (G3P). Here the energy from light is finally stored in carbon bonds.</p>
 <p>Why a cycle? Because RuBP must be regenerated to accept the next CO₂. For every 3 CO₂ fixed, 6 G3P are made; 5 of them are rearranged back into 3 RuBP, and 1 G3P is the profit, exported to make glucose, sucrose (for transport around the plant) or starch (for storage). The cost per CO₂ fixed is 3 ATP and 2 NADPH, so one glucose (6 CO₂) costs 18 ATP and 12 NADPH.</p>
+<!--fig-->
 
 <h3>6. RuBisCO's flaw: photorespiration</h3>
 <p>RuBisCO is probably the most abundant protein on Earth. One reason is that it is slow, fixing only about 3 CO₂ per second, so plants need a lot of it. Another is that it cannot fully tell CO₂ from O₂. Perhaps a quarter of the time in a typical C₃ plant (most plants, including wheat and rice), it grabs O₂ instead, producing a useless compound that the plant must spend energy to recycle, losing some already-fixed carbon as CO₂. This is <b>photorespiration</b>. It gets worse in heat, because RuBisCO's preference for CO₂ falls and less CO₂ dissolves in warm water. Why such a flaw? RuBisCO evolved over 3 billion years ago, when the air had lots of CO₂ and almost no O₂; telling them apart did not matter then. Since then, the trade-off between speed and selectivity seems to have left little room to improve it.</p>
@@ -39,6 +41,7 @@ $$6\,\text{CO}_2+6\,\text{H}_2\text{O}\xrightarrow{\text{light}}\text{C}_6\text{
 
 <h3>8. Why photosynthesis is inefficient</h3>
 <p>Each CO₂ needs 8 photons. At 176 kJ per mole of red photons, that is 1408 kJ of light per mole of CO₂, or 8450 kJ per glucose, which stores 2870 kJ: about 34% at best, even for ideal red light. Real losses pile up: only about 45% of sunlight is at wavelengths chlorophyll can use; blue photons carry extra energy that is lost as heat; leaves reflect some light; photorespiration and the plant's own respiration consume more; and in bright sunlight the system saturates. The theoretical maximum for converting full sunlight into plant mass is about 4.6% for C₃ plants and 6% for C₄. Typical crops achieve 1–2% over a season. Solar panels reach about 20%, but cannot make food.</p>
+<!--fig-->
 
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: photons per glucose</b><p>How many photons does it take to make one molecule of glucose, and how much ATP and NADPH?</p>

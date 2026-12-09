@@ -22,6 +22,7 @@ $$\text{C}_6\text{H}_{12}\text{O}_6+6\,\text{O}_2\to6\,\text{CO}_2+6\,\text{H}_2
 <h3>4. Stage 3: the electron transport chain</h3>
 <p>Electrons on NADH have a strong tendency to move to oxygen. Chemists measure this tendency with <b>redox potentials</b> $E$, in volts: electrons flow from a carrier with lower $E$ to one with higher $E$, and the free energy released is $\Delta G=-nF\Delta E$, where $n$ is the number of electrons and $F=96\,485$ C/mol.</p>
 <p>For NAD⁺/NADH, $E^{\circ\prime}=-0.32$ V; for O₂/H₂O, $+0.82$ V. The difference is 1.14 V, so two electrons release $2\times96\,485\times1.14\approx220$ kJ/mol. Released in one step, that would be wasted as heat. Instead, the electrons pass down a chain of carriers set into the inner membrane, each with a slightly higher redox potential: <b>Complex I</b> takes them from NADH; they pass to a small mobile carrier, ubiquinone; then to <b>Complex III</b>; then to the small protein cytochrome c; then to <b>Complex IV</b>, which hands four electrons at a time to O₂, with four H⁺, making 2 H₂O. FADH₂ enters lower down, via <b>Complex II</b>, skipping Complex I.</p>
+<!--fig-->
 <p>Complexes I, III and IV use the energy of each drop to pump protons (H⁺) from the matrix across the inner membrane into the space between the two mitochondrial membranes. For each NADH, about 10 protons are pumped; for each FADH₂, which skips Complex I, about 6. Oxygen's job is to be the final electron acceptor. Without it, the chain backs up, pumping stops, and ATP production collapses. Cyanide and carbon monoxide bind Complex IV, which is why they are so deadly.</p>
 
 <h3>5. Chemiosmosis: the proton dam</h3>
@@ -33,6 +34,7 @@ $$\text{C}_6\text{H}_{12}\text{O}_6+6\,\text{O}_2\to6\,\text{CO}_2+6\,\text{H}_2
 
 <h3>7. The yield, and why it is not a whole number</h3>
 <p>NADH: 10 protons ÷ 3.7 per ATP ≈ 2.7, usually quoted as 2.5. FADH₂: 6 ÷ 3.7 ≈ 1.6, quoted as 1.5. Because the link between electrons and ATP passes through a shared gradient, the yield need not be a whole number, and it varies with conditions. Per glucose: 10 NADH × 2.5 + 2 FADH₂ × 1.5 + 4 ATP made directly = 32. Glycolysis's NADH is made in the cytoplasm and must hand its electrons into the mitochondrion by a shuttle, which in some tissues loses some value, so textbooks quote 30–32. Close to 90% of the ATP comes from oxidative phosphorylation.</p>
+<!--fig-->
 
 <h3>8. Uncouplers and brown fat</h3>
 <p>Normally, electron flow and ATP synthesis are coupled: if ATP is not being used, ADP runs short, ATP synthase stops, the gradient builds up until it resists further pumping, and electron flow slows. The cell burns fuel only as fast as it spends ATP.</p>

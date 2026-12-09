@@ -40,12 +40,14 @@ add('d4-9', 'Foundation', r'''
 <li><b>3′ poly(A) tail:</b> about 200 A nucleotides added to the end, which protects the message and helps export and translation.</li>
 </ol>
 <p>Splicing has a payoff. Different cells can include or skip particular exons, making several different mRNAs, and so several proteins, from one gene: <b>alternative splicing</b>. Most human genes are spliced in more than one way, which helps explain how about 20 000 genes make a far larger variety of proteins. Errors in splicing cause disease; in spinal muscular atrophy, a drug called nusinersen, a short synthetic RNA-like molecule, corrects the splicing of a backup gene.</p>
+<!--fig-->
 
 <h3>7. How fast can a cell change? Production and decay</h3>
 <p>The amount of an mRNA in a cell is set by a balance between making and breaking. Suppose it is made at a constant rate $k$ (molecules per minute) and each molecule is destroyed with probability $\delta$ per minute. Then the number $m$ changes as</p>
 $$\frac{dm}{dt}=k-\delta m.$$
 <p>At steady state, $\frac{dm}{dt}=0$, so $m=\frac{k}{\delta}$. The decay rate relates to the half-life $t_{1/2}$ by $\delta=\frac{\ln2}{t_{1/2}}$.</p>
 <p>Now switch the gene off ($k=0$): $m$ falls by half every half-life. Switch it on from zero: $m=\frac k\delta(1-e^{-\delta t})$, reaching half its final level after one half-life and 97% after five. The striking point is that <em>the speed of response depends only on the half-life</em>, not on how fast the gene is transcribed. That is why mRNAs for signals that must be switched quickly (for example inflammatory messengers) are unstable, with half-lives of minutes, while those for steady "housekeeping" proteins may last many hours.</p>
+<!--fig-->
 
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: from template to mRNA</b><p>The template strand of a short gene reads 3′-TACGGATTC-5′. Write the mRNA.</p>

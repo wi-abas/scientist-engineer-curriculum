@@ -58,9 +58,11 @@ add('d4-5', 'Core', r'''
 <div class="ex"><b>Example 1: a near-equilibrium step versus a valve</b><p>Step A has $K=0.5$ and runs in the cell with $Q=0.4$. Step B has $\Delta G=-25$ kJ/mol. If a downstream blockage made product pile up 10-fold, what happens to each? (Use $RT=2.58$ kJ/mol.)</p>
 <p>Step A: $\Delta G=2.58\ln\frac{0.4}{0.5}=-0.58$ kJ/mol. A 10-fold rise in product makes $Q=4$, so $\Delta G=2.58\ln8=+5.4$ kJ/mol: the reaction reverses. Near-equilibrium steps simply follow concentrations.</p>
 <p>Step B: a 10-fold product rise adds only $2.58\ln10=5.9$ kJ/mol, giving −19 kJ/mol: still strongly forward. To slow step B, the cell must change the enzyme's activity directly. That is why valves sit at the irreversible steps.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: how long do the stores last?</b><p>A resting adult uses about 8 MJ per day. How long would glycogen alone last, and how long fat?</p>
 <p>Glycogen: 500 g × 17 kJ/g ≈ 8.5 MJ, about one day, and the liver's share (which is the part available to other tissues) much less. Fat: 12 kg × 37 kJ/g ≈ 440 MJ, about 55 days. This matches what happens in prolonged fasting: glycogen is gone in a day, then the body runs on fat, with the brain switching largely to ketone bodies.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 3: cancer's sugar habit</b><p>A tumour cell makes ATP by glycolysis alone (2 ATP per glucose), while a normal cell fully oxidises glucose (about 30). How much more glucose must the tumour cell take up to make the same ATP?</p>
 <p>About $30/2=15$ times more. That extra uptake is what an FDG-PET scan detects: tumours appear as bright spots of glucose consumption.</p></div>
