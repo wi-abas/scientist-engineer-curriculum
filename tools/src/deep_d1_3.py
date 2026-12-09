@@ -23,6 +23,7 @@ add('d1-3', 'Foundation', r'''
 
 <h3>3. Is it a function? The vertical line test, and why it works</h3>
 <p>Take the circle $x^2+y^2=1$. At $x=0$, both $y=1$ and $y=-1$ satisfy it. One input, two outputs, so $y$ is <em>not</em> a function of $x$. On a graph, "one input" means a vertical line at that $x$-value, and "two outputs" means that line hits the curve twice. So a curve is the graph of a function exactly when <b>no vertical line crosses it more than once</b>. The top half of the circle, $y=\sqrt{1-x^2}$, passes the test and is a function.</p>
+<!--fig-->
 
 <h3>4. Reading a graph</h3>
 <p>The graph of $f$ is the set of all points $(x,f(x))$. It is a picture of the whole table of values at once. Things to read off:</p>
@@ -60,6 +61,7 @@ $$f(g(3))=f(4)=16,\qquad g(f(3))=g(9)=10.$$
 <p>An <b>inverse</b> $f^{-1}$ undoes $f$: $f^{-1}(f(x))=x$ and $f(f^{-1}(y))=y$. Think of a function as a sequence of steps. $f(x)=2x+3$ means "double, then add 3". To undo it you undo each step <b>in reverse order</b> with the opposite operation: subtract 3, then halve. So $f^{-1}(y)=\frac{y-3}{2}$. (You undo putting on socks then shoes by taking off shoes then socks.) The general version: $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$.</p>
 <p><b>The swap method.</b> The inverse takes <em>outputs</em> of $f$ as its inputs. So write $y=f(x)$, swap the letters $x$ and $y$ (so the new input is called $x$ again), and solve for $y$. For $y=2x+3$: swap to $x=2y+3$, solve to get $y=\frac{x-3}{2}$.</p>
 <p><b>The mirror picture.</b> If $(a,b)$ is on the graph of $f$ then $f(a)=b$, so $f^{-1}(b)=a$ and $(b,a)$ is on the graph of $f^{-1}$. Swapping coordinates is exactly reflection in the line $y=x$, so the two graphs are mirror images across that diagonal.</p>
+<!--fig-->
 <p><b>When does an inverse exist?</b> Remember the temperature puzzle. $f(x)=x^2$ sends both 2 and $-2$ to 4, so given the output 4 you cannot say which input it came from. A function can only be undone if different inputs always give different outputs: it must be <b>one-to-one</b>. On a graph, no horizontal line may cross it twice (the <b>horizontal line test</b>). The usual fix is to restrict the domain: if we only allow $x\ge0$, then $x^2$ is one-to-one and its inverse is $\sqrt x$. This is exactly how $\arcsin$, $\arccos$ and $\arctan$ are defined, by restricting the sine, cosine and tangent to a stretch where they never repeat a value.</p>
 
 <h2>Worked examples</h2>
@@ -72,6 +74,7 @@ $$f(g(3))=f(4)=16,\qquad g(f(3))=g(9)=10.$$
 <p>Track one point, the bottom of the bowl, $(0,0)$ on $y=x^2$, through the formula. Work from the inside out, the order a calculator would use.</p>
 <p>$x+1$: shift left 1, so $(0,0)\to(-1,0)$. Square: the bowl is now centred at $x=-1$. Multiply by $-2$: stretch heights by 2 and flip upside down. The vertex stays at height 0. Add 3: lift everything by 3, so the vertex is at $(-1,3)$.</p>
 <p><b>Result:</b> an upside-down, narrow bowl with its top at $(-1,3)$. Check one point: at $x=0$ we are 1 unit to the right of the top, so the curve should have dropped $2\times1^2=2$ below the top height of 3. Direct substitution agrees: $y=-2(1)^2+3=1$.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 3: composition and inverse together</b><p>Build a rule that converts kelvin $K$ to degrees Fahrenheit, then undo it.</p>
 <p>Kelvin to Celsius: $C=K-273.15$. Celsius to Fahrenheit: $F=1.8C+32$. Compose: $F=1.8(K-273.15)+32$. Test: $K=300$ gives $C=26.85$ and $F=1.8(26.85)+32=80.33$.</p>

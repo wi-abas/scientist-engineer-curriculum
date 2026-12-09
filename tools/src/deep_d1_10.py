@@ -23,6 +23,7 @@ add('d1-10', 'Core', r'''
 <h3>3. Why $\frac{\sin x}{x}\to1$: squeezing</h3>
 <p>No algebra cancels a factor here, so we use geometry. Draw the unit circle and an angle $x$ (in radians, small and positive). Compare three areas, nested inside each other: the triangle from the origin to $(1,0)$ to $(\cos x,\sin x)$, with area $\frac12\sin x$; the sector of the circle with angle $x$, area $\frac12x$; and the larger right triangle reaching up to the tangent line at $(1,0)$, height $\tan x$, area $\frac12\tan x$. Since each fits inside the next,</p>
 $$\sin x\le x\le\tan x.$$
+<!--fig-->
 <p>Divide through by $\sin x$ (positive) and flip: $\cos x\le\frac{\sin x}x\le1$. As $x\to0$, $\cos x\to1$. The ratio is trapped between something heading to 1 and 1 itself, so it must go to 1 too. This is the <b>squeeze theorem</b>: if $g\le f\le h$ near $a$ and $g$ and $h$ have the same limit $L$, then so does $f$. (Negative $x$ gives the same, since $\frac{\sin x}x$ is symmetric.) This limit is the reason the derivative of $\sin x$ is $\cos x$, and the reason it only works in radians.</p>
 
 <h3>4. Limits at infinity and infinite limits</h3>
@@ -43,6 +44,7 @@ $$\text{for every }\varepsilon&gt;0\text{ there is a }\delta&gt;0\text{ such tha
 <p>A function is <b>continuous</b> at $a$ if you can draw its graph through $a$ without lifting your pen. Precisely, three things must hold: $f(a)$ exists, $\lim_{x\to a}f(x)$ exists, and they are equal:</p>
 $$\lim_{x\to a}f(x)=f(a).$$
 <p>Each way of failing is a kind of break: a <b>hole</b> (the limit exists but $f(a)$ is missing or different, like $\frac{x^2-4}{x-2}$ at 2), a <b>jump</b> (one-sided limits disagree, like $\frac{|x|}x$ at 0), or a <b>blow-up</b> (like $\frac1x$ at 0).</p>
+<!--fig-->
 <p>Polynomials, $e^x$, $\sin x$ and $\cos x$ are continuous everywhere; $\ln x$ for $x&gt;0$; a fraction wherever its denominator isn't zero. Sums, products and compositions of continuous functions are continuous, because limits respect these operations. For continuous functions, finding limits is just plugging in, which is why that was step 1.</p>
 
 <h3>8. What continuity guarantees</h3>
@@ -61,6 +63,7 @@ $$\frac{(x+9)-9}{x(\sqrt{x+9}+3)}=\frac{x}{x(\sqrt{x+9}+3)}=\frac1{\sqrt{x+9}+3}
 
 <div class="ex"><b>Example 3: bisection</b><p>Show $x^3+x-1=0$ has a root between 0 and 1, and narrow it down.</p>
 <p>$f(0)=-1&lt;0$ and $f(1)=1&gt;0$, and $f$ is a polynomial, so continuous: by the IVT there is a root in $(0,1)$. Midpoint 0.5: $f=0.125+0.5-1=-0.375&lt;0$, so the root is in $(0.5,1)$. Midpoint 0.75: $f=0.422+0.75-1=0.172&gt;0$: root in $(0.5,0.75)$. Midpoint 0.625: $f=0.244+0.625-1=-0.131$: root in $(0.625,0.75)$. Continuing converges to $x\approx0.6823$.</p></div>
+<!--fig-->
 
 <h2>Common mistakes</h2>
 <div class="callout warn">

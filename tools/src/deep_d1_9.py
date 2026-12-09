@@ -23,6 +23,7 @@ $$S_n=a_1\,\frac{1-r^n}{1-r}\qquad(r\ne1).$$
 <tr><td>partial sum $S_N$</td><td>0.5</td><td>0.75</td><td>0.875</td><td>0.9375</td><td>0.99902</td><td>0.999999</td></tr>
 </table>
 <p>The partial sums approach 1 and stay within any distance of it if you take enough terms. We <em>define</em> the value of the infinite sum to be that limit. If the partial sums settle to a number, the series <b>converges</b> to it. If they run off to infinity or keep wobbling, it <b>diverges</b>. This is exactly the same "look at where a sequence is going" move that defines limits and derivatives.</p>
+<!--fig-->
 <p>For the geometric series the formula tells us directly. Since $S_N=a_1\frac{1-r^N}{1-r}$, we need to know what $r^N$ does. If $|r|&lt;1$, $r^N\to0$ (a number smaller than 1 in size shrinks when you keep multiplying it). Then</p>
 $$\sum_{n=0}^{\infty}a\,r^n=\frac{a}{1-r}\qquad\text{when }|r|&lt;1.$$
 <p>The pizza: $a=\frac12$, $r=\frac12$ gives $\frac{1/2}{1/2}=1$. ✓. If $|r|\ge1$ the terms do not shrink and the series diverges. Try it:</p>
@@ -33,6 +34,7 @@ $$\sum_{n=0}^{\infty}a\,r^n=\frac{a}{1-r}\qquad\text{when }|r|&lt;1.$$
 $$1+\tfrac12+\tfrac13+\tfrac14+\tfrac15+\tfrac16+\tfrac17+\tfrac18+\cdots$$
 <p>whose terms do go to zero. Group them: $1+\tfrac12+(\tfrac13+\tfrac14)+(\tfrac15+\tfrac16+\tfrac17+\tfrac18)+\cdots$. The first bracket is at least $\tfrac14+\tfrac14=\tfrac12$. The second is at least four terms of $\tfrac18$, which is $\tfrac12$ again. Each bracket is at least $\tfrac12$ and there are infinitely many, so the sum is infinite. It grows incredibly slowly (the sum is only about 19 after a hundred million terms), but it never stops.</p>
 <p>The difference between $\sum\frac1n$ (diverges) and $\sum\frac1{n^2}$ (converges) is how fast the terms shrink. To see that the second converges, compare with a series we can add. For $n\ge2$, $\frac1{n^2}&lt;\frac1{n(n-1)}=\frac1{n-1}-\frac1n$. Adding these up, the pieces cancel in pairs (a <b>telescoping</b> sum): $(1-\frac12)+(\frac12-\frac13)+\dots$, which equals 1 in the limit. So $\sum_{n=1}^\infty\frac1{n^2}\le1+1=2$. Increasing and bounded above, it must converge. (Its exact value is $\frac{\pi^2}6\approx1.645$.) In general, the <b>$p$-series</b> $\sum\frac1{n^p}$ converges exactly when $p&gt;1$.</p>
+<!--fig-->
 
 <h3>4. A toolkit for deciding convergence</h3>
 <ul>
@@ -57,6 +59,7 @@ $$\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\qquad\cos x=1-\frac{x^2}{2!}+\fr
 $$\frac1{1-x}=1+x+x^2+\cdots\;(|x|&lt;1)\qquad\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots\;(-1&lt;x\le1)$$
 <p>Why sine has only odd powers: its derivatives at 0 cycle through $0,1,0,-1,0,1,\dots$, so the even terms vanish and the odd ones alternate in sign. And $\frac1{1-x}$ is just the geometric series. Unlike $e^x$, these last two only work for $x$ in a limited range: the geometric series needs $|x|&lt;1$, which is a warning that a Taylor series is not always valid everywhere. The range where it works is the <b>radius of convergence</b>.</p>
 <p><b>Why this matters.</b> Near $x=0$ the first term or two are excellent approximations: $\sin x\approx x$ (the small-angle approximation behind the pendulum formula), $e^x\approx1+x$, $(1+x)^n\approx1+nx$ and $\cos x\approx1-\frac{x^2}2$. Physics uses these constantly. In the complex numbers lesson you will see that plugging $ix$ into the series for $e^x$ and separating real from imaginary parts gives $\cos x+i\sin x$, which is Euler's formula.</p>
+<!--fig-->
 
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: a bouncing ball</b><p>A ball is dropped from 10 m. Each bounce returns it to 60% of its previous height. What total distance does it travel?</p>

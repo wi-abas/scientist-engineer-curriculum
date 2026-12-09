@@ -62,6 +62,7 @@ $$(af+bg)'=af'+bg'.$$
 <h3>7. The product rule, from a picture</h3>
 <p>Here's the trap: the derivative of a product is <b>not</b> the product of the derivatives. Think of a rectangle with sides $f$ and $g$, so its area is $fg$. Now both sides grow a little: $f$ by $\Delta f$ and $g$ by $\Delta g$. How much does the area grow?</p>
 <p>The new area is $(f+\Delta f)(g+\Delta g)=fg+f\,\Delta g+g\,\Delta f+\Delta f\,\Delta g$. The growth is two thin strips, $f\,\Delta g$ along one side and $g\,\Delta f$ along the other, plus a tiny corner square $\Delta f\,\Delta g$. Divide by the small change in $x$ and shrink it: the strips give $fg'$ and $f'g$, while the corner is a small thing times a small thing and disappears.</p>
+<!--fig-->
 $$(fg)'=f'g+fg'.$$
 <p>In words: each factor's change, weighted by the size of the other. Example: $(x^2\sin x)'=2x\sin x+x^2\cos x$.</p>
 <p>The <b>quotient rule</b>, $\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$, follows from writing $\frac fg=f\cdot g^{-1}$ and using the product and chain rules, so you don't need to memorise it separately.</p>
@@ -116,6 +117,7 @@ $$f(x)\approx f(a)+f'(a)(x-a).$$
 <p>Turn this around to <b>solve equations</b>. To find where $f(x)=0$, start with a guess $x_n$, follow the tangent line down to where it crosses zero, and use that as your next guess:</p>
 $$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.$$
 <p>This is <b>Newton's method</b>. For $\sqrt2$, solve $x^2-2=0$ starting from $x_0=1$: you get $1.5$, then $1.41667$, then $1.4142157$. The number of correct digits roughly doubles each step. Your calculator does something very like this.</p>
+<!--fig-->
 
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: chain and product together</b><p>Differentiate $y=x^2e^{3x}$.</p>
@@ -130,6 +132,7 @@ $$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.$$
 <p><b>Differentiate</b> (product rule, chain rule on the square): $V'=1\cdot(30-2x)^2+x\cdot2(30-2x)(-2)=(30-2x)\big[(30-2x)-4x\big]=(30-2x)(30-6x)$.</p>
 <p><b>Solve</b> $V'=0$: $x=15$ (no box) or $x=5$.</p>
 <p><b>Answer.</b> $V(5)=5\times20^2=2000$ cm³. Try $x=4$ (1936) and $x=6$ (1944) to confirm it's a maximum.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 3: related rates</b><p>A ladder 5 m long leans against a wall. Its foot slides away at 0.5 m/s. How fast is the top sliding down when the foot is 3 m from the wall?</p>
 <p>Let $x$ = foot distance, $y$ = top height. Pythagoras holds at every moment: $x^2+y^2=25$. Both change with time, so differentiate both sides with respect to $t$ (chain rule on each): $2x\frac{dx}{dt}+2y\frac{dy}{dt}=0$.</p>

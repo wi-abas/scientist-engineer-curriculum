@@ -20,6 +20,7 @@ add('d1-5', 'Foundation', r'''
 <h3>3. Pythagoras, two ways</h3>
 <p>In a right triangle with legs $a$, $b$ and hypotenuse $c$: $a^2+b^2=c^2$.</p>
 <p><b>Proof by area.</b> Put four copies of the triangle inside a big square of side $a+b$, arranged so that the hypotenuses form a tilted square in the middle with side $c$. The big square's area is $(a+b)^2$. It also equals the four triangles ($4\cdot\frac12ab=2ab$) plus the tilted square ($c^2$). So $a^2+2ab+b^2=2ab+c^2$, which gives $a^2+b^2=c^2$.</p>
+<!--fig-->
 <p><b>Proof by similarity.</b> Drop a perpendicular from the right angle to the hypotenuse; it splits the triangle into two smaller ones, each similar to the whole. The hypotenuse is cut into pieces $p$ and $q$ with $p+q=c$. Similarity gives $\frac ac=\frac pa$ and $\frac bc=\frac qb$, i.e. $a^2=cp$ and $b^2=cq$. Add them: $a^2+b^2=c(p+q)=c^2$.</p>
 
 <h3>4. Circles, radians and the inscribed angle theorem</h3>
@@ -31,6 +32,7 @@ $$\text{arc length}=\frac\theta{2\pi}\cdot2\pi r=r\theta,\qquad\text{sector area
 <li><b>An angle in a semicircle is a right angle.</b> (The centre-angle is the straight $180^\circ$, so the circumference angle is half: $90^\circ$.)</li>
 <li><b>A tangent is perpendicular to the radius</b> at the point of contact.</li>
 </ul>
+<!--fig-->
 
 <h3>5. Areas and volumes, from a few ideas</h3>
 <p>A rectangle is base $\times$ height. A parallelogram has the same area (slice off a triangle from one end and move it to the other). A triangle is half a parallelogram, so $\frac12bh$. A trapezium is $\frac12(a+b)h$ (average of the parallel sides times the height). A solid with a constant cross-section, like a cylinder or prism, is (base area) $\times$ height: $V=\pi r^2h$ for a cylinder. Cones and pyramids hold exactly a third of the matching prism: $V=\frac13(\text{base})h$. A sphere has $V=\frac43\pi r^3$ and surface area $4\pi r^2$ (four times the area of its great circle).</p>
@@ -41,6 +43,7 @@ $$\text{arc length}=\frac\theta{2\pi}\cdot2\pi r=r\theta,\qquad\text{sector area
 <h2>Worked examples</h2>
 <div class="ex"><b>Example 1: the shadow trick</b><p>A 1.8 m person casts a 2.4 m shadow while a tree casts a 16 m shadow at the same time. How tall is the tree?</p>
 <p>Sunlight arrives as parallel rays, so each person-plus-shadow triangle makes the same angle with the ground. Both are right triangles with the same angles, so they are similar: $\frac{h}{16}=\frac{1.8}{2.4}$, giving $h=16\times0.75=12$ m.</p></div>
+<!--fig-->
 
 <div class="ex"><b>Example 2: a proof with congruent triangles</b><p>Prove that the base angles of an isosceles triangle are equal.</p>
 <p>Let $AB=AC$ and let $M$ be the midpoint of $BC$. Triangles $ABM$ and $ACM$ have $AB=AC$ (given), $BM=CM$ (definition of midpoint), and $AM$ in common. So they are congruent by SSS, and corresponding angles are equal: $\angle B=\angle C$. $\blacksquare$</p></div>

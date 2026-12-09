@@ -34,6 +34,7 @@ $$a^m a^n=a^{m+n}\qquad \frac{a^m}{a^n}=a^{m-n}\qquad (a^m)^n=a^{mn}\qquad (ab)^
 <div class="ex"><b>Example</b>
 <p>A solution is 12% salt by mass. How many grams of salt are in 350 g of solution, and how much water must you add to dilute it to 8%?</p>
 <p>Salt $=0.12\times350=42$ g. After dilution the salt is unchanged, but it must be 8% of the new total: $42=0.08\,T$, so $T=525$ g. Add $525-350=175$ g of water.</p></div>
+<!--fig-->
 
 <h2>Where it's used</h2>
 <p>Unit conversions and dilutions in the lab, drug dosing in mg/kg, compound interest, growth rates of cell cultures, learning rates and percentages in ML papers, and every "back-of-the-envelope" estimate in engineering.</p>
